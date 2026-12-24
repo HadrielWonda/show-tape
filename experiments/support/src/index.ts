@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Experiment, quietly } from '@showtape/harness';
+import { describeError, Experiment, quietly } from '@showtape/harness';
 import {
   createDuctapeClient,
   loadLocalEnvironment,
@@ -62,7 +62,10 @@ export async function runExperiment(
     );
   });
   const experiment = new Experiment({ id, title, sdk: 'typescript', sdkVersion });
-  await body(experiment);
+  await body(experiment).catch((error: unknown) => {
+    process.stderr.write(`STOPPED ${id}: ${describeError(error)}\n`);
+    process.exit(1);
+  });
   const { checks } = experiment.save(RESULTS);
   const passed = checks.filter((check) => check.verdict === 'pass').length;
   console.log(`\n${id}: ${String(passed)}/${String(checks.length)} passed`);

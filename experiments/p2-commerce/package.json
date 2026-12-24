@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Phase 2 experiments: provider apps, durable features, webhooks, signals, fallback, storage and notifications.",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "durability": "tsx src/durability.ts",
+    "control-flow": "tsx src/control-flow.ts"
   },
   "dependencies": {
     "@ductape/sdk": "0.7.4",

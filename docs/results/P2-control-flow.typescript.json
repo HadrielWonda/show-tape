@@ -1,0 +1,136 @@
+{
+  "id": "P2-control-flow",
+  "title": "Control flow: branches, loops, child features, sleep, signals",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:43:41.169Z",
+  "checks": [
+    {
+      "name": "showtape_flow_branch can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: card,transfer",
+      "milliseconds": 2273
+    },
+    {
+      "name": "showtape_flow_each can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: item-10,item-20,checkpoint-2",
+      "milliseconds": 978
+    },
+    {
+      "name": "showtape_flow_child can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: child-charge",
+      "milliseconds": 1741
+    },
+    {
+      "name": "showtape_flow_parent can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: child_feature-0",
+      "milliseconds": 1368
+    },
+    {
+      "name": "showtape_flow_signal can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: announce,wait_for_signal-1,after-signal",
+      "milliseconds": 976
+    },
+    {
+      "name": "showtape_flow_sleep can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: before,sleep-1,after",
+      "milliseconds": 2326
+    },
+    {
+      "name": "showtape_flow_trigger can be defined",
+      "operations": [
+        "features.define"
+      ],
+      "verdict": "pass",
+      "evidence": "steps: after-rollback",
+      "milliseconds": 1844
+    },
+    {
+      "name": "ctx.branch takes only the matching side",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "card charged [1], transfer charged [2]",
+      "milliseconds": 581
+    },
+    {
+      "name": "ctx.each runs once per item, and a checkpoint follows",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status completed, charged [10,20]; completed item-10,item-20,checkpoint-2",
+      "milliseconds": 35
+    },
+    {
+      "name": "a child feature runs with its parent’s input",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status rolled_back, charged [], error: Child feature failed: Runtime input reference $Input{order} is absent but required by the feature contract.",
+      "milliseconds": 576
+    },
+    {
+      "name": "ctx.sleep(2000) waits about 2 s",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "2018 ms apart",
+      "milliseconds": 2061
+    },
+    {
+      "name": "E07: a signal sent while the feature waits lets it continue",
+      "operations": [
+        "features.signal",
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "signal: POST /integrations/v1/workflow/compile-showtape_flow_signal/signal -> HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /integrations/v1/workflow/compile-showtape_flow_signal/signal</pre> </body> </html>; status rolled_back, charged [], error: Signal wait timed out after 12000ms waiting for: payment-confirmed",
+      "milliseconds": 12035
+    },
+    {
+      "name": "E07: a wait that times out fails the run and nothing after it happens",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back, charged [], error: Signal wait timed out after 12000ms waiting for: payment-confirmed",
+      "milliseconds": 12027
+    },
+    {
+      "name": "ctx.triggerRollback stops the run",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status completed, charged [9]",
+      "milliseconds": 24
+    }
+  ]
+}

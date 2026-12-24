@@ -1,0 +1,113 @@
+{
+  "id": "P2-durability",
+  "title": "Durable payments: retries, rollback, replay, idempotency",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:44:08.319Z",
+  "checks": [
+    {
+      "name": "features can be published with define and with FeatureBuilder",
+      "operations": [
+        "features.define",
+        "features.create",
+        "features.fetch",
+        "features.update"
+      ],
+      "verdict": "pass",
+      "evidence": "6 features published",
+      "milliseconds": 7871
+    },
+    {
+      "name": "a payment runs and charges once",
+      "operations": [
+        "features.execute",
+        "actions.run"
+      ],
+      "verdict": "pass",
+      "evidence": "status completed, 1 charge, 253 ms",
+      "milliseconds": 269
+    },
+    {
+      "name": "E02: an API step with retries: 2 and retry_interval: 1000 survives two 503s, 1 s apart",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status rolled_back, 1 requests, gaps [] ms",
+      "milliseconds": 124
+    },
+    {
+      "name": "a rollback handler passed to ctx.step is stored and runs",
+      "operations": [
+        "features.define",
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status rolled_back, 1 charge, 0 refunds",
+      "milliseconds": 1259
+    },
+    {
+      "name": "E03: rollback_strategy reverse_all refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded [20,100]; reported [delivery,deposit]",
+      "milliseconds": 39
+    },
+    {
+      "name": "E03: rollback_strategy reverse_critical refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded [100]; reported [deposit]",
+      "milliseconds": 26
+    },
+    {
+      "name": "E03: rollback_strategy compensate refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status rolled_back; 2 charges; refunded []; reported []",
+      "milliseconds": 51
+    },
+    {
+      "name": "E03: rollback_strategy none refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded []; reported []",
+      "milliseconds": 41
+    },
+    {
+      "name": "E04: a successful payment can be replayed without a second charge",
+      "operations": [
+        "features.replay"
+      ],
+      "verdict": "fail",
+      "evidence": "Feature 15e8ee24-20fb-4b36-a64f-0a3b130f093a not found",
+      "milliseconds": 311
+    },
+    {
+      "name": "E08: the same idempotency_key twice in a row charges once",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "2 charges; same run: false",
+      "milliseconds": 23
+    },
+    {
+      "name": "E08: the same idempotency_key ten times at once charges once",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "10 charges from 10 calls, 10 returned a result",
+      "milliseconds": 90
+    }
+  ]
+}
