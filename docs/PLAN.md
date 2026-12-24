@@ -194,7 +194,7 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] E01: GooseTape regressions on the new SDKs. All seven (#27 to #33) still reproduce on 0.7.4, so none were closed: see `docs/regressions/E01-goosetape-regressions.md`
 - [x] Neon connected as Ductape database `showtape_postgres`: one Postgres database per environment (`showtape_dev`, `showtape_stg`, `showtape_prd`), reached through the SDK in all three (`npm run setup:resources`)
 - [x] Upstash as the Ductape cache and job queue (client `redis_url`, `rediss://`)
-- [ ] Upstash as the Ductape event broker `showtape_redis`: registered, but it cannot connect (finding 14). Blocked until the Redis broker supports TLS, or we pick another free broker
+- [ ] Event broker: `showtape_redis` (Upstash) is registered but cannot connect ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)); CloudAMQP RabbitMQ `showtape_rabbitmq` registers once `CLOUDAMQP_URL` is set
 
 **Phase 1: platform basics, in both SDKs**
 - [ ] Sessions: start, verify, refresh, revoke, list (merchant and customer)
@@ -250,8 +250,8 @@ These were found while studying the SDKs and docs on 2026-12-24.
 1. **CLI 0.7.0 still crashes on Windows browser login** (`spawn start ENOENT`), in Git Bash and in PowerShell: issue #30 is not fixed. The existing session still works.
 2. **The C# SDK is undocumented.** `Ductape.Sdk` 0.2.5 is on NuGet as a "parity implementation", but docs.ductape.app names only TypeScript and NestJS.
 3. **The C# SDK's XML docs leave out much of its API, and C# cannot author control flow.** (Corrected by the Phase 0 reflection inventory; the first reading, from the XML docs, said Resume, Replay, Signal, Cancel and Warehouse were missing. They exist.) Its `FeatureService` has Resume, Replay, Restart, Signal, Cancel, Status and History, and `Ductape.Sdk.Warehouse` has 227 members. What is really missing: `ReplayFromStep`, and C# features are built with a step builder (`Action`, `Api`, `Database`, `Function`, `Vector`, `DependsOn`) that has no branch, each, checkpoint, waitForSignal, sleep or rollback handler.
-4. **The CLI's "source-verified" capability matrix is stale.** It says TypeScript 0.1.101 (npm: 0.7.4) and .NET 0.1.12 (NuGet: 0.2.5), and it claims all 20 capabilities for every language.
-5. **The docs contradict each other:**
+4. ([#40](https://github.com/Ductape-LLC/ductape-emails/issues/40)) **The CLI's "source-verified" capability matrix is stale.** It says TypeScript 0.1.101 (npm: 0.7.4) and .NET 0.1.12 (NuGet: 0.2.5), and it claims all 20 capabilities for every language.
+5. ([#40](https://github.com/Ductape-LLC/ductape-emails/issues/40)) **The docs contradict each other:**
    - `ctx.api.run({ event })` vs `ductape.api.run({ action })`;
    - `ctx.checkpoint_data` vs `ctx.restored_checkpoint`;
    - "19 MCP tools" vs "the three tools";
@@ -270,19 +270,19 @@ These were found while studying the SDKs and docs on 2026-12-24.
 
 Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
 
-11. **`DatabaseType` is not exported from the package root**, though the SDK's own doc comments use `DatabaseType.POSTGRESQL`. It has to be imported from `@ductape/sdk/dist/database/types/enums.js`.
-12. **The server's validation disagrees with the SDK's types:**
+11. ([#39](https://github.com/Ductape-LLC/ductape-emails/issues/39)) **`DatabaseType` is not exported from the package root**, though the SDK's own doc comments use `DatabaseType.POSTGRESQL`. It has to be imported from `@ductape/sdk/dist/database/types/enums.js`.
+12. ([#39](https://github.com/Ductape-LLC/ductape-emails/issues/39)) **The server's validation disagrees with the SDK's types:**
     - `databases.create` refuses `description` ("`description` is not allowed"), which `IDatabaseConfig` declares;
     - `events.create` requires `envs[].config.channel` for Redis, which `RedisConfig` does not declare;
     - `events.create` refuses `topics`, even an empty array.
-13. **Secrets handling has three faults:**
+13. ([#35](https://github.com/Ductape-LLC/ductape-emails/issues/35), [#36](https://github.com/Ductape-LLC/ductape-emails/issues/36)) **Secrets handling has three faults:**
     - The SDK rewrites the caller's config object in place, swapping the password for a `$Secret{...}` reference. One config object shared by three environments therefore left `stg` and `prd` pointing at the `dev` secret (`BROKER_..._DEV_PASSWORD`). That is cross-environment secret reuse with no warning (feeds E12).
     - After `databases.connect`, the connection context holds the unresolved `$Secret{...}` reference, so `databases.testConnection` returns `connected: false` every time. Real calls (`listTables`) work.
     - `databases.testConnection` only knows databases connected in the same process (otherwise "not found for environment"), and the Postgres adapter swallows the error, returning `{ connected: false }` with no reason.
-14. **The Redis event broker has no TLS.** `RedisService.connect` calls `createClient({ socket: { host, port }, password })`, with no TLS and no username. Upstash, Redis Cloud and other TLS-only hosts cannot be used. `events.testConnection` fails in all three environments with an empty error message. This blocks the Redis-broker half of the events experiments.
-15. **The Postgres adapter asks for unverified TLS**: it passes `ssl: { rejectUnauthorized: false }` whenever TLS is on. Not filed yet: `pg` may let the URL's `sslmode` override that object, so whether certificates go unchecked for a Neon URL is still to be measured.
-16. **`events.create` logs every step to stdout**, including the Redis host and secret key names (the password itself is masked).
-17. **From E01:**
+14. ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)) **The Redis event broker has no TLS.** `RedisService.connect` calls `createClient({ socket: { host, port }, password })`, with no TLS and no username. Upstash, Redis Cloud and other TLS-only hosts cannot be used. `events.testConnection` fails in all three environments with an empty error message. This blocks the Redis-broker half of the events experiments. Workaround: CloudAMQP (RabbitMQ over `amqps://`), whose broker config takes a URL and supports TLS.
+15. **The Postgres adapter asks for unverified TLS** (measured; reported privately, not on GitHub): it passes `ssl: { rejectUnauthorized: false }` whenever it decides TLS is on. A URL's `sslmode` overrides that in `pg` 8.23, so Neon URLs (`sslmode=require`) are verified. Certificates go unchecked when the URL has `?ssl=true`, when the caller passes `ssl: true`, or when the host is RDS, Azure or Cloud SQL and the URL has no `sslmode`.
+16. ([#35](https://github.com/Ductape-LLC/ductape-emails/issues/35)) **`events.create` logs every step to stdout**, including the Redis host and secret key names (the password itself is masked).
+17. **From E01** ([#37](https://github.com/Ductape-LLC/ductape-emails/issues/37), [#38](https://github.com/Ductape-LLC/ductape-emails/issues/38), docs in [#40](https://github.com/Ductape-LLC/ductape-emails/issues/40)):
     - `feature.execute` ignores the client's `product` and `env` and calls `/integrations/v1/init/undefined` unless both are passed again;
     - `monitor()` fails with "BullMQ: maxRetriesPerRequest must be null" if any SDK call came first, because it reuses the cache's Redis client;
     - local portable-function handlers must be registered with `portableFunctions.register`, which the docs do not mention;
