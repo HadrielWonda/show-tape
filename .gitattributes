@@ -1,0 +1,4 @@
+# Keep LF everywhere: Prettier and .editorconfig expect it, whatever core.autocrlf says.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

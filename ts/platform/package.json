@@ -1,0 +1,20 @@
+{
+  "name": "@showtape/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared ShowTape plumbing: validated configuration, the Ductape client and the Redis client.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "setup": "tsx src/cli/setup-product.ts",
+    "setup:resources": "tsx src/cli/setup-resources.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@upstash/redis": "1.41.1",
+    "dotenv": "18.0.10"
+  }
+}

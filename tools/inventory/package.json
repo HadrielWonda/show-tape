@@ -1,0 +1,15 @@
+{
+  "name": "@showtape/inventory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Builds the ShowTape coverage matrix from the public surface of both Ductape SDKs.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "inventory": "tsx src/cli/build-inventory.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@showtape/e01-goosetape-regressions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "E01: re-runs the reproductions of GooseTape issues #27 to #33 against the current SDK.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "all": "tsx src/run-all.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/platform": "0.1.0"
+  }
+}

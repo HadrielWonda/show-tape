@@ -1,0 +1,43 @@
+{
+  "name": "show-tape",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ShowTape: a stress test of every Ductape capability, through the TypeScript and C# SDKs.",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "workspaces": [
+    "ts/*",
+    "tools/*",
+    "experiments/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "setup:product": "npm run setup --workspace @showtape/platform",
+    "inventory": "npm run inventory --workspace @showtape/inventory",
+    "regressions": "npm run all --workspace @showtape/e01-goosetape-regressions",
+    "setup:resources": "npm run setup:resources --workspace @showtape/platform"
+  },
+  "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

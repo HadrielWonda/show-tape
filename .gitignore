@@ -424,3 +424,11 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+.neon
+.env.local
+*secrets*.txt
+Neo4j-*.txt
+
+# Build and test output
+dist/
+coverage/

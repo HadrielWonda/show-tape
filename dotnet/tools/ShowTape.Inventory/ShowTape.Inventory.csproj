@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\Ductape.Sdk.Overrides.props" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ShowTape.Inventory</RootNamespace>
+    <Description>Reads the public surface of the Ductape .NET SDK by reflection, for the ShowTape coverage matrix.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ductape.Sdk" Version="[0.2.5]" />
+  </ItemGroup>
+
+</Project>
