@@ -1,0 +1,95 @@
+{
+  "id": "P2-resilience",
+  "title": "Resilience: fallback, health checks, weighted quota, rate limits",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:50:37.538Z",
+  "checks": [
+    {
+      "name": "a health check can be published",
+      "operations": [
+        "resilience.define",
+        "resilience.create"
+      ],
+      "verdict": "fail",
+      "evidence": "Healthcheck \"showtape_email_health\" was created but could not be read back",
+      "milliseconds": 2528
+    },
+    {
+      "name": "a fallback can be published",
+      "operations": [
+        "resilience.define",
+        "resilience.create"
+      ],
+      "verdict": "fail",
+      "evidence": "\"options[0].health\" is not allowed",
+      "milliseconds": 2014
+    },
+    {
+      "name": "a weighted quota can be published on an action with only a body",
+      "operations": [
+        "resilience.define",
+        "resilience.create"
+      ],
+      "verdict": "fail",
+      "evidence": "Cannot read properties of undefined (reading 'sample')",
+      "milliseconds": 1835
+    },
+    {
+      "name": "a weighted quota can be published on an action with every section and a response",
+      "operations": [
+        "resilience.define",
+        "resilience.create"
+      ],
+      "verdict": "pass",
+      "evidence": "published",
+      "milliseconds": 839
+    },
+    {
+      "name": "E09: the fallback uses only the primary while it works",
+      "operations": [
+        "resilience.run"
+      ],
+      "verdict": "fail",
+      "evidence": "fallback showtape_email_fallback not found",
+      "milliseconds": 176
+    },
+    {
+      "name": "E09: the fallback uses the backup when the primary answers 503",
+      "operations": [
+        "resilience.run"
+      ],
+      "verdict": "fail",
+      "evidence": "primary 0, backup 0; fallback showtape_email_fallback not found",
+      "milliseconds": 178
+    },
+    {
+      "name": "E09: the health status follows the primary down and back up",
+      "operations": [
+        "resilience.run",
+        "resilience.status"
+      ],
+      "verdict": "fail",
+      "evidence": "GET /integrations/v1/goose_tape:goosetape/healthcheck/showtape_email_health/status -> HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot GET /integrations/v1/goose_tape:goosetape/healthcheck/showtape_email_health/status</pre> </body> </html>",
+      "milliseconds": 679
+    },
+    {
+      "name": "a 75/25 quota splits 60 messages roughly 45 to 15, losing none",
+      "operations": [
+        "resilience.run"
+      ],
+      "verdict": "pass",
+      "evidence": "primary 52, backup 8",
+      "milliseconds": 1252
+    },
+    {
+      "name": "E10: a rate limit of 5 lets exactly 5 of 10 concurrent calls through",
+      "operations": [
+        "resilience.run"
+      ],
+      "verdict": "pass",
+      "evidence": "5 allowed, 0 errors",
+      "milliseconds": 3926
+    }
+  ]
+}

@@ -8,7 +8,10 @@ export interface ProviderAction {
   readonly resource: string;
   readonly body?: Record<string, unknown>;
   readonly params?: Record<string, unknown>;
+  readonly query?: Record<string, unknown>;
   readonly headers?: Record<string, unknown>;
+  /** A sample success response. */
+  readonly response?: Record<string, unknown>;
 }
 
 /** A provider as a Ductape app. */
@@ -78,7 +81,7 @@ async function ensureEnvironment(client: Client, app: ProviderApp): Promise<void
 }
 
 async function ensureAction(client: Client, tag: string, action: ProviderAction): Promise<void> {
-  const { body, params, headers, ...rest } = action;
+  const { body, params, query, headers, response, ...rest } = action;
   await client.api.create(tag, {
     ...rest,
     name: action.tag,
@@ -86,7 +89,9 @@ async function ensureAction(client: Client, tag: string, action: ProviderAction)
     request_type: 'application/json',
     ...(body ? { body: sample(body) } : {}),
     ...(params ? { params: sample(params) } : {}),
+    ...(query ? { query: sample(query) } : {}),
     ...(headers ? { headers: sample(headers) } : {}),
+    ...(response ? { response: { success: true, status_code: '202', body: response } } : {}),
   } as never);
 }
 

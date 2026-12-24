@@ -36,3 +36,34 @@ export const STRIPE: ProviderApp = {
     },
   ],
 };
+
+/** Mock email providers on their fixed ports: the primary and its fallback. */
+export const EMAIL_PRIMARY = emailProvider('showtape_email_primary', 4103);
+export const EMAIL_BACKUP = emailProvider('showtape_email_backup', 4104);
+
+/**
+ * `send` declares only a body, as most actions do. `send_replied` declares every section and a
+ * success response, because SDK 0.7.4 cannot build a quota on an action that leaves any out.
+ */
+function emailProvider(name: string, port: number): ProviderApp {
+  const send = {
+    method: 'POST',
+    resource: '/send',
+    body: { to: 'a@example.com', text: 'Paid' },
+  } as const;
+  return {
+    name,
+    baseUrl: `http://127.0.0.1:${String(port)}`,
+    actions: [
+      { ...send, tag: 'send' },
+      {
+        ...send,
+        tag: 'send_replied',
+        query: {},
+        params: {},
+        headers: {},
+        response: { id: 'message_1', status: 'queued' },
+      },
+    ],
+  };
+}

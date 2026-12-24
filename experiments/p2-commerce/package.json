@@ -7,6 +7,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "durability": "tsx src/durability.ts",
+    "resilience": "tsx src/resilience.ts",
     "control-flow": "tsx src/control-flow.ts"
   },
   "dependencies": {

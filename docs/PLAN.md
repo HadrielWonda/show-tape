@@ -197,22 +197,24 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] Event broker: CloudAMQP RabbitMQ `showtape_rabbitmq` delivers end to end (dev round trip about 6 s). One free vhost serves all three environments, and queues are not scoped by environment ([#42](https://github.com/Ductape-LLC/ductape-emails/issues/42)), so stg and prd are not isolated. `showtape_redis` (Upstash) stays registered but unusable ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)).
 
 **Phase 1: platform basics, in both SDKs**
-- [ ] Sessions: start, verify, refresh, revoke, list (merchant and customer)
-- [ ] Secrets per environment; E12
-- [ ] Databases: catalogue schema in Postgres, queries, triggers
-- [ ] Cache: catalogue and price caching, invalidation
-- [ ] Products and environments API, read and write
-- [ ] Logs: the correlation id carried through every call
+- [x] Sessions: start, verify, refresh, revoke, list (`P1-sessions`)
+- [x] Secrets per environment; E12
+- [x] Databases: catalogue schema in Postgres, queries, transactions (`P1-databases`)
+- [ ] Databases: triggers
+- [x] Cache: catalogue and price caching, invalidation
+- [x] Products and environments API, read and write (`P1-product`)
+- [ ] Logs: the correlation id carried through every call. Blocked: `logs.fetch` returns 500 ([#46](https://github.com/Ductape-LLC/ductape-emails/issues/46))
 
 **Phase 2: the commerce flow**
-- [ ] Mock providers with the fault engine and call ledger
-- [ ] Apps: mock Paystack and Stripe imported as Ductape apps, with per-environment base URLs
+- [x] Mock providers with the fault engine and call ledger
+- [x] Apps: mock Paystack, Stripe and two email providers as Ductape apps (dev base URLs)
 - [ ] Checkout feature (TypeScript): branch, each, checkpoint, child feature, idempotency key
 - [ ] Payments and ledger (C#): charge, verify, refund, double-entry ledger with value objects
 - [ ] Webhooks: Paystack events into the feature via signal
 - [ ] Notifications: email and SMS through the mocks; storage: invoice PDFs to Cloudinary
 - [ ] Storefront (small): browse, cart, pay, see order status
-- [ ] E02 to E09
+- [x] E02, E03, E04, E07, E08 (`P2-durability`, `P2-control-flow`), E09 and the rate-limit part of E10 (`P2-resilience`), in TypeScript
+- [ ] E05, E06, and the .NET side of E02 to E09
 
 **Phase 3: chaos and the Observatory**
 - [ ] Events (Redis broker) and jobs: dispatch, retry, backoff, scheduled reconciliation
@@ -290,6 +292,16 @@ Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
 18. ([#41](https://github.com/Ductape-LLC/ductape-emails/issues/41)) **`events.testConnection` cannot test any broker**: it never decrypts the stored config (`initializeBroker` does), so it fails for RabbitMQ with "Cannot use 'in' operator to search for 'url' in <ciphertext>" and for Redis with an empty error. **`events.topics.create` silently drops a topic name already used on another broker**, and resolves as if it worked. It also requires `idempotent`, which the type marks optional ([#39](https://github.com/Ductape-LLC/ductape-emails/issues/39)).
 19. ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)) **A real Redis-broker connection to Upstash crashes the process**: plain TCP, the server closes it, and `SocketClosedUnexpectedlyError` is an unhandled `'error'` event.
 20. ([#42](https://github.com/Ductape-LLC/ductape-emails/issues/42)) **RabbitMQ queues are not scoped by environment** (a `prd` consumer received a `dev` message), and `connect()` has no in-flight guard: overlapping calls open two channels, the ack goes to the wrong one (`406 unknown delivery tag`), and with no `'error'` listener the process crashes.
+21. ([#43](https://github.com/Ductape-LLC/ductape-emails/issues/43)) The C# SDK's database delete with an empty `where` deletes every row.
+22. ([#44](https://github.com/Ductape-LLC/ductape-emails/issues/44)) Database API: `schema.*` works once per database, an empty `where` breaks the SQL, `VARCHAR` length is dropped, `atomicBatch` does not say what is missing.
+23. ([#45](https://github.com/Ductape-LLC/ductape-emails/issues/45)) `caches.set` does not replace an existing value.
+24. ([#46](https://github.com/Ductape-LLC/ductape-emails/issues/46)) `logs.fetch` always returns 500; .NET `ListActiveAsync` finds no sessions.
+25. ([#47](https://github.com/Ductape-LLC/ductape-emails/issues/47)) A port in an app's `base_url` is read as a `:variable`.
+26. ([#48](https://github.com/Ductape-LLC/ductape-emails/issues/48)) `define` drops step rollbacks; the `compensate` strategy does nothing. `reverse_all`, `reverse_critical` and `none` work through `FeatureBuilder`.
+27. ([#49](https://github.com/Ductape-LLC/ductape-emails/issues/49)) `idempotency_key` is ignored: ten calls, ten charges.
+28. ([#50](https://github.com/Ductape-LLC/ductape-emails/issues/50)) `ctx.feature_id` is a fixed string in published features, so keys built from it repeat across runs.
+29. ([#51](https://github.com/Ductape-LLC/ductape-emails/issues/51)) Child features do not receive their input; `ctx.triggerRollback` does nothing.
+30. ([#52](https://github.com/Ductape-LLC/ductape-emails/issues/52)) Fallbacks and health checks cannot be published; `quota.create` errors are unclear.
 
 ## 11. Risks
 
