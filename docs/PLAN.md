@@ -194,7 +194,7 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] E01: GooseTape regressions on the new SDKs. All seven (#27 to #33) still reproduce on 0.7.4, so none were closed: see `docs/regressions/E01-goosetape-regressions.md`
 - [x] Neon connected as Ductape database `showtape_postgres`: one Postgres database per environment (`showtape_dev`, `showtape_stg`, `showtape_prd`), reached through the SDK in all three (`npm run setup:resources`)
 - [x] Upstash as the Ductape cache and job queue (client `redis_url`, `rediss://`)
-- [ ] Event broker: `showtape_redis` (Upstash) is registered but cannot connect ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)); CloudAMQP RabbitMQ `showtape_rabbitmq` registers once `CLOUDAMQP_URL` is set
+- [x] Event broker: CloudAMQP RabbitMQ `showtape_rabbitmq` delivers end to end (dev round trip about 6 s). One free vhost serves all three environments, and queues are not scoped by environment ([#42](https://github.com/Ductape-LLC/ductape-emails/issues/42)), so stg and prd are not isolated. `showtape_redis` (Upstash) stays registered but unusable ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)).
 
 **Phase 1: platform basics, in both SDKs**
 - [ ] Sessions: start, verify, refresh, revoke, list (merchant and customer)
@@ -287,6 +287,9 @@ Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
     - `monitor()` fails with "BullMQ: maxRetriesPerRequest must be null" if any SDK call came first, because it reuses the cache's Redis client;
     - local portable-function handlers must be registered with `portableFunctions.register`, which the docs do not mention;
     - the README feature example passes `data:` where the API takes `input:`, and its `define` example uses a native `if`, which portable mode forbids.
+18. ([#41](https://github.com/Ductape-LLC/ductape-emails/issues/41)) **`events.testConnection` cannot test any broker**: it never decrypts the stored config (`initializeBroker` does), so it fails for RabbitMQ with "Cannot use 'in' operator to search for 'url' in <ciphertext>" and for Redis with an empty error. **`events.topics.create` silently drops a topic name already used on another broker**, and resolves as if it worked. It also requires `idempotent`, which the type marks optional ([#39](https://github.com/Ductape-LLC/ductape-emails/issues/39)).
+19. ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)) **A real Redis-broker connection to Upstash crashes the process**: plain TCP, the server closes it, and `SocketClosedUnexpectedlyError` is an unhandled `'error'` event.
+20. ([#42](https://github.com/Ductape-LLC/ductape-emails/issues/42)) **RabbitMQ queues are not scoped by environment** (a `prd` consumer received a `dev` message), and `connect()` has no in-flight guard: overlapping calls open two channels, the ack goes to the wrong one (`406 unknown delivery tag`), and with no `'error'` listener the process crashes.
 
 ## 11. Risks
 

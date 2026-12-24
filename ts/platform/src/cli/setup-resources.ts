@@ -22,6 +22,9 @@ const DATABASE_TAG = 'showtape_postgres';
 const BROKER_TAG = 'showtape_redis';
 /** CloudAMQP (RabbitMQ over amqps), because the Redis broker cannot do TLS (Ductape-LLC/ductape-emails#34). */
 const RABBITMQ_TAG = 'showtape_rabbitmq';
+/** Topic names are unique across the whole product, not per broker (ductape-emails#41). */
+const PROBE_TOPIC = 'showtape_probe';
+const ROUND_TRIP_TIMEOUT_MS = 30_000;
 
 loadLocalEnvironment();
 const settings = readDuctapeSettings();
@@ -32,13 +35,20 @@ await step('database', () => ensureDatabase(ductape));
 await step('broker', () => ensureBroker(ductape));
 const rabbitUrl = process.env.CLOUDAMQP_URL?.trim() ?? '';
 if (rabbitUrl !== '') await step('rabbitmq broker', () => ensureRabbitBroker(ductape, rabbitUrl));
-const brokers = rabbitUrl === '' ? [BROKER_TAG] : [BROKER_TAG, RABBITMQ_TAG];
+if (rabbitUrl !== '') await step('rabbitmq probe topic', () => ensureProbeTopic(ductape));
 for (const env of ENVIRONMENTS) {
   await step(`database test (${env})`, () => testDatabase(ductape, env));
-  for (const broker of brokers) await step(`${broker} test (${env})`, () => testBroker(ductape, broker, env));
 }
+// dev only: the three environments share one CloudAMQP vhost, and queues are not scoped by
+// environment, so a consumer from one environment takes another's messages (ductape-emails#42).
+if (rabbitUrl !== '') await step('rabbitmq round trip (dev)', () => roundTrip(ductape, 'dev'));
 if (rabbitUrl === '') console.log('rabbitmq broker: skipped (set CLOUDAMQP_URL in .env.local)');
+// The Redis broker is not exercised: a real connection to Upstash crashes the process (ductape-emails#34),
+// and events.testConnection cannot test any broker (ductape-emails#41).
+console.log(`${BROKER_TAG}: registered only; unusable until ductape-emails#34 is fixed`);
 await ductape.close();
+// Consumers keep sockets open after close().
+process.exit(0);
 
 async function ensureDatabase(client: Client): Promise<string> {
   const existing: unknown = await client.databases.fetch(settings.product, DATABASE_TAG).catch(() => null);
@@ -102,9 +112,46 @@ async function ensureRabbitBroker(client: Client, url: string): Promise<string> 
   return 'registered';
 }
 
-async function testBroker(client: Client, broker: string, env: string): Promise<string> {
-  const result = await client.events.testConnection({ product: settings.product, env, broker });
-  return JSON.stringify(result);
+async function ensureProbeTopic(client: Client): Promise<string> {
+  const broker = await client.events.fetch(settings.product, RABBITMQ_TAG);
+  if (broker.topics.some((topic) => topic.tag === PROBE_TOPIC)) return 'already registered';
+  // `idempotent` is typed optional but the server requires it (ductape-emails#39).
+  await client.events.topics.create(settings.product, {
+    name: 'ShowTape probe',
+    tag: `${RABBITMQ_TAG}:${PROBE_TOPIC}`,
+    description: 'Connectivity probe used by setup:resources.',
+    sample: { id: 'probe' },
+    idempotent: false,
+  });
+  return 'registered';
+}
+
+/** Consumes, then produces one message, and waits for it: testConnection cannot do this (ductape-emails#41). */
+async function roundTrip(client: Client, env: string): Promise<string> {
+  const id = `probe-${env}-${String(Date.now())}`;
+  const event = `${RABBITMQ_TAG}:${PROBE_TOPIC}`;
+  const started = Date.now();
+  let delivered: (outcome: string) => void = () => undefined;
+  const arrived = new Promise<string>((resolve) => {
+    delivered = resolve;
+  });
+  const callback = (message: object): Promise<void> => {
+    if (JSON.stringify(message).includes(id)) delivered(`delivered in ${String(Date.now() - started)}ms`);
+    return Promise.resolve();
+  };
+  // Awaited before producing: overlapping calls race in the SDK's RabbitMQ connect() (ductape-emails#42).
+  await client.events.consume({ product: settings.product, env, event, callback });
+  await client.events.produce({ product: settings.product, env, event, message: { id } });
+  return Promise.race([arrived, timeoutAfter(ROUND_TRIP_TIMEOUT_MS)]);
+}
+
+function timeoutAfter(milliseconds: number): Promise<string> {
+  const reason = `FAILED: not delivered within ${String(milliseconds / 1000)}s`;
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(reason);
+    }, milliseconds);
+  });
 }
 
 /** Runs one step and prints its result; errors are reduced to status and message (no URLs). */
@@ -122,5 +169,5 @@ function safeMessage(error: unknown): string {
 
 /** Removes anything that looks like a connection URL or a password before printing. */
 function redact(text: string): string {
-  return text.replace(/(postgres(?:ql)?|rediss?):\/\/[^\s"']+/g, '$1://[redacted]');
+  return text.replace(/(postgres(?:ql)?|rediss?|amqps?):\/\/[^\s"']+/g, '$1://[redacted]');
 }
