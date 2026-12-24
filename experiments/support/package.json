@@ -1,0 +1,17 @@
+{
+  "name": "@showtape/experiment-support",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What every TypeScript experiment starts from: a Ductape client, the target environment and the results folder.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@showtape/harness": "0.1.0",
+    "@showtape/platform": "0.1.0"
+  }
+}

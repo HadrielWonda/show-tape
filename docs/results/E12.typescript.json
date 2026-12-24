@@ -1,0 +1,68 @@
+{
+  "id": "E12",
+  "title": "Secrets are scoped per environment",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:27:16.087Z",
+  "checks": [
+    {
+      "name": "a secret can be created, listed and found",
+      "operations": [
+        "secrets.create",
+        "secrets.exists",
+        "secrets.list"
+      ],
+      "verdict": "pass",
+      "evidence": "listed with envs [\"stg\"] and without its value",
+      "milliseconds": 1981
+    },
+    {
+      "name": "a stg-only secret resolves in stg",
+      "operations": [
+        "secrets.resolve"
+      ],
+      "verdict": "pass",
+      "evidence": "resolved to its value",
+      "milliseconds": 2
+    },
+    {
+      "name": "an update changes what the reference resolves to",
+      "operations": [
+        "secrets.update",
+        "secrets.resolve"
+      ],
+      "verdict": "pass",
+      "evidence": "resolved to the new value at once",
+      "milliseconds": 437
+    },
+    {
+      "name": "validate reports a missing key",
+      "operations": [
+        "secrets.validate"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"valid\":false,\"missingKeys\":[\"SHOWTAPE_MISSING\"],\"existingKeys\":[\"SHOWTAPE_E12_MY20J1KKC3XA\"]}",
+      "milliseconds": 220
+    },
+    {
+      "name": "delete removes it",
+      "operations": [
+        "secrets.delete",
+        "secrets.exists"
+      ],
+      "verdict": "pass",
+      "evidence": "gone",
+      "milliseconds": 398
+    },
+    {
+      "name": "E12: a publishable key cannot create a resource",
+      "operations": [
+        "secrets.create"
+      ],
+      "verdict": "pass",
+      "evidence": "user not authorized",
+      "milliseconds": 381
+    }
+  ],
+  "withheld": 6
+}

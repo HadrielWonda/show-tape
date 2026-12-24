@@ -1,0 +1,50 @@
+{
+  "id": "P1-cache",
+  "title": "Cache: set, get, expiry and invalidation",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T19:59:52.8521387+00:00",
+  "checks": [
+    {
+      "name": "a value set can be read back",
+      "operations": [
+        "cache.set",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "same value back",
+      "milliseconds": 675
+    },
+    {
+      "name": "clear invalidates one key",
+      "operations": [
+        "cache.clear",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "after clear, get gives (nothing)",
+      "milliseconds": 396
+    },
+    {
+      "name": "a value disappears at its expiry (3 s)",
+      "operations": [
+        "cache.set",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "after expiry, get gives (nothing)",
+      "milliseconds": 6842
+    },
+    {
+      "name": "fetchValues, fetchDashboard and clearAll work on the whole cache",
+      "operations": [
+        "cache.fetchValues",
+        "cache.fetchDashboard",
+        "cache.clearAll"
+      ],
+      "verdict": "pass",
+      "evidence": "cleared 2 values",
+      "milliseconds": 1889
+    }
+  ]
+}

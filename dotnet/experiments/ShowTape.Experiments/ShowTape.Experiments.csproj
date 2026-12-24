@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\Ductape.Sdk.Overrides.props" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ShowTape.Experiments</RootNamespace>
+    <Description>Runs the ShowTape experiments through the Ductape .NET SDK, recording results in the shared format.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ductape.Sdk" Version="[0.2.5]" />
+  </ItemGroup>
+
+</Project>

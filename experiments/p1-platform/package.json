@@ -1,0 +1,14 @@
+{
+  "name": "@showtape/p1-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 1 experiments: sessions, secrets, databases, cache, product and logs.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0"
+  }
+}

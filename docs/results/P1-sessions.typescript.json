@@ -1,0 +1,115 @@
+{
+  "id": "P1-sessions",
+  "title": "Sessions: start, verify, refresh, revoke, list",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:27:57.045Z",
+  "checks": [
+    {
+      "name": "a session type can be created and read back",
+      "operations": [
+        "sessions.create",
+        "sessions.fetch",
+        "sessions.list"
+      ],
+      "verdict": "pass",
+      "evidence": "stored with expiry 1 hours, selector $Session{customerId}",
+      "milliseconds": 6776
+    },
+    {
+      "name": "start issues a token, a refresh token and a session id",
+      "operations": [
+        "sessions.start"
+      ],
+      "verdict": "pass",
+      "evidence": "all three present",
+      "milliseconds": 1
+    },
+    {
+      "name": "verify accepts the token and returns the session data",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "valid, with the customerId it was started with",
+      "milliseconds": 186
+    },
+    {
+      "name": "verify rejects a tampered token",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"valid\":false,\"reason\":\"Failed to verify session: SyntaxError: Bad control character in string literal in JSON at position 93 (line 1 column 94)\"}",
+      "milliseconds": 4
+    },
+    {
+      "name": "a dev token is not valid in stg",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"valid\":false,\"reason\":\"Invalid session environment\"}",
+      "milliseconds": 186
+    },
+    {
+      "name": "listActive shows the running session",
+      "operations": [
+        "sessions.listActive"
+      ],
+      "verdict": "pass",
+      "evidence": "1 session, fields sessionId, identifier, startAt, endAt, sessionTag, active",
+      "milliseconds": 210
+    },
+    {
+      "name": "refresh issues a working new token",
+      "operations": [
+        "sessions.refresh",
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "new token valid; using the old refresh token a second time (no rotation configured): refused",
+      "milliseconds": 854
+    },
+    {
+      "name": "revoke by session id ends that session",
+      "operations": [
+        "sessions.revoke",
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"valid\":false}",
+      "milliseconds": 561
+    },
+    {
+      "name": "a token stops verifying after its expiry (3 s)",
+      "operations": [
+        "sessions.start",
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "valid at once: true, valid after 5 s: false",
+      "milliseconds": 5570
+    },
+    {
+      "name": "start refuses data without the selector field",
+      "operations": [
+        "sessions.start"
+      ],
+      "verdict": "pass",
+      "evidence": "Failed to create session: Error: input customerId on base object is required",
+      "milliseconds": 7
+    },
+    {
+      "name": "the dashboard and user list answer",
+      "operations": [
+        "sessions.fetchDashboard",
+        "sessions.fetchUsers"
+      ],
+      "verdict": "pass",
+      "evidence": "dashboard {\"totalUsers\":9,\"activeUsers\":9,\"inactiveUsers\":0,\"expiredUsers\":0,\"newUsersToday\":9,\"newUsersThisWeek\":9,\"totalSessions\":19,\"activeSessions\":19,\"averageSession; users {\"users\":[{\"ductape_user_id\":\"duct_user_914b759a8eab572eeec82095\",\"product_tag\":",
+      "milliseconds": 382
+    }
+  ],
+  "withheld": 1
+}

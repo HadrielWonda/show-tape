@@ -10,7 +10,8 @@
   "workspaces": [
     "ts/*",
     "tools/*",
-    "experiments/*"
+    "experiments/*",
+    "mocks"
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -22,7 +23,8 @@
     "setup:product": "npm run setup --workspace @showtape/platform",
     "inventory": "npm run inventory --workspace @showtape/inventory",
     "regressions": "npm run all --workspace @showtape/e01-goosetape-regressions",
-    "setup:resources": "npm run setup:resources --workspace @showtape/platform"
+    "setup:resources": "npm run setup:resources --workspace @showtape/platform",
+    "mocks": "npm run start --workspace @showtape/mocks"
   },
   "dependencies": {
     "@neon/config": "^1.19.0",

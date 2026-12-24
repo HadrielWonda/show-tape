@@ -1,0 +1,17 @@
+{
+  "name": "@showtape/p2-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 2 experiments: provider apps, durable features, webhooks, signals, fallback, storage and notifications.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/platform": "0.1.0"
+  }
+}

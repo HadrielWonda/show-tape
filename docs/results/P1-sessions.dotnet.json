@@ -1,0 +1,84 @@
+{
+  "id": "P1-sessions",
+  "title": "Sessions: start, verify, refresh, revoke, list",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T20:28:31.9893980+00:00",
+  "checks": [
+    {
+      "name": "start issues a token, a refresh token and a session id",
+      "operations": [
+        "sessions.start"
+      ],
+      "verdict": "pass",
+      "evidence": "all three present",
+      "milliseconds": 3366
+    },
+    {
+      "name": "verify accepts the token and returns the session data",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "valid, with the customerId it was started with",
+      "milliseconds": 2617
+    },
+    {
+      "name": "verify rejects a tampered token",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "refused",
+      "milliseconds": 443
+    },
+    {
+      "name": "a dev token is not valid in stg",
+      "operations": [
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "valid in dev, refused in stg",
+      "milliseconds": 824
+    },
+    {
+      "name": "listActive shows the running session",
+      "operations": [
+        "sessions.listActive"
+      ],
+      "verdict": "fail",
+      "evidence": "0 sessions for this customer after 13 s",
+      "milliseconds": 13328
+    },
+    {
+      "name": "refresh issues a working new token",
+      "operations": [
+        "sessions.refresh",
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "new token valid",
+      "milliseconds": 1440
+    },
+    {
+      "name": "revoke by session id ends that session",
+      "operations": [
+        "sessions.revoke",
+        "sessions.verify"
+      ],
+      "verdict": "pass",
+      "evidence": "refused after revoke",
+      "milliseconds": 727
+    },
+    {
+      "name": "start refuses data without the selector field",
+      "operations": [
+        "sessions.start"
+      ],
+      "verdict": "pass",
+      "evidence": "InputsError: input customerId on base object is required",
+      "milliseconds": 2
+    }
+  ],
+  "withheld": 1
+}

@@ -1,0 +1,71 @@
+{
+  "id": "P1-cache",
+  "title": "Cache: set, get, expiry and invalidation",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T19:55:41.836Z",
+  "checks": [
+    {
+      "name": "a cache can be created and read back",
+      "operations": [
+        "cache.create",
+        "cache.fetch",
+        "cache.list"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"expiry\":60000,\"name\":\"ShowTape catalogue\",\"description\":\"Catalogue and price cache\",\"tag\":\"showtape_catalogue_cache\",\"created_at\":\"2026-12-24T05:51:30.358Z\",\"deleted\":false,\"_id\":\"6b2d78b3ae1b850db39880bd\"}",
+      "milliseconds": 3309
+    },
+    {
+      "name": "a value set can be read back",
+      "operations": [
+        "cache.set",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "same value back",
+      "milliseconds": 1875
+    },
+    {
+      "name": "setting the key again replaces the value",
+      "operations": [
+        "cache.set",
+        "cache.get"
+      ],
+      "verdict": "fail",
+      "evidence": "{\"_id\":\"6b2d78b47dab552d5f0d3dc5\",\"key\":\"price_my1ze9zxb3hp\",\"__v\":0,\"cache_tag\":\"showtape_catalogue_cache\",\"component_tag\":\"catalogue\",\"component_type\":\"databases\",\"createdAt\":\"2026-12-24T19:55:32.643Z\",\"expiry\":\"2026-12-24T19:56:31.724Z\",\"product_tag\":\"goose_tape:goosetape\",\"updatedAt\":\"2026-12-24T19:55:32.643Z\",\"value\":\"{\\\"price\\\":10}\"}",
+      "milliseconds": 473
+    },
+    {
+      "name": "clear invalidates one key",
+      "operations": [
+        "cache.clear",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "after clear, get gives null",
+      "milliseconds": 395
+    },
+    {
+      "name": "a value disappears at its expiry (3 s)",
+      "operations": [
+        "cache.set",
+        "cache.get"
+      ],
+      "verdict": "pass",
+      "evidence": "after expiry, get gives null",
+      "milliseconds": 6184
+    },
+    {
+      "name": "fetchValues, fetchDashboard and clearAll work on the whole cache",
+      "operations": [
+        "cache.fetchValues",
+        "cache.fetchDashboard",
+        "cache.clearAll"
+      ],
+      "verdict": "pass",
+      "evidence": "cleared 2 values; dashboard {\"totalValues\":2,\"activeValues\":1,\"expiredValues\":1,\"totalSize\":2}",
+      "milliseconds": 1168
+    }
+  ]
+}

@@ -432,3 +432,6 @@ Neo4j-*.txt
 # Build and test output
 dist/
 coverage/
+
+# Failed security checks: reported privately, never published
+docs/results/private/

@@ -1,0 +1,66 @@
+{
+  "id": "P1-product",
+  "title": "Products, environments and logs",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T19:59:56.935Z",
+  "checks": [
+    {
+      "name": "the product and its three environments can be read",
+      "operations": [
+        "products.fetch",
+        "products.list"
+      ],
+      "verdict": "pass",
+      "evidence": "product \"goosetape\", environments dev, prd, snd, stg",
+      "milliseconds": 3319
+    },
+    {
+      "name": "an environment description can be changed and changed back",
+      "operations": [
+        "products.update",
+        "products.fetch"
+      ],
+      "verdict": "pass",
+      "evidence": "changed, read back, restored",
+      "milliseconds": 1828
+    },
+    {
+      "name": "an unknown environment is reported as missing",
+      "operations": [
+        "products.fetch"
+      ],
+      "verdict": "pass",
+      "evidence": "null",
+      "milliseconds": 247
+    },
+    {
+      "name": "creating an environment slug a second time does not duplicate or change it",
+      "operations": [
+        "products.create"
+      ],
+      "verdict": "pass",
+      "evidence": "create resolved without an error; dev unchanged",
+      "milliseconds": 402
+    },
+    {
+      "name": "a database call shows up in the logs",
+      "operations": [
+        "logs.init",
+        "logs.fetch"
+      ],
+      "verdict": "fail",
+      "evidence": "Request failed with status code 500",
+      "milliseconds": 8619
+    },
+    {
+      "name": "productObservability answers on an authenticated client",
+      "operations": [
+        "logs.productObservability"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"coverage\":{\"latestIngestedAt\":\"2026-12-24T19:59:48.242Z\",\"latencySampleSize\":74,\"latencySampleTruncated\":false,\"percentileMethod\":\"approximate\",\"statisticsCacheTtlMs\":5000},\"summary\":{\"total\":122,\"f",
+      "milliseconds": 2893
+    }
+  ]
+}

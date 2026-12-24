@@ -1,0 +1,46 @@
+{
+  "id": "P1-product",
+  "title": "Products, environments and logs",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T20:00:03.1621004+00:00",
+  "checks": [
+    {
+      "name": "the product and its three environments can be read",
+      "operations": [
+        "products.fetch",
+        "products.list"
+      ],
+      "verdict": "pass",
+      "evidence": "product \"goosetape\", environments dev, prd, snd, stg",
+      "milliseconds": 2960
+    },
+    {
+      "name": "a duplicate environment slug is refused",
+      "operations": [
+        "products.create"
+      ],
+      "verdict": "pass",
+      "evidence": "InvalidOperationException: Environment dev already exists",
+      "milliseconds": 3634
+    },
+    {
+      "name": "logs can be fetched",
+      "operations": [
+        "logs.fetch"
+      ],
+      "verdict": "fail",
+      "evidence": "ApiException: Ductape API request failed",
+      "milliseconds": 206
+    },
+    {
+      "name": "productObservability answers",
+      "operations": [
+        "logs.productObservability"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"coverage\":{\"latestIngestedAt\":\"2026-12-24T19:59:48.242Z\",\"latencySampleSize\":74,\"latencySampleTruncated\":false,\"percentileMethod\":\"approximate\",\"statisticsCacheTtlMs\":5000},\"summary\":{\"total\":122,\"f",
+      "milliseconds": 3465
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "E12",
+  "title": "Secrets are scoped per environment",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T20:28:39.6632545+00:00",
+  "checks": [
+    {
+      "name": "a secret can be created, listed and found",
+      "operations": [
+        "secrets.create",
+        "secrets.exists",
+        "secrets.list"
+      ],
+      "verdict": "pass",
+      "evidence": "exists and listed",
+      "milliseconds": 2431
+    },
+    {
+      "name": "a stg-only secret resolves in stg",
+      "operations": [
+        "secrets.resolve"
+      ],
+      "verdict": "pass",
+      "evidence": "resolved to its value",
+      "milliseconds": 14
+    },
+    {
+      "name": "delete removes it",
+      "operations": [
+        "secrets.delete",
+        "secrets.exists"
+      ],
+      "verdict": "pass",
+      "evidence": "gone",
+      "milliseconds": 430
+    },
+    {
+      "name": "E12: a publishable key cannot create a resource",
+      "operations": [
+        "secrets.create"
+      ],
+      "verdict": "pass",
+      "evidence": "DuctapeAuthException: Ductape login failed: user not authorized",
+      "milliseconds": 2135
+    }
+  ],
+  "withheld": 4
+}

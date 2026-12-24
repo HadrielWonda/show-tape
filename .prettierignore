@@ -5,3 +5,4 @@ docs/coverage/*.json
 package-lock.json
 dotnet
 *.md
+docs/results

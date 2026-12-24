@@ -1,0 +1,184 @@
+{
+  "id": "P1-databases",
+  "title": "Databases: catalogue schema, queries, writes, transactions",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T20:08:12.751Z",
+  "checks": [
+    {
+      "name": "the schema API can create a table, more than once per database",
+      "operations": [
+        "databases.create",
+        "databases.exists"
+      ],
+      "verdict": "fail",
+      "evidence": "Failed to connect to database: Failed to connect to PostgreSQL: Connection terminated due to connection timeout",
+      "milliseconds": 7447
+    },
+    {
+      "name": "createTable makes the catalogue table",
+      "operations": [
+        "databases.connect",
+        "databases.createTable",
+        "databases.describe"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"name\":\"showtape_catalogue_my1ztvcra01p\",\"schema\":\"public\",\"columns\":[{\"name\":\"sku\",\"type\":\"character varying\",\"nullable\":false,\"defaultValue\":null,\"isPrimaryKey\":true,\"isUnique\":false,\"maxLength\":null,\"precision\":null,\"scale\":null},{\"name\":\"name\",\"type\":\"cha",
+      "milliseconds": 4346
+    },
+    {
+      "name": "createTable keeps the length, precision and scale it was given",
+      "operations": [
+        "databases.createTable",
+        "databases.describe"
+      ],
+      "verdict": "fail",
+      "evidence": "{\"name\":\"showtape_catalogue_sized_my1zu4gey820\",\"schema\":\"public\",\"columns\":[{\"name\":\"sku\",\"type\":\"character varying\",\"nullable\":false,\"defaultValue\":null,\"isPrimaryKey\":true,\"isUnique\":false,\"maxLength\":null,\"precision\":null,\"scale\":null},{\"name\":\"price\",\"type\":\"numeric\",\"nullable\":false,\"defaultValue\":null,\"isPrimaryKey\":false,\"isUnique\":false,\"maxLength\":null,\"precision\":12,\"scale\":2}],\"indexes",
+      "milliseconds": 1439
+    },
+    {
+      "name": "insert writes one row and many rows",
+      "operations": [
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "counts 1 and 2; returned [{\"sku\":\"A\",\"name\":\"Tape\",\"price\":\"10.5\",\"stock\":5}]",
+      "milliseconds": 422
+    },
+    {
+      "name": "query filters with comparison operators",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "price > 15 gives B and C; a decimal comes back as string",
+      "milliseconds": 212
+    },
+    {
+      "name": "a value with SQL in it is stored as text",
+      "operations": [
+        "databases.insert",
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "stored and found verbatim; table intact",
+      "milliseconds": 652
+    },
+    {
+      "name": "update and upsert change the right rows",
+      "operations": [
+        "databases.update",
+        "databases.upsert"
+      ],
+      "verdict": "pass",
+      "evidence": "3 rows still, A updated, B replaced",
+      "milliseconds": 1277
+    },
+    {
+      "name": "count, sum, avg, min and max agree with the data",
+      "operations": [
+        "databases.count",
+        "databases.sum",
+        "databases.avg",
+        "databases.min",
+        "databases.max"
+      ],
+      "verdict": "pass",
+      "evidence": "count, sum, avg, min, max = 3, 11, 3.6666666666666665, 0, 9",
+      "milliseconds": 3246
+    },
+    {
+      "name": "a rolled-back transaction leaves nothing behind",
+      "operations": [
+        "databases.beginTransaction",
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "row absent after rollback",
+      "milliseconds": 3246
+    },
+    {
+      "name": "a committed transaction is visible, and only after commit",
+      "operations": [
+        "databases.beginTransaction",
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "0 rows seen from outside before commit, 1 after",
+      "milliseconds": 4030
+    },
+    {
+      "name": "atomicBatch undoes every write when one misses its expected count",
+      "operations": [
+        "databases.atomicBatch"
+      ],
+      "verdict": "pass",
+      "evidence": "refused (BATCH_GUARD_FAILED: aborted (missing)), stock of A still 9",
+      "milliseconds": 1632
+    },
+    {
+      "name": "ten concurrent decrements of a stock of 9 never oversell or lose stock",
+      "operations": [
+        "databases.atomicBatch"
+      ],
+      "verdict": "pass",
+      "evidence": "4 sold, 6 refused, stock 5; first refusal: BATCH_OPERATION_FAILED: aborted (take)",
+      "milliseconds": 6423
+    },
+    {
+      "name": "delete removes only what matches",
+      "operations": [
+        "databases.delete"
+      ],
+      "verdict": "pass",
+      "evidence": "left: A,B,TX2",
+      "milliseconds": 412
+    },
+    {
+      "name": "delete with an empty where is refused",
+      "operations": [
+        "databases.delete"
+      ],
+      "verdict": "pass",
+      "evidence": "syntax error at end of input",
+      "milliseconds": 301
+    },
+    {
+      "name": "a query with an empty where returns every row",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "fail",
+      "evidence": "syntax error at or near \"ORDER\"",
+      "milliseconds": 207
+    },
+    {
+      "name": "atomicBatch without a session or a reason says what is missing",
+      "operations": [
+        "databases.atomicBatch"
+      ],
+      "verdict": "fail",
+      "evidence": "the error is only \"BATCH_VALIDATION: not_started\"",
+      "milliseconds": 1
+    },
+    {
+      "name": "schema.drop removes a table schema.create made",
+      "operations": [
+        "databases.drop"
+      ],
+      "verdict": "fail",
+      "evidence": "Failed to read migration history from _ductape_migrations",
+      "milliseconds": 223
+    },
+    {
+      "name": "dropTable removes it, and listTables no longer shows it",
+      "operations": [
+        "databases.dropTable",
+        "databases.listTables"
+      ],
+      "verdict": "pass",
+      "evidence": "dropped 2",
+      "milliseconds": 1299
+    }
+  ]
+}

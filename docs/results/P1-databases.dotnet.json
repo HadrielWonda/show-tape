@@ -1,0 +1,113 @@
+{
+  "id": "P1-databases",
+  "title": "Databases: catalogue schema, queries, writes, transactions",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T19:59:43.0449558+00:00",
+  "checks": [
+    {
+      "name": "connect and list tables",
+      "operations": [
+        "databases.connect",
+        "databases.listTables"
+      ],
+      "verdict": "pass",
+      "evidence": "2 tables",
+      "milliseconds": 10340
+    },
+    {
+      "name": "raw SQL creates the catalogue table",
+      "operations": [
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "created and listed",
+      "milliseconds": 499
+    },
+    {
+      "name": "insert writes one row and many rows",
+      "operations": [
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "counts 1 and 2; returned {\"data\":[{\"sku\":\"A\",\"name\":\"Tape\",\"price\":10.50,\"stock\":5}],\"count\":1,\"insertedIds\":[\"A\"],\"inserted\":1}",
+      "milliseconds": 1275
+    },
+    {
+      "name": "query filters with comparison operators",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "price > 15 gives B and C; price comes back as Number",
+      "milliseconds": 672
+    },
+    {
+      "name": "update and upsert change the right rows",
+      "operations": [
+        "databases.update",
+        "databases.upsert"
+      ],
+      "verdict": "pass",
+      "evidence": "3 rows still, B replaced",
+      "milliseconds": 1446
+    },
+    {
+      "name": "count and sum agree with the data",
+      "operations": [
+        "databases.count",
+        "databases.sum"
+      ],
+      "verdict": "pass",
+      "evidence": "3 and 11",
+      "milliseconds": 387
+    },
+    {
+      "name": "a rolled-back transaction leaves nothing behind",
+      "operations": [
+        "databases.beginTransaction",
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "row absent after rollback",
+      "milliseconds": 3719
+    },
+    {
+      "name": "a committed transaction is visible, and only after commit",
+      "operations": [
+        "databases.beginTransaction",
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "0 rows seen from outside before commit, 1 after",
+      "milliseconds": 1473
+    },
+    {
+      "name": "delete removes only what matches",
+      "operations": [
+        "databases.delete"
+      ],
+      "verdict": "pass",
+      "evidence": "left: A,B,TX2",
+      "milliseconds": 383
+    },
+    {
+      "name": "delete with an empty where is refused",
+      "operations": [
+        "databases.delete"
+      ],
+      "verdict": "fail",
+      "evidence": "delete with an empty where (which empties the table): not refused",
+      "milliseconds": 190
+    },
+    {
+      "name": "the table can be dropped",
+      "operations": [
+        "databases.dropTable"
+      ],
+      "verdict": "pass",
+      "evidence": "dropped",
+      "milliseconds": 805
+    }
+  ]
+}
