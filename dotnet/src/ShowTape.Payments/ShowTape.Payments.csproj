@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\Ductape.Sdk.Overrides.props" />
+
+  <PropertyGroup>
+    <RootNamespace>ShowTape.Payments</RootNamespace>
+    <Description>Charges, refunds and crash recovery, recorded in the ledger; the provider and the database are reached through Ductape.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ShowTape.Payments.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ductape.Sdk" Version="[0.2.5]" />
+    <ProjectReference Include="..\ShowTape.Ledger\ShowTape.Ledger.csproj" />
+  </ItemGroup>
+
+</Project>

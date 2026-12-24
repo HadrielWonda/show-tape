@@ -1,0 +1,81 @@
+{
+  "id": "P2-durability",
+  "title": "Durable payments: retries, rollback, replay, idempotency",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T21:39:56.7885010+00:00",
+  "checks": [
+    {
+      "name": "a payment feature runs and charges once",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status completed, 1 charge",
+      "milliseconds": 3536
+    },
+    {
+      "name": "E02: an API step with retries: 2 and retry_interval: 1000 survives two 503s, 1 s apart",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "status rolled_back, 1 requests, gaps [] ms",
+      "milliseconds": 4487
+    },
+    {
+      "name": "E03: rollback_strategy reverse_all refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded [20,100]",
+      "milliseconds": 3264
+    },
+    {
+      "name": "E03: rollback_strategy reverse_critical refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded [100]",
+      "milliseconds": 3500
+    },
+    {
+      "name": "E03: rollback_strategy none refunds what it says (FeatureBuilder)",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "status rolled_back; 2 charges; refunded []",
+      "milliseconds": 6180
+    },
+    {
+      "name": "E04: a successful payment can be replayed without a second charge",
+      "operations": [
+        "features.replay"
+      ],
+      "verdict": "fail",
+      "evidence": "ApiException: Ductape API request failed",
+      "milliseconds": 4559
+    },
+    {
+      "name": "E05: a failed run can be resumed and charges once",
+      "operations": [
+        "features.resume"
+      ],
+      "verdict": "fail",
+      "evidence": "ApiException: Ductape API request failed",
+      "milliseconds": 6133
+    },
+    {
+      "name": "E08: the same idempotency_key ten times at once charges once",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "fail",
+      "evidence": "10 charges from 10 calls",
+      "milliseconds": 7218
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>ShowTape.Ledger</RootNamespace>
+    <Description>A double-entry ledger: money, accounts and balanced journal entries. No dependencies.</Description>
+  </PropertyGroup>
+
+</Project>

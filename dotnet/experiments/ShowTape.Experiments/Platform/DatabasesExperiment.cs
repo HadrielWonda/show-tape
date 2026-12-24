@@ -86,11 +86,33 @@ internal static class DatabasesExperiment
         });
         await experiment.CheckAsync("delete with an empty where is refused", "databases.delete", () =>
             Claim.RefusedAsync(() => Task.FromResult(database.Delete(On(("where", new Dictionary<string, object?>())))), "delete with an empty where (which empties the table)"));
+        await experiment.CheckAsync("ten overlapping queries all succeed, and so does the next one", "databases.query databases.count", async () =>
+        {
+            var errors = await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => Task.Run(() => CaptureName(() => database.Query(On())))));
+            var next = CaptureName(() => database.Count(On()));
+            database.CloseAll();
+            database.Connect(On());
+            Claim.Holds(errors.All(error => error == "ok") && next == "ok", $"overlapping: {string.Join(", ", errors.CountBy(error => error).Select(pair => $"{pair.Value} {pair.Key}"))}; next call: {next}");
+            return "10 ok, next ok";
+        });
         await experiment.CheckAsync("the table can be dropped", "databases.dropTable", () =>
         {
             database.Raw(On(("query", $"DROP TABLE {table}")));
             Claim.Holds(!database.ListTables(On()).Contains(table), "still listed");
             return Task.FromResult("dropped");
         });
+    }
+
+    private static string CaptureName(Action operation)
+    {
+        try
+        {
+            operation();
+            return "ok";
+        }
+        catch (Exception error)
+        {
+            return error.GetType().Name;
+        }
     }
 }

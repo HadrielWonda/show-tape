@@ -209,12 +209,14 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] Mock providers with the fault engine and call ledger
 - [x] Apps: mock Paystack, Stripe and two email providers as Ductape apps (dev base URLs)
 - [ ] Checkout feature (TypeScript): branch, each, checkpoint, child feature, idempotency key
-- [ ] Payments and ledger (C#): charge, verify, refund, double-entry ledger with value objects
-- [ ] Webhooks: Paystack events into the feature via signal
+- [x] Payments and ledger (C#): charge, verify, refund, double-entry ledger with value objects (`dotnet/src`, `P2-payments`)
+- [x] Webhooks: Paystack events, deduplicated by a conditional database update (`E06`). Not possible through Ductape itself: signals return 404 ([#29](https://github.com/Ductape-LLC/ductape-emails/issues/29)), hosted links fail ([#53](https://github.com/Ductape-LLC/ductape-emails/issues/53)) and `idempotency_key` is ignored ([#49](https://github.com/Ductape-LLC/ductape-emails/issues/49))
 - [ ] Notifications: email and SMS through the mocks; storage: invoice PDFs to Cloudinary
 - [ ] Storefront (small): browse, cart, pay, see order status
 - [x] E02, E03, E04, E07, E08 (`P2-durability`, `P2-control-flow`), E09 and the rate-limit part of E10 (`P2-resilience`), in TypeScript
-- [ ] E05, E06, and the .NET side of E02 to E09
+- [x] E06 in both SDKs; the .NET side of E02, E03, E04 and E08 (`P2-durability`, `P2-payments`)
+- [x] E05 for our own payment service (crash between charge and ledger). Resuming a feature run is blocked: the route returns 404 ([#29](https://github.com/Ductape-LLC/ductape-emails/issues/29))
+- [ ] The .NET side of E07 and E09
 
 **Phase 3: chaos and the Observatory**
 - [ ] Events (Redis broker) and jobs: dispatch, retry, backoff, scheduled reconciliation
@@ -302,6 +304,9 @@ Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
 28. ([#50](https://github.com/Ductape-LLC/ductape-emails/issues/50)) `ctx.feature_id` is a fixed string in published features, so keys built from it repeat across runs.
 29. ([#51](https://github.com/Ductape-LLC/ductape-emails/issues/51)) Child features do not receive their input; `ctx.triggerRollback` does nothing.
 30. ([#52](https://github.com/Ductape-LLC/ductape-emails/issues/52)) Fallbacks and health checks cannot be published; `quota.create` errors are unclear.
+31. ([#53](https://github.com/Ductape-LLC/ductape-emails/issues/53)) App webhooks can be defined, but `enable` and `generateLink` fail in both SDKs.
+32. ([#54](https://github.com/Ductape-LLC/ductape-emails/issues/54)) TypeScript: a feature cannot use `ctx.database.insert`, `upsert` or `query`, and saved database actions reject every product tag. The .NET SDK accepts the tag.
+33. ([#55](https://github.com/Ductape-LLC/ductape-emails/issues/55)) .NET: overlapping database calls fail, and can leave the connection closed until `CloseAll`. `PaymentDatabase` queues its calls because of this.
 
 ## 11. Risks
 

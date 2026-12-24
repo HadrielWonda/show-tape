@@ -1,3 +1,4 @@
+using ShowTape.Experiments.Commerce;
 using ShowTape.Experiments.Harness;
 using ShowTape.Experiments.Platform;
 using ShowTape.Experiments.Support;
@@ -10,6 +11,9 @@ var catalogue = new Dictionary<string, (string Title, Func<Laboratory, Experimen
     ["P1-databases"] = ("Databases: catalogue schema, queries, writes, transactions", DatabasesExperiment.RunAsync),
     ["P1-cache"] = ("Cache: set, get, expiry and invalidation", CacheExperiment.RunAsync),
     ["P1-product"] = ("Products, environments and logs", ProductExperiment.RunAsync),
+    ["P2-payments"] = ("Payments: one charge and balanced books, whatever fails", PaymentsExperiment.RunAsync),
+    ["P2-durability"] = ("Durable payments: retries, rollback, replay, idempotency", DurabilityExperiment.RunAsync),
+    ["E06"] = ("Webhooks: links, and saved database actions", WebhooksExperiment.RunAsync),
 };
 
 Console.SetOut(TextWriter.Null); // the SDK logs to stdout; results go to stderr

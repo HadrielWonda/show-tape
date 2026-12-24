@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="Ductape.Sdk" Version="[0.2.5]" />
+    <ProjectReference Include="..\..\src\ShowTape.Payments\ShowTape.Payments.csproj" />
   </ItemGroup>
 
 </Project>

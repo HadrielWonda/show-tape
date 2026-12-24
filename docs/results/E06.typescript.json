@@ -1,0 +1,88 @@
+{
+  "id": "E06",
+  "title": "Webhooks: links, and one ledger entry per payment",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-24T21:33:07.463Z",
+  "checks": [
+    {
+      "name": "an app webhook and its charge.success event can be defined and read back",
+      "operations": [
+        "actions.createWebhook",
+        "actions.createWebhookEvent",
+        "actions.fetchWebhookEvents"
+      ],
+      "verdict": "pass",
+      "evidence": "events: [\"charge_success\"]",
+      "milliseconds": 1111
+    },
+    {
+      "name": "generateLink gives a Ductape-hosted URL for a product environment",
+      "operations": [
+        "products.generateLink"
+      ],
+      "verdict": "fail",
+      "evidence": "Cannot destructure property 'webhooks' of 'app.versions.find(...)' as it is undefined.",
+      "milliseconds": 1832
+    },
+    {
+      "name": "enable registers the webhook and list shows it",
+      "operations": [
+        "products.enable",
+        "actions.registerWebhooks",
+        "actions.fetchWebhooks"
+      ],
+      "verdict": "fail",
+      "evidence": "Cannot destructure property 'webhooks' of 'app.versions.find(...)' as it is undefined.",
+      "milliseconds": 201
+    },
+    {
+      "name": "the hosted URL accepts a delivery",
+      "operations": [
+        "actions.triggerWebhook"
+      ],
+      "verdict": "blocked",
+      "evidence": "no link was generated",
+      "milliseconds": 0
+    },
+    {
+      "name": "a feature can write to the database with ctx.database.insert",
+      "operations": [
+        "features.define",
+        "databases.insert"
+      ],
+      "verdict": "fail",
+      "evidence": "Feature showtape_record_payment create could not be verified; inspect its catalogue entry before retrying",
+      "milliseconds": 3182
+    },
+    {
+      "name": "a saved database action can be created under the product's own tag",
+      "operations": [
+        "databases.createAction"
+      ],
+      "verdict": "fail",
+      "evidence": "Invalid action tag format. Expected: 'product:database:action', got: 'goose_tape:goosetape:showtape_postgres:showtape_record_payment'",
+      "milliseconds": 1
+    },
+    {
+      "name": "E06: a feature run per webhook, with the reference as idempotency_key, sends one receipt per payment",
+      "operations": [
+        "features.execute",
+        "actions.run"
+      ],
+      "verdict": "fail",
+      "evidence": "40 payments, 47 deliveries (0 failed), 47 receipts",
+      "milliseconds": 4678
+    },
+    {
+      "name": "E06: a conditional update keyed by reference pays each order exactly once",
+      "operations": [
+        "databases.update",
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "40 payments, 47 deliveries (0 failed): 40 orders paid, 40 pending-to-paid changes",
+      "milliseconds": 7134
+    }
+  ]
+}

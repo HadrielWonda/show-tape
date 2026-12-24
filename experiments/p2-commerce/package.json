@@ -8,7 +8,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "durability": "tsx src/durability.ts",
     "resilience": "tsx src/resilience.ts",
-    "control-flow": "tsx src/control-flow.ts"
+    "control-flow": "tsx src/control-flow.ts",
+    "webhooks": "tsx src/webhooks.ts"
   },
   "dependencies": {
     "@ductape/sdk": "0.7.4",

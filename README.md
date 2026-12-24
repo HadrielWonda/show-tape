@@ -6,7 +6,7 @@ Every claim is measured before it is filed. Bugs go to [Ductape-LLC/ductape-emai
 
 ## Status
 
-**Phase 0 (foundation and inventory) is done.** It was measured against `@ductape/sdk` 0.7.4, `Ductape.Sdk` 0.2.5 and `@ductape/cli` 0.7.0 on 2026-12-24.
+**Phase 0 (foundation and inventory) is done, Phase 1 (platform basics) is nearly done, and Phase 2 (the commerce flow) is under way.** Everything was measured against `@ductape/sdk` 0.7.4, `Ductape.Sdk` 0.2.5 and `@ductape/cli` 0.7.0 on 2026-12-24.
 
 | Piece | State |
 |---|---|
@@ -17,8 +17,9 @@ Every claim is measured before it is filed. Bugs go to [Ductape-LLC/ductape-emai
 | Upstash Redis as the Ductape cache and job queue | works |
 | CloudAMQP RabbitMQ as the event broker | works, but environments are not isolated ([#42](https://github.com/Ductape-LLC/ductape-emails/issues/42)) |
 | Upstash Redis as the event broker | blocked: no TLS ([#34](https://github.com/Ductape-LLC/ductape-emails/issues/34)) |
-
-Next is Phase 1: sessions, secrets, databases, APIs, events and features, built in both SDKs.
+| Sessions, secrets, databases, cache and product APIs, in both SDKs | measured: [results](docs/results) |
+| Payments and a double-entry ledger in C#, under outages, crashes and simultaneous calls | 8 of 8 checks pass |
+| Durable features, webhooks and resilience | measured; several Ductape features do not work yet, see the issues below |
 
 ## Issues filed so far
 
@@ -33,6 +34,19 @@ Next is Phase 1: sessions, secrets, databases, APIs, events and features, built 
 | [#40](https://github.com/Ductape-LLC/ductape-emails/issues/40) | Docs: portable functions, README examples, contradictions, stale pages |
 | [#41](https://github.com/Ductape-LLC/ductape-emails/issues/41) | `events.testConnection` never decrypts the broker config; `topics.create` drops reused names |
 | [#42](https://github.com/Ductape-LLC/ductape-emails/issues/42) | RabbitMQ queues are not scoped by environment; a `connect()` race crashes the process |
+| [#43](https://github.com/Ductape-LLC/ductape-emails/issues/43) | .NET: a database delete with an empty `where` empties the table |
+| [#44](https://github.com/Ductape-LLC/ductape-emails/issues/44) | Database API: schema calls, empty filters, column sizes, unclear errors |
+| [#45](https://github.com/Ductape-LLC/ductape-emails/issues/45) | `caches.set` does not replace an existing value |
+| [#46](https://github.com/Ductape-LLC/ductape-emails/issues/46) | `logs.fetch` returns 500; .NET finds no active sessions |
+| [#47](https://github.com/Ductape-LLC/ductape-emails/issues/47) | A port in an app's `base_url` is read as a variable |
+| [#48](https://github.com/Ductape-LLC/ductape-emails/issues/48) | `define` drops step rollbacks; `compensate` does nothing |
+| [#49](https://github.com/Ductape-LLC/ductape-emails/issues/49) | `idempotency_key` is ignored: ten calls, ten charges |
+| [#50](https://github.com/Ductape-LLC/ductape-emails/issues/50) | `ctx.feature_id` is a fixed string in published features |
+| [#51](https://github.com/Ductape-LLC/ductape-emails/issues/51) | Child features lose their input; `triggerRollback` does nothing |
+| [#52](https://github.com/Ductape-LLC/ductape-emails/issues/52) | Fallbacks and health checks cannot be published |
+| [#53](https://github.com/Ductape-LLC/ductape-emails/issues/53) | App webhooks cannot be enabled or linked |
+| [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54) | Features cannot use `ctx.database.insert`; saved actions reject product tags (TypeScript) |
+| [#55](https://github.com/Ductape-LLC/ductape-emails/issues/55) | .NET: overlapping database calls fail and can close the connection |
 
 GooseTape's [#27](https://github.com/Ductape-LLC/ductape-emails/issues/27), [#28](https://github.com/Ductape-LLC/ductape-emails/issues/28), [#29](https://github.com/Ductape-LLC/ductape-emails/issues/29), [#30](https://github.com/Ductape-LLC/ductape-emails/issues/30), [#31](https://github.com/Ductape-LLC/ductape-emails/issues/31), [#32](https://github.com/Ductape-LLC/ductape-emails/issues/32), [#33](https://github.com/Ductape-LLC/ductape-emails/issues/33) all have new 0.7.4 evidence in their comments.
 
@@ -41,8 +55,9 @@ GooseTape's [#27](https://github.com/Ductape-LLC/ductape-emails/issues/27), [#28
 ```
 ts/platform/            shared TypeScript plumbing: validated config, Ductape and Redis clients, setup scripts
 tools/inventory/        reads both SDKs' public surface and builds the coverage matrix
-dotnet/                 .NET solution: the reflection inventory (C# experiments come in Phase 1)
-experiments/            one folder per experiment (e01-goosetape-regressions so far)
+mocks/                  mock Paystack, Stripe, email and SMS with injectable faults
+dotnet/                 .NET solution: ledger, payments, C# experiments, tests, reflection inventory
+experiments/            TypeScript experiments, one folder per phase
 docs/                   the plan, the coverage matrix and experiment reports
 ```
 
@@ -57,6 +72,8 @@ npm run setup:product           # dev, stg and prd environments in your Ductape 
 npm run setup:resources         # registers Postgres and the brokers, then checks each connection
 npm run inventory               # regenerates docs/coverage
 npm run regressions             # re-runs E01 and writes docs/regressions
+npm run webhooks -w @showtape/p2-commerce                              # one TypeScript experiment
+dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment
 ```
 
 Checks: `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `dotnet build dotnet/ShowTape.slnx`.

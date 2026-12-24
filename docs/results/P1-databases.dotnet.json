@@ -3,7 +3,7 @@
   "title": "Databases: catalogue schema, queries, writes, transactions",
   "sdk": "dotnet",
   "sdkVersion": "0.2.5",
-  "ranAt": "2026-12-24T19:59:43.0449558+00:00",
+  "ranAt": "2026-12-24T21:42:36.5641982+00:00",
   "checks": [
     {
       "name": "connect and list tables",
@@ -12,8 +12,8 @@
         "databases.listTables"
       ],
       "verdict": "pass",
-      "evidence": "2 tables",
-      "milliseconds": 10340
+      "evidence": "5 tables",
+      "milliseconds": 3793
     },
     {
       "name": "raw SQL creates the catalogue table",
@@ -22,7 +22,7 @@
       ],
       "verdict": "pass",
       "evidence": "created and listed",
-      "milliseconds": 499
+      "milliseconds": 435
     },
     {
       "name": "insert writes one row and many rows",
@@ -31,7 +31,7 @@
       ],
       "verdict": "pass",
       "evidence": "counts 1 and 2; returned {\"data\":[{\"sku\":\"A\",\"name\":\"Tape\",\"price\":10.50,\"stock\":5}],\"count\":1,\"insertedIds\":[\"A\"],\"inserted\":1}",
-      "milliseconds": 1275
+      "milliseconds": 926
     },
     {
       "name": "query filters with comparison operators",
@@ -40,7 +40,7 @@
       ],
       "verdict": "pass",
       "evidence": "price > 15 gives B and C; price comes back as Number",
-      "milliseconds": 672
+      "milliseconds": 667
     },
     {
       "name": "update and upsert change the right rows",
@@ -50,7 +50,7 @@
       ],
       "verdict": "pass",
       "evidence": "3 rows still, B replaced",
-      "milliseconds": 1446
+      "milliseconds": 1945
     },
     {
       "name": "count and sum agree with the data",
@@ -60,7 +60,7 @@
       ],
       "verdict": "pass",
       "evidence": "3 and 11",
-      "milliseconds": 387
+      "milliseconds": 408
     },
     {
       "name": "a rolled-back transaction leaves nothing behind",
@@ -70,7 +70,7 @@
       ],
       "verdict": "pass",
       "evidence": "row absent after rollback",
-      "milliseconds": 3719
+      "milliseconds": 3583
     },
     {
       "name": "a committed transaction is visible, and only after commit",
@@ -80,7 +80,7 @@
       ],
       "verdict": "pass",
       "evidence": "0 rows seen from outside before commit, 1 after",
-      "milliseconds": 1473
+      "milliseconds": 1121
     },
     {
       "name": "delete removes only what matches",
@@ -89,7 +89,7 @@
       ],
       "verdict": "pass",
       "evidence": "left: A,B,TX2",
-      "milliseconds": 383
+      "milliseconds": 826
     },
     {
       "name": "delete with an empty where is refused",
@@ -98,7 +98,17 @@
       ],
       "verdict": "fail",
       "evidence": "delete with an empty where (which empties the table): not refused",
-      "milliseconds": 190
+      "milliseconds": 203
+    },
+    {
+      "name": "ten overlapping queries all succeed, and so does the next one",
+      "operations": [
+        "databases.query",
+        "databases.count"
+      ],
+      "verdict": "fail",
+      "evidence": "overlapping: 9 NpgsqlOperationInProgressException, 1 ok; next call: ok",
+      "milliseconds": 2660
     },
     {
       "name": "the table can be dropped",
@@ -107,7 +117,7 @@
       ],
       "verdict": "pass",
       "evidence": "dropped",
-      "milliseconds": 805
+      "milliseconds": 404
     }
   ]
 }

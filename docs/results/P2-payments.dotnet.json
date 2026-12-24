@@ -1,0 +1,88 @@
+{
+  "id": "P2-payments",
+  "title": "Payments: one charge and balanced books, whatever fails",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T21:42:35.9920361+00:00",
+  "checks": [
+    {
+      "name": "a payment charges once and is recorded",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "paid twice in a row: 1 charge, recorded",
+      "milliseconds": 2255
+    },
+    {
+      "name": "E08: ten simultaneous payments of one order charge once",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "10 calls, 9 told it was in progress: 1 charge, recorded",
+      "milliseconds": 5735
+    },
+    {
+      "name": "a provider outage records nothing, and resuming completes the payment",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "503, then resumed: 1 charge, recorded",
+      "milliseconds": 4191
+    },
+    {
+      "name": "a connection dropped after the charge does not lose or repeat it",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "answer lost, verified instead: 1 charge, recorded",
+      "milliseconds": 819
+    },
+    {
+      "name": "E05: a crash between the charge and the ledger is repaired without a second charge",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "crashed, then resumed: 1 charge, recorded",
+      "milliseconds": 1278
+    },
+    {
+      "name": "five simultaneous refunds of 40 from a payment of 100 give back 80",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "2 accepted, 3 refused, 80 refunded",
+      "milliseconds": 9015
+    },
+    {
+      "name": "one refund id sent five times at once refunds once",
+      "operations": [
+        "actions.run",
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "1 refund",
+      "milliseconds": 6966
+    },
+    {
+      "name": "the books balance and agree with what the provider really did",
+      "operations": [
+        "databases.raw"
+      ],
+      "verdict": "pass",
+      "evidence": "clearing 610 equals charges minus refunds at the provider; all accounts sum to 0",
+      "milliseconds": 1071
+    }
+  ]
+}

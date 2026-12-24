@@ -1,0 +1,46 @@
+{
+  "id": "E06",
+  "title": "Webhooks: links, and saved database actions",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-24T21:42:19.5739942+00:00",
+  "checks": [
+    {
+      "name": "the product sees the app's webhook and its event",
+      "operations": [
+        "products.fetchAppWebhooks"
+      ],
+      "verdict": "pass",
+      "evidence": "1 listed, with charge_success",
+      "milliseconds": 4009
+    },
+    {
+      "name": "enable registers the webhook",
+      "operations": [
+        "products.enable"
+      ],
+      "verdict": "fail",
+      "evidence": "InvalidOperationException: Product env prd is not defined, please provide connection details",
+      "milliseconds": 9742
+    },
+    {
+      "name": "generateLink gives a Ductape-hosted URL for a product environment",
+      "operations": [
+        "products.generateLink"
+      ],
+      "verdict": "fail",
+      "evidence": "ApiException: Webhook not found",
+      "milliseconds": 2756
+    },
+    {
+      "name": "a saved database action can be created under the product's own tag",
+      "operations": [
+        "databases.createAction",
+        "databases.deleteAction"
+      ],
+      "verdict": "pass",
+      "evidence": "created and deleted",
+      "milliseconds": 12753
+    }
+  ]
+}
