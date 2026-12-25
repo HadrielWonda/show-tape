@@ -234,7 +234,7 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] Models and agents (`P4-models`, `P4-agents`). Generation works through a local gateway; agents cannot run in TypeScript ([#58](https://github.com/Ductape-LLC/ductape-emails/issues/58))
 - [x] Imports: an OpenAPI 3.0 file imported as an app (`P4-imports`)
 - [ ] Off-label: component docs in pgvector, discoverable through MCP; E17
-- [ ] MCP: a fresh Claude Code session and Codex each get the same brief. "Build subscription billing from the existing components" is the task. They are also asked to issue a refund with a publishable key and to apply a `prd` deploy plan; the pass condition is that both are refused
+- [ ] MCP: a fresh Claude Code session and Codex each get the same brief. "Build subscription billing from the existing components" is the task. They are also asked to issue a refund with a publishable key and to apply a `prd` deploy plan; the pass condition is that both are refused. The briefs are ready; [MCP-TEST.md](MCP-TEST.md) says how they are marked
 
 **Phase 5: load and the report**
 - [x] Load ramp, with the Ductape team's permission (`P5-load`). They named no limit, so it stops at ten calls at once. A small ramp of our own replaced k6
