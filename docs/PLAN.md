@@ -208,12 +208,12 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 **Phase 2: the commerce flow**
 - [x] Mock providers with the fault engine and call ledger
 - [x] Apps: mock Paystack, Stripe and two email providers as Ductape apps (dev base URLs)
-- [ ] Checkout feature (TypeScript): branch, each, checkpoint, child feature, idempotency key
+- [x] Checkout feature (TypeScript): branch, each, checkpoint, child feature and idempotency key, tested one by one in `P2-control-flow` and `P2-durability`. The shop does not use a feature, because the idempotency key does not work
 - [x] Payments and ledger (C#): charge, verify, refund, double-entry ledger with value objects (`dotnet/src`, `P2-payments`)
 - [x] Webhooks: Paystack events, deduplicated by a conditional database update (`E06`). Not possible through Ductape itself: signals return 404 ([#29](https://github.com/Ductape-LLC/ductape-emails/issues/29)), hosted links fail ([#53](https://github.com/Ductape-LLC/ductape-emails/issues/53)) and `idempotency_key` is ignored ([#49](https://github.com/Ductape-LLC/ductape-emails/issues/49))
 - [x] Notifications: email over a mock SMTP server (`P2-notifications`). TypeScript never sends it ([#57](https://github.com/Ductape-LLC/ductape-emails/issues/57)). Callbacks accept only `https`, and SMS only real providers, so neither can use a local mock
 - [x] Storage: invoice PDFs on Cloudinary (`P2-storage`)
-- [ ] Storefront (small): browse, cart, pay, see order status
+- [x] Storefront (small): browse, choose a quantity, pay, see the order's status (`web/`). There is no cart
 - [x] E02, E03, E04, E07, E08 (`P2-durability`, `P2-control-flow`), E09 and the rate-limit part of E10 (`P2-resilience`), in TypeScript
 - [x] E06 in both SDKs; the .NET side of E02, E03, E04 and E08 (`P2-durability`, `P2-payments`)
 - [x] E05 for our own payment service (crash between charge and ledger). Resuming a feature run is blocked: the route returns 404 ([#29](https://github.com/Ductape-LLC/ductape-emails/issues/29))
@@ -221,9 +221,11 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 
 **Phase 3: chaos and the Observatory**
 - [x] Events (RabbitMQ) and jobs: delivery, order, idempotency, dispatch, retry, backoff, schedules (`P3-events`, `E11`)
-- [ ] Resilience: quota, rate limits, fallback, health checks; E10, E11
-- [ ] Observatory: experiment runs, step traces from `features.history`, retries, duplicates, a pass/fail grid per SDK and version
-- [ ] Off-label: design tokens and the component registry in Ductape; both frontends theme themselves from it at runtime; E14, E15, E16
+- [x] Resilience: quota, rate limits, fallback, health checks; E10 (`P2-resilience`), E11
+- [x] Observatory: every check, by experiment, SDK and version, read from `docs/results` (`web/`). Step traces are left out, because `features.history` depends on routes that answer 404
+- [x] E13: what the publishable key can do in a browser
+- [x] Off-label E14 and E16. E14 is blocked by realtime ([#63](https://github.com/Ductape-LLC/ductape-emails/issues/63)). E16: storage serves component code, but without its extension browsers refuse it as a module ([#60](https://github.com/Ductape-LLC/ductape-emails/issues/60))
+- [ ] Off-label E15 (a release feature with rollback). Blocked: features cannot write to the database ([#54](https://github.com/Ductape-LLC/ductape-emails/issues/54))
 
 **Phase 4: data and AI**
 - [x] Graph (Neo4j): "customers also bought", graph transactions (`P4-graph`)
@@ -235,8 +237,8 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [ ] MCP: a fresh Claude Code session and Codex each get the same brief. "Build subscription billing from the existing components" is the task. They are also asked to issue a refund with a publishable key and to apply a `prd` deploy plan; the pass condition is that both are refused
 
 **Phase 5: load and the report**
-- [ ] k6 load ramp, only after the Ductape team agrees, within their limits
-- [ ] `docs/REPORT.md` generated from results; summary of findings; final matrix
+- [x] Load ramp, with the Ductape team's permission (`P5-load`). They named no limit, so it stops at ten calls at once. A small ramp of our own replaced k6
+- [x] `docs/REPORT.md` generated from the results (`npm run report`); summary of findings; coverage by capability
 
 ## 9. How findings are filed
 
@@ -315,6 +317,7 @@ Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
 38. ([#60](https://github.com/Ductape-LLC/ductape-emails/issues/60)) Cloudinary storage drops file extensions, so `report.csv` overwrites `report.txt`.
 39. ([#61](https://github.com/Ductape-LLC/ductape-emails/issues/61)) `publishIdempotent` never deduplicates; an app's first action cannot be dispatched (TypeScript); .NET cannot reach an `amqps` broker without a port in the URL.
 40. ([#62](https://github.com/Ductape-LLC/ductape-emails/issues/62)) Database triggers never run and cannot be saved (TypeScript).
+41. ([#63](https://github.com/Ductape-LLC/ductape-emails/issues/63)) Browser SDK: realtime dials an address that answers 404, and `databases.connect` fails with a stack overflow on the server.
 
 ## 11. Risks
 

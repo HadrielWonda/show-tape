@@ -6,3 +6,6 @@ package-lock.json
 dotnet
 *.md
 docs/results
+**/.next
+**/next-env.d.ts
+docs/REPORT.md

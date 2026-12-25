@@ -1,0 +1,36 @@
+{
+  "id": "P5-load",
+  "title": "Load: a gentle ramp to ten calls at once",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T05:21:07.935Z",
+  "checks": [
+    {
+      "name": "reading the catalogue in Ductape Cloud stays error-free",
+      "operations": [
+        "features.fetch"
+      ],
+      "verdict": "pass",
+      "evidence": "1 at once: 61 calls, 5.1/s, median 186 ms, p95 217 ms, 0 errors; 2 at once: 103 calls, 8.5/s, median 194 ms, p95 503 ms, 0 errors; 5 at once: 278 calls, 22.2/s, median 196 ms, p95 528 ms, 0 errors; 10 at once: 493 calls, 40.6/s, median 201 ms, p95 618 ms, 0 errors",
+      "milliseconds": 48847
+    },
+    {
+      "name": "running an app action stays error-free, and every call charges exactly once",
+      "operations": [
+        "actions.run"
+      ],
+      "verdict": "pass",
+      "evidence": "1 at once: 611 calls, 50.7/s, median 14 ms, p95 52 ms, 0 errors; 2 at once: 552 calls, 45.8/s, median 36 ms, p95 84 ms, 0 errors; 5 at once: 452 calls, 37.5/s, median 116 ms, p95 244 ms, 0 errors; 10 at once: 350 calls, 28.5/s, median 312 ms, p95 619 ms, 0 errors; 1965 charges for 1965 calls",
+      "milliseconds": 48582
+    },
+    {
+      "name": "a client is as fast after 40 s of steady use as at the start",
+      "operations": [
+        "actions.run"
+      ],
+      "verdict": "pass",
+      "evidence": "median per 8 s, one call at a time: 28, 24, 25, 21, 21 ms",
+      "milliseconds": 40070
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@showtape/p5-load",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 5: a gentle load ramp against Ductape Cloud, with the Ductape team's permission.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "load": "tsx src/load.ts"
+  },
+  "dependencies": {
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0"
+  }
+}

@@ -15,6 +15,8 @@ export default tseslint.config(
       '**/coverage/**',
       'dotnet/**',
       'neon.ts',
+      '**/.next/**',
+      '**/next-env.d.ts',
       'experiments/*/probe/**',
     ],
   },
@@ -46,6 +48,11 @@ export default tseslint.config(
   {
     files: ['**/*.test.ts', 'experiments/**/*.ts', '**/cli/**/*.ts'],
     rules: { 'max-lines-per-function': 'off', 'max-depth': ['error', 2] },
+  },
+  {
+    // A component is mostly markup, which reads best in one piece.
+    files: ['web/**/*.tsx'],
+    rules: { 'max-lines-per-function': ['error', { max: 70, skipBlankLines: true, skipComments: true }] },
   },
   {
     files: ['**/*.js', '**/*.config.ts'],

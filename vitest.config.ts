@@ -19,7 +19,13 @@ module.registerHooks?.({
 
 export default defineConfig({
   test: {
-    include: ['ts/**/*.test.ts', 'tools/**/*.test.ts', 'mocks/**/*.test.ts', 'experiments/**/*.test.ts'],
+    include: [
+      'ts/**/*.test.ts',
+      'tools/**/*.test.ts',
+      'mocks/**/*.test.ts',
+      'experiments/**/*.test.ts',
+      'web/src/**/*.test.ts',
+    ],
     execArgv: ['--import', `data:text/javascript,${encodeURIComponent(upperCaseDriveLetter)}`],
     coverage: {
       provider: 'v8',

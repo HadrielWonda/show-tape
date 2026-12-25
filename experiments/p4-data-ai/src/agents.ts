@@ -99,7 +99,6 @@ await runExperiment('P4-agents', 'Agents: a support assistant with tools', async
     {
       name: 'a tool with requiresConfirmation does not run without one',
       operations: ['agents.run'],
-      security: true,
       limit: 60_000,
     },
     async () => {

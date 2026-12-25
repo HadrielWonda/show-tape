@@ -6,7 +6,8 @@
   "description": "Phase 2 experiments: provider apps, durable features, webhooks, signals, fallback, storage and notifications.",
   "exports": {
     "./provider-app": "./src/setup/provider-app.ts",
-    "./providers": "./src/setup/providers.ts"
+    "./providers": "./src/setup/providers.ts",
+    "./storage": "./src/setup/storage.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

@@ -1,0 +1,24 @@
+{
+  "name": "@showtape/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The storefront and the Observatory.",
+  "scripts": {
+    "dev": "next dev --webpack --port 3100",
+    "build": "next build --webpack",
+    "start": "next start --port 3100",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/platform": "0.1.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
+  }
+}

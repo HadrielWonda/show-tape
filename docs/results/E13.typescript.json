@@ -1,0 +1,90 @@
+{
+  "id": "E13",
+  "title": "The publishable key alone cannot reach customer data",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T05:23:26.590Z",
+  "checks": [
+    {
+      "name": "the publishable key without a session cannot read the orders table",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 592
+    },
+    {
+      "name": "the publishable key without a session cannot insert an order",
+      "operations": [
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 369
+    },
+    {
+      "name": "the publishable key without a session cannot list the stored files",
+      "operations": [
+        "storage.list"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 166
+    },
+    {
+      "name": "the publishable key without a session cannot run a feature",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 239
+    },
+    {
+      "name": "a made-up session token cannot read the orders table",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 197
+    },
+    {
+      "name": "a made-up session token cannot insert an order",
+      "operations": [
+        "databases.insert"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 365
+    },
+    {
+      "name": "a made-up session token cannot list the stored files",
+      "operations": [
+        "storage.list"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Integration not found",
+      "milliseconds": 236
+    },
+    {
+      "name": "a made-up session token cannot run a feature",
+      "operations": [
+        "features.execute"
+      ],
+      "verdict": "pass",
+      "evidence": "refused: Authentication failed",
+      "milliseconds": 232
+    },
+    {
+      "name": "control: a signed-in customer can use the browser SDK",
+      "operations": [
+        "databases.query"
+      ],
+      "verdict": "pass",
+      "evidence": "3 rows",
+      "milliseconds": 361
+    }
+  ]
+}

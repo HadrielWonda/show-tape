@@ -1,0 +1,36 @@
+{
+  "id": "E16",
+  "title": "Off-label: component code served from storage",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:58:44.507Z",
+  "checks": [
+    {
+      "name": "a component bundle can be stored and fetched by URL",
+      "operations": [
+        "storage.upload"
+      ],
+      "verdict": "pass",
+      "evidence": "same bytes",
+      "milliseconds": 3996
+    },
+    {
+      "name": "browsers accept it as a module script",
+      "operations": [
+        "storage.upload"
+      ],
+      "verdict": "fail",
+      "evidence": "content-type application/octet-stream, CORS *",
+      "milliseconds": 93
+    },
+    {
+      "name": "a changed file no longer matches the integrity hash of the release",
+      "operations": [
+        "storage.upload"
+      ],
+      "verdict": "pass",
+      "evidence": "new URL differs: true, old URL still serves the release: true",
+      "milliseconds": 926
+    }
+  ]
+}

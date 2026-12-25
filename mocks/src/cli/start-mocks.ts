@@ -1,8 +1,20 @@
-import { messaging, MockServer, paystack, SmtpServer, stripe, type MockProvider } from '../index.js';
+import {
+  messaging,
+  MockServer,
+  paystack,
+  paystackSignature,
+  SmtpServer,
+  stripe,
+  type MockProvider,
+} from '../index.js';
+
+// Paystack's events go to the storefront when both are set, as they are in .env.example.
+const { PAYSTACK_WEBHOOK_URL: url = '', PAYSTACK_SECRET_KEY: secret = '' } = process.env;
+const webhook = url && secret ? { url, sign: paystackSignature(secret) } : undefined;
 
 /** Starts every mock on a fixed local port. Usage: `npm run mocks` */
 const PROVIDERS: Readonly<Record<string, readonly [number, MockProvider]>> = {
-  paystack: [4101, paystack()],
+  paystack: [4101, paystack(webhook)],
   stripe: [4102, stripe()],
   'email-primary': [4103, messaging('email')],
   'email-backup': [4104, messaging('email')],

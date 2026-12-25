@@ -1,0 +1,224 @@
+[
+  {
+    "number": 43,
+    "severity": "high",
+    "sdk": ".NET",
+    "title": "A database delete with an empty `where` empties the table"
+  },
+  {
+    "number": 56,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "Graph calls by node id also change the node with internal id 4 (Neo4j 5)"
+  },
+  {
+    "number": 60,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "Storage drops file extensions, so `report.csv` overwrites `report.txt`"
+  },
+  {
+    "number": 59,
+    "severity": "high",
+    "sdk": "both",
+    "title": "Warehouse: .NET reports a rollback that did not happen; no usable sources in TypeScript"
+  },
+  {
+    "number": 49,
+    "severity": "high",
+    "sdk": "both",
+    "title": "`idempotency_key` is ignored: ten calls, ten charges"
+  },
+  {
+    "number": 55,
+    "severity": "high",
+    "sdk": ".NET",
+    "title": "Overlapping database calls fail and can close the connection"
+  },
+  {
+    "number": 42,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "RabbitMQ queues are shared by all environments; a connect race crashes the process"
+  },
+  {
+    "number": 35,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "`events.create` makes stg and prd use the dev secret"
+  },
+  {
+    "number": 57,
+    "severity": "high",
+    "sdk": "both",
+    "title": "Emails are never sent but reported as sent (TypeScript); neither SDK reports a failed send"
+  },
+  {
+    "number": 58,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "Stored model API keys are never used; agents cannot be saved or run"
+  },
+  {
+    "number": 48,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "`define` drops step rollbacks; `compensate` does nothing"
+  },
+  {
+    "number": 62,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "Database triggers never run and cannot be saved"
+  },
+  {
+    "number": 61,
+    "severity": "medium",
+    "sdk": "both",
+    "title": "`publishIdempotent` does not deduplicate; an app's first action cannot be dispatched; .NET cannot reach an `amqps` broker"
+  },
+  {
+    "number": 34,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "The Redis broker has no TLS, and a failed connection crashes the process"
+  },
+  {
+    "number": 31,
+    "severity": "medium",
+    "sdk": "both",
+    "title": "Step retries are stored but never applied"
+  },
+  {
+    "number": 33,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "`feature.dispatch` always throws"
+  },
+  {
+    "number": 29,
+    "severity": "medium",
+    "sdk": "both",
+    "title": "Status, signal, replay and resume routes answer 404"
+  },
+  {
+    "number": 51,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "Child features lose their input; `triggerRollback` does nothing"
+  },
+  {
+    "number": 52,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "Fallbacks and health checks cannot be published"
+  },
+  {
+    "number": 53,
+    "severity": "medium",
+    "sdk": "both",
+    "title": "App webhooks cannot be enabled or linked"
+  },
+  {
+    "number": 54,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "Features cannot use `ctx.database.insert`; saved actions reject product tags"
+  },
+  {
+    "number": 63,
+    "severity": "medium",
+    "sdk": "browser",
+    "title": "Realtime dials an address that answers 404; `databases.connect` fails on the server"
+  },
+  {
+    "number": 45,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "`caches.set` does not replace an existing value"
+  },
+  {
+    "number": 46,
+    "severity": "medium",
+    "sdk": "both",
+    "title": "`logs.fetch` always answers 500; .NET finds no active sessions"
+  },
+  {
+    "number": 50,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "`ctx.feature_id` is one fixed string for every run"
+  },
+  {
+    "number": 28,
+    "severity": "medium",
+    "sdk": "TypeScript",
+    "title": "`close()` resolves with results still queued"
+  },
+  {
+    "number": 32,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "A failed run says `rolled_back` when nothing was"
+  },
+  {
+    "number": 36,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "`databases.testConnection` always reports `connected: false`"
+  },
+  {
+    "number": 37,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "`feature.execute` ignores the client's product and environment"
+  },
+  {
+    "number": 38,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "`monitor()` fails if any SDK call came first"
+  },
+  {
+    "number": 39,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "Server validation disagrees with the SDK types"
+  },
+  {
+    "number": 41,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "`events.testConnection` cannot test any broker"
+  },
+  {
+    "number": 44,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "Database API: schema calls, empty filters, column sizes, unclear errors"
+  },
+  {
+    "number": 47,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "A port in an app's `base_url` is read as a variable"
+  },
+  {
+    "number": 27,
+    "severity": "low",
+    "sdk": "TypeScript",
+    "title": "The ESM type entry gives the default export the type `any`"
+  },
+  {
+    "number": 30,
+    "severity": "low",
+    "sdk": "CLI",
+    "title": "`ductape login --browser` crashes on Windows"
+  },
+  {
+    "number": 40,
+    "severity": "low",
+    "sdk": "docs",
+    "title": "Portable functions, README examples, contradictions, stale pages"
+  }
+]

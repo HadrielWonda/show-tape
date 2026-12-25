@@ -435,3 +435,7 @@ coverage/
 
 # Failed security checks: reported privately, never published
 docs/results/private/
+.next/
+next-env.d.ts
+# Tests of security problems that are reported privately and not fixed yet.
+experiments/**/private/

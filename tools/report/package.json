@@ -1,0 +1,11 @@
+{
+  "name": "@showtape/report",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates docs/REPORT.md from the saved results, the coverage matrix and the list of filed issues.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "report": "tsx src/cli/build-report.ts"
+  }
+}

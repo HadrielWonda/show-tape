@@ -1,0 +1,205 @@
+.observatory {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.25rem 5rem;
+}
+
+.observatory h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+}
+
+.lead {
+  max-width: 46rem;
+  color: var(--ink-soft);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3.5rem;
+  margin: 2rem 0;
+}
+
+.tiles dt {
+  font-weight: 600;
+}
+
+.tiles dt span,
+.tiles dd span {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tiles dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.filter,
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.filter {
+  margin-bottom: 1rem;
+}
+
+.filter a {
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.filter a[aria-current] {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.key {
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.experiments {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.experiments details + details {
+  border-top: 1px solid var(--line);
+}
+
+.experiments summary {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(10rem, 1fr) minmax(0, 17rem) minmax(0, 13rem);
+  align-items: start;
+  gap: 0.25rem 1.25rem;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.experiments summary:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.experiment-id {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  line-height: 1.75;
+}
+
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.pips-name {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pips.none {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.pip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pip-pass {
+  background: var(--good);
+  color: #0b0b0b;
+}
+
+.pip-fail {
+  background: var(--critical);
+}
+
+.pip-blocked {
+  border: 1px solid var(--idle);
+  color: var(--ink-soft);
+}
+
+.experiments table {
+  width: calc(100% - 2rem);
+  margin: 0.5rem 1rem 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.experiments caption {
+  padding: 0.4rem 0;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.experiments td,
+.experiments th {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.experiments td:first-child {
+  width: 6.5rem;
+  white-space: nowrap;
+}
+
+.experiments th {
+  width: 40%;
+}
+
+.evidence {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 52rem) {
+  .experiments summary {
+    grid-template-columns: 1fr;
+  }
+
+  .experiments tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .experiments td,
+  .experiments th {
+    display: block;
+    width: auto;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .key {
+    margin-left: 0;
+  }
+}

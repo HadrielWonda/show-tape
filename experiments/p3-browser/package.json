@@ -1,0 +1,21 @@
+{
+  "name": "@showtape/p3-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 experiments with Ductape's browser SDK: what a publishable key can do, and live design tokens.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "publishable-key": "tsx src/publishable-key.ts",
+    "live-tokens": "tsx src/live-tokens.ts",
+    "component-code": "tsx src/component-code.ts"
+  },
+  "dependencies": {
+    "@ductape/client": "0.0.6",
+    "@ductape/sdk": "0.7.4",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "@showtape/platform": "0.1.0"
+  }
+}

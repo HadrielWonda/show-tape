@@ -11,11 +11,12 @@
     "ts/*",
     "tools/*",
     "experiments/*",
-    "mocks"
+    "mocks",
+    "web"
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint .",
+    "lint": "node --max-old-space-size=4096 node_modules/eslint/bin/eslint.js .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -24,7 +25,9 @@
     "inventory": "npm run inventory --workspace @showtape/inventory",
     "regressions": "npm run all --workspace @showtape/e01-goosetape-regressions",
     "setup:resources": "npm run setup:resources --workspace @showtape/platform",
-    "mocks": "npm run start --workspace @showtape/mocks"
+    "mocks": "npm run start --workspace @showtape/mocks",
+    "web": "npm run dev --workspace @showtape/web",
+    "report": "npm run report --workspace @showtape/report"
   },
   "dependencies": {
     "@neon/config": "^1.19.0",

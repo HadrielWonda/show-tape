@@ -1,0 +1,37 @@
+{
+  "id": "E14",
+  "title": "Off-label: a design token changes in every open app",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:56:38.807Z",
+  "checks": [
+    {
+      "name": "the browser SDK connects with its default address",
+      "operations": [
+        "databases.subscribe"
+      ],
+      "verdict": "fail",
+      "evidence": "WebSocket connection failed",
+      "milliseconds": 523
+    },
+    {
+      "name": "the browser SDK connects to realtime.ductape.app",
+      "operations": [
+        "databases.subscribe"
+      ],
+      "verdict": "fail",
+      "evidence": "Maximum call stack size exceeded",
+      "milliseconds": 1967
+    },
+    {
+      "name": "E14: a changed token reaches an open client within 2000 ms",
+      "operations": [
+        "databases.subscribe",
+        "databases.update"
+      ],
+      "verdict": "blocked",
+      "evidence": "no realtime connection",
+      "milliseconds": 0
+    }
+  ]
+}
