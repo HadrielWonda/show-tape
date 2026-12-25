@@ -41,6 +41,20 @@ export async function sleep(milliseconds: number): Promise<void> {
 }
 
 /**
+ * Repeats a read until it holds: Ductape's catalogue can take seconds to show what was just written.
+ *
+ * @param read - Returns whether the write is visible yet; an error counts as "not yet".
+ * @param milliseconds - How long to keep trying.
+ */
+export async function eventually(read: () => Promise<boolean>, milliseconds = 15_000): Promise<void> {
+  const deadline = Date.now() + milliseconds;
+  while (!(await read().catch(() => false))) {
+    if (Date.now() > deadline) throw new Error(`not visible after ${String(milliseconds)} ms`);
+    await sleep(500);
+  }
+}
+
+/**
  * Runs one experiment, saves its report to `docs/results` and exits (consumers and pools keep Node alive).
  *
  * @param id - Experiment id, also the file name.

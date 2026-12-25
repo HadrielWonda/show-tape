@@ -1,0 +1,75 @@
+{
+  "id": "E11",
+  "title": "Jobs: retries with backoff, schedules, two workers",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:25:01.382Z",
+  "checks": [
+    {
+      "name": "a dispatched action runs once and its job ends as completed",
+      "operations": [
+        "actions.dispatch",
+        "jobs.get"
+      ],
+      "verdict": "pass",
+      "evidence": "1 email, status completed",
+      "milliseconds": 6613
+    },
+    {
+      "name": "E11: a job with retries: 3 survives two 503s, waiting about 1 s and then 2 s",
+      "operations": [
+        "actions.dispatch",
+        "jobs.getHistory"
+      ],
+      "verdict": "pass",
+      "evidence": "3 requests, gaps [3031,4070] ms, status running, last error: Service Unavailable",
+      "milliseconds": 9470
+    },
+    {
+      "name": "ten jobs and two workers make ten emails",
+      "operations": [
+        "actions.dispatch",
+        "jobs.getStats"
+      ],
+      "verdict": "pass",
+      "evidence": "10 emails",
+      "milliseconds": 17968
+    },
+    {
+      "name": "start_at delays a job by the time asked",
+      "operations": [
+        "actions.dispatch"
+      ],
+      "verdict": "pass",
+      "evidence": "1637 ms after the time asked",
+      "milliseconds": 6741
+    },
+    {
+      "name": "every: 2000 with limit: 3 runs exactly three times",
+      "operations": [
+        "actions.dispatch"
+      ],
+      "verdict": "pass",
+      "evidence": "3 runs in 14 s",
+      "milliseconds": 15491
+    },
+    {
+      "name": "a cancelled job never runs",
+      "operations": [
+        "jobs.cancel"
+      ],
+      "verdict": "pass",
+      "evidence": "status cancelled, 0 emails",
+      "milliseconds": 10784
+    },
+    {
+      "name": "an app's first action can be dispatched, and an unknown one is refused",
+      "operations": [
+        "actions.dispatch"
+      ],
+      "verdict": "fail",
+      "evidence": "first: refused; unknown: refused",
+      "milliseconds": 817
+    }
+  ]
+}

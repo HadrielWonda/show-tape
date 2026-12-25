@@ -1,4 +1,4 @@
-import { messaging, MockServer, paystack, stripe, type MockProvider } from '../index.js';
+import { messaging, MockServer, paystack, SmtpServer, stripe, type MockProvider } from '../index.js';
 
 /** Starts every mock on a fixed local port. Usage: `npm run mocks` */
 const PROVIDERS: Readonly<Record<string, readonly [number, MockProvider]>> = {
@@ -10,6 +10,12 @@ const PROVIDERS: Readonly<Record<string, readonly [number, MockProvider]>> = {
   'sms-backup': [4106, messaging('sms')],
 };
 
-for (const [name, [port, provider]] of Object.entries(PROVIDERS)) {
-  console.log(`${name.padEnd(14)} ${await new MockServer(provider).start(port)}`);
-}
+const SMTP_PORT = 4107;
+
+const servers = new Map(
+  Object.entries(PROVIDERS).map(([name, [, provider]]) => [name, new MockServer(provider)]),
+);
+// Mail sent over SMTP shows up in email-primary's ledger.
+await new SmtpServer(servers.get('email-primary')?.ledger).start(SMTP_PORT);
+for (const [name, server] of servers)
+  console.log(`${name.padEnd(14)} ${await server.start(PROVIDERS[name]?.[0])}`);

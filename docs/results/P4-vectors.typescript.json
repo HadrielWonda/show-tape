@@ -1,0 +1,66 @@
+{
+  "id": "P4-vectors",
+  "title": "Vectors: product search",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:05:22.967Z",
+  "checks": [
+    {
+      "name": "pgvector, which the SDK lists as a type, can be registered and connected",
+      "operations": [
+        "vectors.create",
+        "vectors.connect"
+      ],
+      "verdict": "fail",
+      "evidence": "Adapter for pgvector is not yet implemented",
+      "milliseconds": 6260
+    },
+    {
+      "name": "the memory provider can be registered and connected",
+      "operations": [
+        "vectors.create",
+        "vectors.connect"
+      ],
+      "verdict": "pass",
+      "evidence": "connected",
+      "milliseconds": 1800
+    },
+    {
+      "name": "search ranks the closest products first",
+      "operations": [
+        "vectors.upsert",
+        "vectors.query"
+      ],
+      "verdict": "pass",
+      "evidence": "vinyl 1.000, cassette 0.987",
+      "milliseconds": 10
+    },
+    {
+      "name": "a metadata filter limits the search",
+      "operations": [
+        "vectors.query"
+      ],
+      "verdict": "pass",
+      "evidence": "cassette,vhs",
+      "milliseconds": 4
+    },
+    {
+      "name": "a vector with the wrong number of dimensions is refused",
+      "operations": [
+        "vectors.upsert"
+      ],
+      "verdict": "pass",
+      "evidence": "Dimension mismatch: expected 3, got 2 for vector bad",
+      "milliseconds": 4
+    },
+    {
+      "name": "deleteByIds removes a product from the results",
+      "operations": [
+        "vectors.deleteByIds"
+      ],
+      "verdict": "pass",
+      "evidence": "gone",
+      "milliseconds": 5
+    }
+  ]
+}

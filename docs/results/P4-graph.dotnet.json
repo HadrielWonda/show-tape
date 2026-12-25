@@ -1,0 +1,46 @@
+{
+  "id": "P4-graph",
+  "title": "Graph: nodes, relationships and transactions, on Neo4j",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:36:00.3620172+00:00",
+  "checks": [
+    {
+      "name": "Neo4j connects",
+      "operations": [
+        "graphs.connect"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"graph\":\"showtape_neo4j\",\"env\":\"dev\",\"product\":\"goose_tape:goosetape\",\"connected\":true,\"connectedAt\":\"2026-12-25T04:35:",
+      "milliseconds": 3318
+    },
+    {
+      "name": "three nodes and two relationships are created, and only those",
+      "operations": [
+        "graphs.createNode",
+        "graphs.createRelationship"
+      ],
+      "verdict": "pass",
+      "evidence": "3 nodes, 2 relationships",
+      "milliseconds": 3595
+    },
+    {
+      "name": "a transaction that throws leaves nothing behind",
+      "operations": [
+        "graphs.executeTransaction"
+      ],
+      "verdict": "pass",
+      "evidence": "node absent after rollback",
+      "milliseconds": 1375
+    },
+    {
+      "name": "the test nodes can be deleted with their relationships",
+      "operations": [
+        "graphs.query"
+      ],
+      "verdict": "pass",
+      "evidence": "0 left",
+      "milliseconds": 943
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "P4-graph",
+  "title": "Graph: customers also bought, on Neo4j",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:11:46.441Z",
+  "checks": [
+    {
+      "name": "Neo4j can be registered and connected",
+      "operations": [
+        "graphs.create",
+        "graphs.connect"
+      ],
+      "verdict": "pass",
+      "evidence": "connected, version undefined",
+      "milliseconds": 7694
+    },
+    {
+      "name": "nodes and relationships are created and counted",
+      "operations": [
+        "graphs.createNode",
+        "graphs.createRelationship",
+        "graphs.countNodes"
+      ],
+      "verdict": "fail",
+      "evidence": "5 nodes and 18 purchases for 5 calls each",
+      "milliseconds": 2725
+    },
+    {
+      "name": "a Cypher query answers \"customers also bought\"",
+      "operations": [
+        "graphs.query"
+      ],
+      "verdict": "fail",
+      "evidence": "[{\"name\":\"deck\",\"buyers\":{\"low\":15,\"high\":0}},{\"name\":\"reel\",\"buyers\":{\"low\":6,\"high\":0}},{\"name\":\"tape\",\"buyers\":{\"low\":2,\"high\":0}}]",
+      "milliseconds": 154
+    },
+    {
+      "name": "findNodes filters by property",
+      "operations": [
+        "graphs.findNodes"
+      ],
+      "verdict": "pass",
+      "evidence": "1 found",
+      "milliseconds": 138
+    },
+    {
+      "name": "shortestPath links two products through a buyer",
+      "operations": [
+        "graphs.shortestPath"
+      ],
+      "verdict": "fail",
+      "evidence": "The shortest path algorithm does not work when the start and end nodes are the same. This can happen if you perform a shortestPath search after a cartesian product that might have the same start and end nodes for some of the rows passed to shortestPath. If you would rather not experience this exception, and can accept the possibility of missing results for those rows, disable this in the Neo4j con",
+      "milliseconds": 301
+    },
+    {
+      "name": "a transaction that throws leaves nothing behind",
+      "operations": [
+        "graphs.executeTransaction",
+        "graphs.createNode"
+      ],
+      "verdict": "pass",
+      "evidence": "node absent after rollback",
+      "milliseconds": 501
+    },
+    {
+      "name": "text in a property cannot change the query",
+      "operations": [
+        "graphs.findNodes"
+      ],
+      "verdict": "pass",
+      "evidence": "matched nothing",
+      "milliseconds": 129
+    },
+    {
+      "name": "changing one node by id leaves the node with internal id 4 alone",
+      "operations": [
+        "graphs.updateNode"
+      ],
+      "verdict": "fail",
+      "evidence": "changing ada also changed [{\"name\":\"deck\"}]",
+      "milliseconds": 447
+    },
+    {
+      "name": "the test nodes can be deleted with their relationships",
+      "operations": [
+        "graphs.query"
+      ],
+      "verdict": "pass",
+      "evidence": "0 left",
+      "milliseconds": 404
+    }
+  ]
+}

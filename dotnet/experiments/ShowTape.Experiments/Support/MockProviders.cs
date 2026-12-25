@@ -12,6 +12,7 @@ internal sealed class MockProviders : IDisposable
 
     private readonly HttpClient _http = new();
     private readonly Process _process;
+    private bool _isDisposed;
 
     private MockProviders(Process process) => _process = process;
 
@@ -38,6 +39,27 @@ internal sealed class MockProviders : IDisposable
         }
 
         return mocks;
+    }
+
+    /// <summary>Sets the email provider's faults, replacing any others; none clears them.</summary>
+    public async Task InjectEmailAsync(params object[] rules)
+    {
+        using var answer = await _http.PostAsJsonAsync($"{Url(ProviderPort.EmailPrimary)}/__faults", new { rules }).ConfigureAwait(false);
+        answer.EnsureSuccessStatusCode();
+    }
+
+    /// <summary>The emails that mention a text, whether they came over HTTP or SMTP.</summary>
+    public async Task<IReadOnlyList<string>> EmailsAsync(string text)
+    {
+        var ledger = await LedgerAsync(ProviderPort.EmailPrimary).ConfigureAwait(false);
+        return [.. ledger.GetProperty("effects").EnumerateArray().Select(effect => effect.GetRawText()).Where(effect => effect.Contains(text, StringComparison.Ordinal))];
+    }
+
+    /// <summary>When the email provider received each request mentioning a text, in milliseconds.</summary>
+    public async Task<IReadOnlyList<long>> EmailRequestTimesAsync(string text)
+    {
+        var ledger = await LedgerAsync(ProviderPort.EmailPrimary).ConfigureAwait(false);
+        return [.. ledger.GetProperty("calls").EnumerateArray().Where(call => call.GetRawText().Contains(text, StringComparison.Ordinal)).Select(call => call.GetProperty("at").GetInt64())];
     }
 
     /// <summary>Sets Paystack's faults, replacing any others; none clears them.</summary>
@@ -74,6 +96,12 @@ internal sealed class MockProviders : IDisposable
     /// <inheritdoc />
     public void Dispose()
     {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
         if (!_process.HasExited)
         {
             _process.Kill(entireProcessTree: true);
@@ -85,8 +113,8 @@ internal sealed class MockProviders : IDisposable
 
     private static string Url(ProviderPort port) => $"http://127.0.0.1:{(int)port}";
 
-    private async Task<JsonElement> LedgerAsync() =>
-        await _http.GetFromJsonAsync<JsonElement>($"{Url(ProviderPort.Paystack)}/__ledger").ConfigureAwait(false);
+    private async Task<JsonElement> LedgerAsync(ProviderPort port = ProviderPort.Paystack) =>
+        await _http.GetFromJsonAsync<JsonElement>($"{Url(port)}/__ledger").ConfigureAwait(false);
 
     private async Task<bool> IsReadyAsync()
     {

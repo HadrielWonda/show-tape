@@ -1,0 +1,48 @@
+{
+  "id": "P4-vectors",
+  "title": "Vectors: product search",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:46:37.6189274+00:00",
+  "checks": [
+    {
+      "name": "an index can be created",
+      "operations": [
+        "vectors.connect",
+        "vectors.createIndex"
+      ],
+      "verdict": "pass",
+      "evidence": "showtape_products",
+      "milliseconds": 4329
+    },
+    {
+      "name": "search ranks the closest products first",
+      "operations": [
+        "vectors.connect",
+        "vectors.upsert",
+        "vectors.query"
+      ],
+      "verdict": "pass",
+      "evidence": "vinyl,cassette",
+      "milliseconds": 1141
+    },
+    {
+      "name": "deleteByIds removes a product from the results",
+      "operations": [
+        "vectors.deleteByIds"
+      ],
+      "verdict": "pass",
+      "evidence": "gone",
+      "milliseconds": 605
+    },
+    {
+      "name": "a vector with the wrong number of dimensions is refused",
+      "operations": [
+        "vectors.upsert"
+      ],
+      "verdict": "pass",
+      "evidence": "PostgresException: 22000: expected 3 dimensions, not 2",
+      "milliseconds": 398
+    }
+  ]
+}

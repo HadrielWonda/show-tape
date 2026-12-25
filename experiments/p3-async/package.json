@@ -1,0 +1,20 @@
+{
+  "name": "@showtape/p3-async",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 experiments: events over RabbitMQ and background jobs.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "events": "tsx src/events.ts",
+    "jobs": "tsx src/jobs.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "@showtape/platform": "0.1.0"
+  }
+}

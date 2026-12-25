@@ -1,0 +1,19 @@
+{
+  "id": "P2-storage",
+  "title": "Storage: receipts on Cloudinary",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:35:51.0724361+00:00",
+  "checks": [
+    {
+      "name": "Cloudinary, which the TypeScript SDK supports, can be used",
+      "operations": [
+        "storage.testConnection",
+        "storage.upload"
+      ],
+      "verdict": "fail",
+      "evidence": "DuctapeNotImplementedException: storage is not implemented in the .NET SDK yet: unsupported cloud provider 'cloudinary'; only 'aws', 'gcp' and 'azure' are implemented.",
+      "milliseconds": 2249
+    }
+  ]
+}

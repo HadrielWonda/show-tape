@@ -1,0 +1,25 @@
+{
+  "name": "@showtape/p4-data-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 4 experiments: triggers, graph, vectors, warehouse, models, agents and API imports.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "triggers": "tsx src/triggers.ts",
+    "graph": "tsx src/graph.ts",
+    "vectors": "tsx src/vectors.ts",
+    "warehouse": "tsx src/warehouse.ts",
+    "models": "tsx src/models.ts",
+    "agents": "tsx src/agents.ts",
+    "imports": "tsx src/imports.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "@showtape/platform": "0.1.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "P4-imports",
+  "title": "Imports: an OpenAPI file becomes an app",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:09:38.500Z",
+  "checks": [
+    {
+      "name": "an OpenAPI 3.0 file with two operations gives two actions",
+      "operations": [
+        "imports.import"
+      ],
+      "verdict": "pass",
+      "evidence": "POST send, GET messages/:id",
+      "milliseconds": 461
+    },
+    {
+      "name": "a file that is not OpenAPI is refused",
+      "operations": [
+        "imports.import"
+      ],
+      "verdict": "pass",
+      "evidence": "Request failed with status code 500",
+      "milliseconds": 200
+    }
+  ]
+}

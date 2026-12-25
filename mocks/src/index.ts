@@ -6,3 +6,4 @@ export { paystack, paystackSignature } from './providers/paystack.js';
 export { stripe, stripeSignature } from './providers/stripe.js';
 export { MockServer, type MockProvider } from './server/mock-server.js';
 export type { WebhookConfig } from './server/webhook-config.js';
+export { SmtpServer } from './smtp/smtp-server.js';

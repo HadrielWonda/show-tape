@@ -1,0 +1,36 @@
+{
+  "id": "P4-warehouse",
+  "title": "Warehouse: one query across Postgres and Neo4j",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:12:42.580Z",
+  "checks": [
+    {
+      "name": "select reads one source with a filter and an order",
+      "operations": [
+        "warehouse.select"
+      ],
+      "verdict": "fail",
+      "evidence": "Query validation failed: from: data source 'showtape_postgres' is not registered",
+      "milliseconds": 4
+    },
+    {
+      "name": "one query joins Postgres stock with Neo4j products",
+      "operations": [
+        "warehouse.query"
+      ],
+      "verdict": "fail",
+      "evidence": "Query validation failed: from: data source 'showtape_postgres' is not registered, join[0].source: data source 'showtape_neo4j' is not registered",
+      "milliseconds": 1
+    },
+    {
+      "name": "a transaction across both stores undoes the first write when the second fails",
+      "operations": [
+        "warehouse.transaction"
+      ],
+      "verdict": "blocked",
+      "evidence": "no source can be used, so any transaction fails",
+      "milliseconds": 0
+    }
+  ]
+}

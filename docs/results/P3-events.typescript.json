@@ -1,0 +1,65 @@
+{
+  "id": "P3-events",
+  "title": "Events: delivery, order, idempotency and failing consumers",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:16:28.426Z",
+  "checks": [
+    {
+      "name": "topics can be created and consumed",
+      "operations": [
+        "events.createTopic",
+        "events.consume"
+      ],
+      "verdict": "pass",
+      "evidence": "2 topics",
+      "milliseconds": 13887
+    },
+    {
+      "name": "twenty messages arrive once each, in order",
+      "operations": [
+        "events.produce"
+      ],
+      "verdict": "pass",
+      "evidence": "20 of 20, in order",
+      "milliseconds": 10166
+    },
+    {
+      "name": "publishIdempotent delivers one message for five calls with the same key",
+      "operations": [
+        "events.publishIdempotent",
+        "events.checkIdempotency"
+      ],
+      "verdict": "fail",
+      "evidence": "5 delivered, key known: false",
+      "milliseconds": 4479
+    },
+    {
+      "name": "publishIdempotent delivers one message for five calls at the same time",
+      "operations": [
+        "events.publishIdempotent"
+      ],
+      "verdict": "fail",
+      "evidence": "5 delivered, 0 calls refused",
+      "milliseconds": 3745
+    },
+    {
+      "name": "a message whose consumer fails twice is delivered again",
+      "operations": [
+        "events.consume"
+      ],
+      "verdict": "pass",
+      "evidence": "3 attempts, then accepted",
+      "milliseconds": 1212
+    },
+    {
+      "name": "the event history lists what was produced",
+      "operations": [
+        "events.getEvents"
+      ],
+      "verdict": "fail",
+      "evidence": "{\"events\":[],\"total\":0,\"page\":1,\"limit\":20,\"hasMore\":false}",
+      "milliseconds": 167
+    }
+  ]
+}

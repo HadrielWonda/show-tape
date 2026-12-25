@@ -1,0 +1,27 @@
+{
+  "id": "P2-notifications",
+  "title": "Notifications: email over SMTP",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:35:56.6867696+00:00",
+  "checks": [
+    {
+      "name": "email.send reaches the configured SMTP server with sender, subject and body",
+      "operations": [
+        "notifications.email"
+      ],
+      "verdict": "pass",
+      "evidence": "arrived with sender, subject and body",
+      "milliseconds": 2311
+    },
+    {
+      "name": "email.send reports a mail server that is down",
+      "operations": [
+        "notifications.email"
+      ],
+      "verdict": "fail",
+      "evidence": "an email no server took: not refused",
+      "milliseconds": 2061
+    }
+  ]
+}

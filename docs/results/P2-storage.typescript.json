@@ -1,0 +1,75 @@
+{
+  "id": "P2-storage",
+  "title": "Storage: invoices on Cloudinary",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T03:57:52.011Z",
+  "checks": [
+    {
+      "name": "Cloudinary can be registered and the connection test agrees",
+      "operations": [
+        "storage.create",
+        "storage.testConnection"
+      ],
+      "verdict": "pass",
+      "evidence": "connected in 1897 ms",
+      "milliseconds": 3756
+    },
+    {
+      "name": "an invoice PDF uploads and returns its URL",
+      "operations": [
+        "storage.upload"
+      ],
+      "verdict": "pass",
+      "evidence": "746 bytes stored",
+      "milliseconds": 1159
+    },
+    {
+      "name": "the download is byte for byte what was uploaded",
+      "operations": [
+        "storage.download"
+      ],
+      "verdict": "pass",
+      "evidence": "identical",
+      "milliseconds": 1475
+    },
+    {
+      "name": "listFiles finds it by prefix, under the name it was given",
+      "operations": [
+        "storage.list"
+      ],
+      "verdict": "pass",
+      "evidence": "showtape/INV_my2gm5dd3xav.pdf",
+      "milliseconds": 765
+    },
+    {
+      "name": "two files that differ only in extension stay two files",
+      "operations": [
+        "storage.upload",
+        "storage.download"
+      ],
+      "verdict": "fail",
+      "evidence": "the .txt file now holds \"content of csv\"",
+      "milliseconds": 3667
+    },
+    {
+      "name": "delete removes the file",
+      "operations": [
+        "storage.delete"
+      ],
+      "verdict": "pass",
+      "evidence": "Failed to download file: Error: Cloudinary file not found: receipt_my2gm5ddpdw3.txt",
+      "milliseconds": 2422
+    },
+    {
+      "name": "deleting a file that does not exist is not reported as success",
+      "operations": [
+        "storage.delete"
+      ],
+      "verdict": "fail",
+      "evidence": "answered {\"success\":true,\"fileName\":\"missing_my2gmmggpr7c\"}",
+      "milliseconds": 732
+    }
+  ],
+  "withheld": 1
+}

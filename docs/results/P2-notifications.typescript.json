@@ -1,0 +1,46 @@
+{
+  "id": "P2-notifications",
+  "title": "Notifications: email over SMTP",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T03:57:34.397Z",
+  "checks": [
+    {
+      "name": "a notification with an SMTP server, and its template, can be published",
+      "operations": [
+        "notifications.create",
+        "notifications.createNotificationMessage"
+      ],
+      "verdict": "pass",
+      "evidence": "published and fetched back",
+      "milliseconds": 2167
+    },
+    {
+      "name": "messages.list shows the template",
+      "operations": [
+        "notifications.fetchNotificationMessages"
+      ],
+      "verdict": "fail",
+      "evidence": "Notification showtape_receipts not found",
+      "milliseconds": 1
+    },
+    {
+      "name": "email.send reaches the configured SMTP server with sender, subject and body",
+      "operations": [
+        "notifications.email"
+      ],
+      "verdict": "fail",
+      "evidence": "no message arrived; the SDK answered {\"process_id\":\"6ee44d72-5ac0-4d7d-b2b2-f5ffad05f38b\",\"output\":{\"sent\":true}}",
+      "milliseconds": 2911
+    },
+    {
+      "name": "email.send reports a mail server that is down",
+      "operations": [
+        "notifications.email"
+      ],
+      "verdict": "fail",
+      "evidence": "an email no server took: not refused, returned {\"process_id\":\"9c050ee2-b732-46b8-9fe1-ee77858a2d59\",\"output\":{\"sent\":true}}",
+      "milliseconds": 52
+    }
+  ]
+}

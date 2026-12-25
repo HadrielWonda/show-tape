@@ -47,6 +47,13 @@ Every claim is measured before it is filed. Bugs go to [Ductape-LLC/ductape-emai
 | [#53](https://github.com/Ductape-LLC/ductape-emails/issues/53) | App webhooks cannot be enabled or linked |
 | [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54) | Features cannot use `ctx.database.insert`; saved actions reject product tags (TypeScript) |
 | [#55](https://github.com/Ductape-LLC/ductape-emails/issues/55) | .NET: overlapping database calls fail and can close the connection |
+| [#56](https://github.com/Ductape-LLC/ductape-emails/issues/56) | Graph calls by id also change the node with internal id 4 (TypeScript, Neo4j 5) |
+| [#57](https://github.com/Ductape-LLC/ductape-emails/issues/57) | Emails are never sent but reported as sent (TypeScript) |
+| [#58](https://github.com/Ductape-LLC/ductape-emails/issues/58) | Stored model API keys are never used; agents cannot run (TypeScript) |
+| [#59](https://github.com/Ductape-LLC/ductape-emails/issues/59) | Warehouse: no sources in TypeScript; .NET reports rollbacks that did not happen |
+| [#60](https://github.com/Ductape-LLC/ductape-emails/issues/60) | Storage drops file extensions, so files overwrite each other |
+| [#61](https://github.com/Ductape-LLC/ductape-emails/issues/61) | `publishIdempotent` does not deduplicate; an app's first action cannot be dispatched |
+| [#62](https://github.com/Ductape-LLC/ductape-emails/issues/62) | Database triggers never run (TypeScript) |
 
 GooseTape's [#27](https://github.com/Ductape-LLC/ductape-emails/issues/27), [#28](https://github.com/Ductape-LLC/ductape-emails/issues/28), [#29](https://github.com/Ductape-LLC/ductape-emails/issues/29), [#30](https://github.com/Ductape-LLC/ductape-emails/issues/30), [#31](https://github.com/Ductape-LLC/ductape-emails/issues/31), [#32](https://github.com/Ductape-LLC/ductape-emails/issues/32), [#33](https://github.com/Ductape-LLC/ductape-emails/issues/33) all have new 0.7.4 evidence in their comments.
 

@@ -1,0 +1,45 @@
+{
+  "id": "P4-warehouse",
+  "title": "Warehouse: one query across Postgres and Neo4j",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:36:11.7678558+00:00",
+  "checks": [
+    {
+      "name": "select reads one source with a filter",
+      "operations": [
+        "warehouse.select"
+      ],
+      "verdict": "pass",
+      "evidence": "A,C",
+      "milliseconds": 260
+    },
+    {
+      "name": "select reads the graph",
+      "operations": [
+        "warehouse.select"
+      ],
+      "verdict": "fail",
+      "evidence": "0 rows for 2 nodes",
+      "milliseconds": 502
+    },
+    {
+      "name": "one query joins Postgres stock with Neo4j products",
+      "operations": [
+        "warehouse.query"
+      ],
+      "verdict": "fail",
+      "evidence": "[]",
+      "milliseconds": 665
+    },
+    {
+      "name": "a transaction undoes the first write when the second fails",
+      "operations": [
+        "warehouse.transaction"
+      ],
+      "verdict": "fail",
+      "evidence": "1 rows left; the SDK reported rolled_back",
+      "milliseconds": 698
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "P4-triggers",
+  "title": "Database triggers: an audit row per change",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:40:56.564Z",
+  "checks": [
+    {
+      "name": "an afterInsert trigger writes one audit row",
+      "operations": [
+        "databases.registerTrigger",
+        "databases.insert"
+      ],
+      "verdict": "fail",
+      "evidence": "no row for order_my2i5r4d7yh6; the audit table holds []",
+      "milliseconds": 5785
+    },
+    {
+      "name": "a beforeInsert trigger that throws stops the insert",
+      "operations": [
+        "databases.registerTrigger"
+      ],
+      "verdict": "fail",
+      "evidence": "refused: false, rows stored: 1",
+      "milliseconds": 411
+    },
+    {
+      "name": "a registered trigger also runs for databases.insert on the same table",
+      "operations": [
+        "databases.registerTrigger",
+        "databases.insert"
+      ],
+      "verdict": "fail",
+      "evidence": "0 audit rows",
+      "milliseconds": 5785
+    },
+    {
+      "name": "a trigger saved in the product runs on insert",
+      "operations": [
+        "databases.createTrigger",
+        "databases.insert"
+      ],
+      "verdict": "fail",
+      "evidence": "Could not find path \"databases.0.triggers.0.tag\" in schema",
+      "milliseconds": 1178
+    }
+  ]
+}

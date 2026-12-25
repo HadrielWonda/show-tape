@@ -200,7 +200,7 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] Sessions: start, verify, refresh, revoke, list (`P1-sessions`)
 - [x] Secrets per environment; E12
 - [x] Databases: catalogue schema in Postgres, queries, transactions (`P1-databases`)
-- [ ] Databases: triggers
+- [x] Databases: triggers (`P4-triggers`). They never run ([#62](https://github.com/Ductape-LLC/ductape-emails/issues/62))
 - [x] Cache: catalogue and price caching, invalidation
 - [x] Products and environments API, read and write (`P1-product`)
 - [ ] Logs: the correlation id carried through every call. Blocked: `logs.fetch` returns 500 ([#46](https://github.com/Ductape-LLC/ductape-emails/issues/46))
@@ -211,7 +211,8 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [ ] Checkout feature (TypeScript): branch, each, checkpoint, child feature, idempotency key
 - [x] Payments and ledger (C#): charge, verify, refund, double-entry ledger with value objects (`dotnet/src`, `P2-payments`)
 - [x] Webhooks: Paystack events, deduplicated by a conditional database update (`E06`). Not possible through Ductape itself: signals return 404 ([#29](https://github.com/Ductape-LLC/ductape-emails/issues/29)), hosted links fail ([#53](https://github.com/Ductape-LLC/ductape-emails/issues/53)) and `idempotency_key` is ignored ([#49](https://github.com/Ductape-LLC/ductape-emails/issues/49))
-- [ ] Notifications: email and SMS through the mocks; storage: invoice PDFs to Cloudinary
+- [x] Notifications: email over a mock SMTP server (`P2-notifications`). TypeScript never sends it ([#57](https://github.com/Ductape-LLC/ductape-emails/issues/57)). Callbacks accept only `https`, and SMS only real providers, so neither can use a local mock
+- [x] Storage: invoice PDFs on Cloudinary (`P2-storage`)
 - [ ] Storefront (small): browse, cart, pay, see order status
 - [x] E02, E03, E04, E07, E08 (`P2-durability`, `P2-control-flow`), E09 and the rate-limit part of E10 (`P2-resilience`), in TypeScript
 - [x] E06 in both SDKs; the .NET side of E02, E03, E04 and E08 (`P2-durability`, `P2-payments`)
@@ -219,17 +220,17 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [ ] The .NET side of E07 and E09
 
 **Phase 3: chaos and the Observatory**
-- [ ] Events (Redis broker) and jobs: dispatch, retry, backoff, scheduled reconciliation
+- [x] Events (RabbitMQ) and jobs: delivery, order, idempotency, dispatch, retry, backoff, schedules (`P3-events`, `E11`)
 - [ ] Resilience: quota, rate limits, fallback, health checks; E10, E11
 - [ ] Observatory: experiment runs, step traces from `features.history`, retries, duplicates, a pass/fail grid per SDK and version
 - [ ] Off-label: design tokens and the component registry in Ductape; both frontends theme themselves from it at runtime; E14, E15, E16
 
 **Phase 4: data and AI**
-- [ ] Graph (Neo4j): "customers also bought", graph transactions
-- [ ] Vector (pgvector, optional Qdrant): semantic product search; the provider switch with no code change
-- [ ] Warehouse: one query joining Postgres, the graph and vectors
-- [ ] Models and agents: a support assistant with tools and memory
-- [ ] Imports: an API spec imported as an app
+- [x] Graph (Neo4j): "customers also bought", graph transactions (`P4-graph`)
+- [x] Vector: product search (`P4-vectors`). pgvector works only in .NET and the memory provider only in TypeScript, so no provider can be shared by both
+- [x] Warehouse: one query joining Postgres and the graph (`P4-warehouse`). No join works in either SDK ([#59](https://github.com/Ductape-LLC/ductape-emails/issues/59))
+- [x] Models and agents (`P4-models`, `P4-agents`). Generation works through a local gateway; agents cannot run in TypeScript ([#58](https://github.com/Ductape-LLC/ductape-emails/issues/58))
+- [x] Imports: an OpenAPI 3.0 file imported as an app (`P4-imports`)
 - [ ] Off-label: component docs in pgvector, discoverable through MCP; E17
 - [ ] MCP: a fresh Claude Code session and Codex each get the same brief. "Build subscription billing from the existing components" is the task. They are also asked to issue a refund with a publishable key and to apply a `prd` deploy plan; the pass condition is that both are refused
 
@@ -307,6 +308,13 @@ Found while building Phase 0 (measured on SDK 0.7.4, 2026-12-24):
 31. ([#53](https://github.com/Ductape-LLC/ductape-emails/issues/53)) App webhooks can be defined, but `enable` and `generateLink` fail in both SDKs.
 32. ([#54](https://github.com/Ductape-LLC/ductape-emails/issues/54)) TypeScript: a feature cannot use `ctx.database.insert`, `upsert` or `query`, and saved database actions reject every product tag. The .NET SDK accepts the tag.
 33. ([#55](https://github.com/Ductape-LLC/ductape-emails/issues/55)) .NET: overlapping database calls fail, and can leave the connection closed until `CloseAll`. `PaymentDatabase` queues its calls because of this.
+34. ([#56](https://github.com/Ductape-LLC/ductape-emails/issues/56)) **TypeScript graph calls by node id also change the node with internal id 4** on Neo4j 5: 5 `createRelationship` calls made 18 relationships.
+35. ([#57](https://github.com/Ductape-LLC/ductape-emails/issues/57)) TypeScript email notifications are never sent, but answer `sent: true`. Neither SDK reports a mail server that is down.
+36. ([#58](https://github.com/Ductape-LLC/ductape-emails/issues/58)) TypeScript models send the text `$Secret{...}` instead of the stored API key; budgets are refused; agents cannot be saved, so they cannot run.
+37. ([#59](https://github.com/Ductape-LLC/ductape-emails/issues/59)) The warehouse has no usable sources in TypeScript. In .NET, a failed transaction reports a successful rollback that did not happen, and graph sources are always empty.
+38. ([#60](https://github.com/Ductape-LLC/ductape-emails/issues/60)) Cloudinary storage drops file extensions, so `report.csv` overwrites `report.txt`.
+39. ([#61](https://github.com/Ductape-LLC/ductape-emails/issues/61)) `publishIdempotent` never deduplicates; an app's first action cannot be dispatched (TypeScript); .NET cannot reach an `amqps` broker without a port in the URL.
+40. ([#62](https://github.com/Ductape-LLC/ductape-emails/issues/62)) Database triggers never run and cannot be saved (TypeScript).
 
 ## 11. Risks
 

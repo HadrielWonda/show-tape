@@ -4,12 +4,18 @@
   "private": true,
   "type": "module",
   "description": "Phase 2 experiments: provider apps, durable features, webhooks, signals, fallback, storage and notifications.",
+  "exports": {
+    "./provider-app": "./src/setup/provider-app.ts",
+    "./providers": "./src/setup/providers.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "durability": "tsx src/durability.ts",
     "resilience": "tsx src/resilience.ts",
     "control-flow": "tsx src/control-flow.ts",
-    "webhooks": "tsx src/webhooks.ts"
+    "webhooks": "tsx src/webhooks.ts",
+    "notifications": "tsx src/notifications.ts",
+    "storage": "tsx src/storage.ts"
   },
   "dependencies": {
     "@ductape/sdk": "0.7.4",

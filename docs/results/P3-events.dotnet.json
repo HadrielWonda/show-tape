@@ -1,0 +1,36 @@
+{
+  "id": "P3-events",
+  "title": "Events: delivery, order and idempotency",
+  "sdk": "dotnet",
+  "sdkVersion": "0.2.5",
+  "ranAt": "2026-12-25T04:33:59.1345292+00:00",
+  "checks": [
+    {
+      "name": "a topic can be consumed",
+      "operations": [
+        "events.subscribe"
+      ],
+      "verdict": "fail",
+      "evidence": "BrokerUnreachableException: None of the specified endpoints were reachable",
+      "milliseconds": 3104
+    },
+    {
+      "name": "twenty messages arrive once each, in order",
+      "operations": [
+        "events.publish"
+      ],
+      "verdict": "fail",
+      "evidence": "BrokerUnreachableException: None of the specified endpoints were reachable",
+      "milliseconds": 2091
+    },
+    {
+      "name": "publishIdempotent delivers one message for five calls with the same key",
+      "operations": [
+        "events.publishIdempotent"
+      ],
+      "verdict": "fail",
+      "evidence": "BrokerUnreachableException: None of the specified endpoints were reachable",
+      "milliseconds": 2893
+    }
+  ]
+}

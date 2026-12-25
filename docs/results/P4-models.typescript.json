@@ -1,0 +1,64 @@
+{
+  "id": "P4-models",
+  "title": "Models: Groq behind Ductape",
+  "sdk": "typescript",
+  "sdkVersion": "0.7.4",
+  "ranAt": "2026-12-25T04:28:45.449Z",
+  "checks": [
+    {
+      "name": "an OpenAI-compatible provider can be registered",
+      "operations": [
+        "models.create"
+      ],
+      "verdict": "pass",
+      "evidence": "4 models",
+      "milliseconds": 4298
+    },
+    {
+      "name": "a model can be registered with prices and a daily budget",
+      "operations": [
+        "models.create"
+      ],
+      "verdict": "fail",
+      "evidence": "\"envs[0].dailyBudgetUsd\" is not allowed",
+      "milliseconds": 2330
+    },
+    {
+      "name": "a model registered with an API key sends that key to the provider",
+      "operations": [
+        "models.create",
+        "models.generate"
+      ],
+      "verdict": "fail",
+      "evidence": "OpenAI API error: 401 - {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}} ",
+      "milliseconds": 737
+    },
+    {
+      "name": "generate answers and reports tokens",
+      "operations": [
+        "models.generate"
+      ],
+      "verdict": "pass",
+      "evidence": "1237 characters, 453 tokens",
+      "milliseconds": 823
+    },
+    {
+      "name": "responseSchema gives valid, typed output",
+      "operations": [
+        "models.generate"
+      ],
+      "verdict": "pass",
+      "evidence": "{\"intent\":\"refund\",\"order\":\"T-1042\"}",
+      "milliseconds": 502
+    },
+    {
+      "name": "a failing model falls back to the next one",
+      "operations": [
+        "models.generate"
+      ],
+      "verdict": "pass",
+      "evidence": "showtape_support_down: provider_error, showtape_support_small: ok",
+      "milliseconds": 1124
+    }
+  ]
+}
