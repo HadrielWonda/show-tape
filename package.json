@@ -12,9 +12,11 @@
     "tools/*",
     "experiments/*",
     "mocks",
+    "demo",
     "web"
   ],
   "scripts": {
+    "demo": "npm run start --workspace @showtape/demo",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "node --max-old-space-size=4096 node_modules/eslint/bin/eslint.js .",
     "format": "prettier --write .",

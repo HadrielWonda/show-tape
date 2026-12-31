@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Phase 4 experiments: triggers, graph, vectors, warehouse, models, agents and API imports.",
+  "exports": {
+    "./graph": "./src/setup/graph.ts",
+    "./models": "./src/setup/models.ts",
+    "./groq-gateway": "./src/setup/groq-gateway.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "triggers": "tsx src/triggers.ts",

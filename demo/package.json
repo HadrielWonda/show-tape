@@ -1,0 +1,24 @@
+{
+  "name": "@showtape/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The live demos behind the website, and the command that starts everything.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "tsx src/cli/start-demo.ts"
+  },
+  "dependencies": {
+    "@ductape/sdk": "0.7.4",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "@showtape/p4-data-ai": "0.1.0",
+    "@showtape/platform": "0.1.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}

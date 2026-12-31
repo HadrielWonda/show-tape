@@ -47,9 +47,29 @@ export default async function OrderPage({ params }: OrderProps): Promise<ReactEl
           <dt>Order</dt>
           <dd className="reference">{order.reference}</dd>
         </dl>
+        <BehindTheCounter status={order.status} />
         <Link href="/store">Back to the shelf</Link>
       </div>
       {order.status === 'pending' ? <RefreshWhilePending /> : null}
     </main>
+  );
+}
+
+/** What Ductape did for this order, in the words of a presenter. */
+function BehindTheCounter({ status }: { readonly status: OrderStatus }): ReactElement {
+  const isPaid = status === 'paid';
+  return (
+    <section className="counter">
+      <h2>Behind the counter</h2>
+      <ol>
+        <li className="done">Ductape saved the order in the shop’s database.</li>
+        <li className="done">Ductape asked the payment company for the money.</li>
+        <li className={isPaid ? 'done' : undefined}>
+          {isPaid
+            ? 'The payment company confirmed, and Ductape marked the order paid.'
+            : 'The shop is waiting for the payment company to confirm.'}
+        </li>
+      </ol>
+    </section>
   );
 }

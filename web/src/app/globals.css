@@ -79,6 +79,31 @@ a {
   font-weight: 800;
 }
 
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.site-foot p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--critical);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

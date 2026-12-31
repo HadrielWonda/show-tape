@@ -5,9 +5,9 @@
   "type": "module",
   "description": "The storefront and the Observatory.",
   "scripts": {
-    "dev": "next dev --webpack --port 3100",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3100",
     "build": "next build --webpack",
-    "start": "next start --port 3100",
+    "start": "next start --hostname 127.0.0.1 --port 3100",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

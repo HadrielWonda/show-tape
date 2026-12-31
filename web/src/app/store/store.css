@@ -18,13 +18,6 @@
   color: var(--ink-soft);
 }
 
-.notice {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--critical);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
 .shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
@@ -242,4 +235,39 @@
   font-family: var(--font-mono), monospace;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
+}
+
+.counter {
+  margin-bottom: 1.75rem;
+}
+
+.counter h2 {
+  font-size: 1.25rem;
+}
+
+.counter ol {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counter li {
+  padding: 0.3rem 0 0.3rem 1.75rem;
+  color: var(--ink-soft);
+}
+
+.counter li.done {
+  color: var(--ink);
+}
+
+.counter li::before {
+  display: inline-block;
+  width: 1.75rem;
+  margin-left: -1.75rem;
+  content: '…';
+}
+
+.counter li.done::before {
+  color: var(--good);
+  content: '✓';
 }

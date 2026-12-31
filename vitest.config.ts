@@ -25,6 +25,7 @@ export default defineConfig({
       'mocks/**/*.test.ts',
       'experiments/**/*.test.ts',
       'web/src/**/*.test.ts',
+      'demo/src/**/*.test.ts',
     ],
     execArgv: ['--import', `data:text/javascript,${encodeURIComponent(upperCaseDriveLetter)}`],
     coverage: {

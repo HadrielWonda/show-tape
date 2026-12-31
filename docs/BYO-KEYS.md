@@ -10,7 +10,7 @@ Copy `.env.example` to `.env.local` first. That file is git-ignored; never commi
 |---|---|---|
 | `DUCTAPE_ACCESS_KEY`, `DUCTAPE_WORKSPACE`, `DUCTAPE_PUBLISHABLE_KEY` | Ductape Workbench, workspace, Tokens | everything |
 | `DUCTAPE_PRODUCT` | the product's tag, `workspace:product`, after creating a product | everything |
-| `DATABASE_URL` | [Neon](https://neon.tech), project, Connect. Create the databases `showtape_dev`, `showtape_stg` and `showtape_prd`, and run `CREATE EXTENSION vector` in the default one | databases, payments, the shop, pgvector |
+| `DATABASE_URL` | [Neon](https://neon.tech), project, Connect. `npm run demo` creates the databases it needs. For the pgvector experiment, run `CREATE EXTENSION vector` in the default one | databases, payments, the shop, pgvector |
 | `REDIS_URL` | [Upstash](https://upstash.com), database, Connect, the `rediss://` TCP address | jobs, rate limits, cache |
 | `CLOUDAMQP_URL` | [CloudAMQP](https://www.cloudamqp.com), instance, AMQP details, the `amqps://` address | events |
 | `CLOUDINARY_URL` | [Cloudinary](https://cloudinary.com), Settings, API Keys | storage |

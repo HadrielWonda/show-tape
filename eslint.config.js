@@ -50,6 +50,11 @@ export default tseslint.config(
     rules: { 'max-lines-per-function': 'off', 'max-depth': ['error', 2] },
   },
   {
+    // A demo is a script told in order, which reads best in one piece.
+    files: ['demo/src/demos/*.ts'],
+    rules: { 'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }] },
+  },
+  {
     // A component is mostly markup, which reads best in one piece.
     files: ['web/**/*.tsx'],
     rules: { 'max-lines-per-function': ['error', { max: 70, skipBlankLines: true, skipComments: true }] },

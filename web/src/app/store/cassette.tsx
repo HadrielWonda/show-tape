@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import type { Product } from '../../shop/catalogue';
 
 /** A cassette drawn with CSS; the product's name is written on its label. */
-export function Cassette({ product }: { readonly product: Product }): ReactElement {
+export function Cassette({ product }: { readonly product: Pick<Product, 'name' | 'label'> }): ReactElement {
   return (
     <div className={`cassette cassette-${product.label}`} aria-hidden="true">
       <div className="cassette-label">

@@ -1,58 +1,95 @@
 # ShowTape
 
-ShowTape is a stress test of [Ductape](https://www.ductape.app/). It aims to exercise every Ductape capability through both official SDKs, TypeScript and C#, and to report what holds up and what doesn't. It follows [GooseTape](https://github.com/HadrielWonda/GooseTape), which tested one workflow in depth. ShowTape aims for the whole surface.
+**ShowTape is a demo website for [Ductape](https://www.ductape.app/): a small online shop that sells blank cassette tapes, with Ductape doing the work behind the counter.** Use it to show people what Ductape can do, live, without showing them code.
 
-Every claim is measured before it is filed. Bugs go to [Ductape-LLC/ductape-emails](https://github.com/Ductape-LLC/ductape-emails/issues) with a reproduction. The plan, the decisions behind it and every finding so far are in [docs/PLAN.md](docs/PLAN.md).
+![The welcome page: "See Ductape run a shop", with a list of live demos to play](docs/images/welcome.png)
 
-## Status
+There are two things to show:
 
-Phases 0 to 5 have been run against `@ductape/sdk` 0.7.4, `Ductape.Sdk` 0.2.5, `@ductape/client` 0.0.6 and `@ductape/cli` 0.7.0. **[docs/REPORT.md](docs/REPORT.md) has the results, the issues filed and the coverage.**
+- **The shop.** Buy a tape and watch the order turn paid. The page says what Ductape did for that order.
+- **Eleven live demos.** Each one is a problem a business has, with a Play button. The steps appear as they happen.
 
-Still open, as [docs/PLAN.md](docs/PLAN.md) explains:
+The Ductape calls are real. The payment and email companies are stand-ins on your computer, so no money moves and no mail is sent.
 
-- the MCP tests, which need a fresh Claude Code session and Codex
-- the release feature with rollback (E15), which is blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54)
-- signals, fallbacks, models and agents through the .NET SDK
+## Start it
 
-GooseTape's [#27](https://github.com/Ductape-LLC/ductape-emails/issues/27), [#28](https://github.com/Ductape-LLC/ductape-emails/issues/28), [#29](https://github.com/Ductape-LLC/ductape-emails/issues/29), [#30](https://github.com/Ductape-LLC/ductape-emails/issues/30), [#31](https://github.com/Ductape-LLC/ductape-emails/issues/31), [#32](https://github.com/Ductape-LLC/ductape-emails/issues/32), [#33](https://github.com/Ductape-LLC/ductape-emails/issues/33) all have new 0.7.4 evidence in their comments.
-
-## Layout
-
-```
-ts/platform/            shared TypeScript plumbing: validated config, Ductape and Redis clients, setup scripts
-tools/                  the coverage matrix (inventory) and the report generator
-web/                    the tape shop and the Observatory (Next.js)
-mocks/                  mock Paystack, Stripe, email and SMS with injectable faults
-dotnet/                 .NET solution: ledger, payments, C# experiments, tests, reflection inventory
-experiments/            TypeScript experiments, one folder per phase
-docs/                   the plan, the coverage matrix and experiment reports
-```
-
-## Running it
-
-You need Node 22, the .NET 10 SDK and a Ductape workspace.
+You need Node 22, a Ductape workspace, and accounts on a few free cloud services. [docs/BYO-KEYS.md](docs/BYO-KEYS.md) lists them, with the page each key comes from.
 
 ```sh
 npm install
-cp .env.example .env.local      # fill in your own values; .env.local is git-ignored
-npm run setup:product           # dev, stg and prd environments in your Ductape product
-npm run setup:resources         # registers Postgres and the brokers, then checks each connection
-npm run inventory               # regenerates docs/coverage
-npm run regressions             # re-runs E01 and writes docs/regressions
-npm run report                  # rebuilds docs/REPORT.md from docs/results
-npm run webhooks -w @showtape/p2-commerce                              # one TypeScript experiment
-dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment
+cp .env.example .env.local      # then fill in your keys; this file is never committed
+npm run demo
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `dotnet build dotnet/ShowTape.slnx`.
+Open http://127.0.0.1:3100. The first start sets up your workspace and builds the site, so do it before the meeting, not in it. Ctrl+C stops everything.
 
-All infrastructure runs on free tiers (Neon, Upstash, CloudAMQP, Cloudinary, Neo4j Aura). Payment, email and SMS providers will be controllable mock servers, so the project runs without real provider accounts.
+The Ductape, Postgres and Redis keys are required. A demo whose key is missing says so on the page, and the others still work.
 
-To run the shop and the Observatory, start the mocks and the site in two terminals, then open http://127.0.0.1:3100:
+## Show it in five minutes
+
+1. **Welcome page:** "This is a small shop. Ductape runs what you don't see."
+2. **Buy a tape:** press Buy twice, quickly. There is one order and one payment. Read out "Behind the counter".
+3. **A1, ten people want the last five tapes:** five get one, and none is sold twice.
+4. **A5, read what a customer wrote:** ask someone in the room to type a message.
+5. **B1, an order fails halfway:** both payments are given back by themselves.
+6. **B2, the email provider goes down:** the receipt still arrives. This one takes about 12 seconds.
+
+## What each demo shows
+
+| Track | The situation | Ductape feature |
+|---|---|---|
+| A1 | Ten people want the last five tapes | Databases |
+| A2 | The packing desk hears about every order | Events |
+| A3 | Suggest the next tape | Graphs |
+| A4 | Find a tape by mood | Vector search |
+| A5 | Read what a customer wrote | AI models |
+| A6 | Spot a forged sign-in | Sessions |
+| A7 | File a receipt | Storage |
+| B1 | An order fails halfway | Features with rollback |
+| B2 | The email provider goes down | Jobs with retries |
+| B3 | Share the work between two providers | Weighted quotas |
+| B4 | One customer hits checkout ten times | Rate limits |
+
+A demo never shows a success that did not happen: each checks its result, and says so on the page when it is wrong.
+
+## For engineers: the tests behind it
+
+ShowTape is also a test of every Ductape feature through both SDKs, TypeScript and C#. The demos use only calls that passed those tests, and the setup code is shared.
+
+- **Results:** [docs/REPORT.md](docs/REPORT.md), or "Test results, for engineers" at the bottom of the site. They were measured on `@ductape/sdk` 0.7.4 and `Ductape.Sdk` 0.2.5.
+- **Bugs found:** filed on [Ductape-LLC/ductape-emails](https://github.com/Ductape-LLC/ductape-emails/issues), each with a way to reproduce it.
+- **Plan and decisions:** [docs/PLAN.md](docs/PLAN.md).
+
+### Still to do
+
+- The MCP tests with two coding agents. [docs/MCP-TEST.md](docs/MCP-TEST.md) says how they are marked.
+- A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
+- Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
+- Running the experiments again when a fix ships.
+
+### Where things are
+
+```
+web/            the website: welcome page, shop, test results (Next.js)
+demo/           the live demos, and the command that starts everything
+mocks/          stand-in Paystack, Stripe, email and SMS providers that can be told to fail
+experiments/    the TypeScript tests, one folder per phase
+dotnet/         the C# payments code, its tests and the C# experiments
+ts/             shared TypeScript code: settings, clients, setup scripts, test harness
+tools/          the generators for the report and the coverage list
+docs/           the report, the plan and the results
+```
+
+To add a demo, copy a file in `demo/src/demos`, add it to `demo/src/cli/run-demos.ts`, and describe it in `web/src/demos/tracks.ts`.
+
+### Commands
 
 ```sh
-npx tsx --env-file=.env.local mocks/src/cli/start-mocks.ts
-npm run web
+npm run webhooks -w @showtape/p2-commerce                                     # one TypeScript experiment
+dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment (.NET 10)
+npm run report                                                                # rebuild docs/REPORT.md
+npm run lint && npm run typecheck && npm test                                 # checks
+dotnet test dotnet/ShowTape.slnx                                              # C# checks
 ```
 
-[docs/BYO-KEYS.md](docs/BYO-KEYS.md) says where each key comes from and how to switch from a mock to a real provider.
+Stop the demo before running an experiment, because both use the same ports.
