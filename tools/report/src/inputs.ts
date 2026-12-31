@@ -10,7 +10,7 @@ export interface SavedCheck {
 export interface SavedReport {
   readonly id: string;
   readonly title: string;
-  readonly sdk: 'typescript' | 'dotnet';
+  readonly sdk: 'typescript' | 'dotnet' | 'cli';
   readonly sdkVersion: string;
   readonly checks: readonly SavedCheck[];
   /** Failed security checks, left out of the public results. */

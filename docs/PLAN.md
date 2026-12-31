@@ -240,6 +240,22 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 - [x] Load ramp, with the Ductape team's permission (`P5-load`). They named no limit, so it stops at ten calls at once. A small ramp of our own replaced k6
 - [x] `docs/REPORT.md` generated from the results (`npm run report`); summary of findings; coverage by capability
 
+**Phase 6: the work tracker, and what else was missed**
+
+The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again.
+
+- [x] Work tracker, agents: plans, claims, overlaps, dependencies, test runs, hooks, and what only a person may do (`P6-work`). Two statuses differ from the docs ([#65](https://github.com/Ductape-LLC/ductape-emails/issues/65))
+- [ ] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Written, but someone has to run it and enter a code sent by email: `npm run people -w @showtape/p6-work`
+- [ ] UI pieces shared through the workspace (`ductape ui`)
+- [ ] Marketplace search (`ductape marketplace`)
+- [ ] NestJS, React and Vue packages; analytics and resilience in the browser client
+- [ ] Deploy: offline plans and release hashes. A real deployment needs a cloud account
+- [ ] Database migrations; semantic joins in the warehouse
+- [ ] Postman imports; secrets imported from an `.env` file; `ductape apply` and `ductape generate`
+- [ ] Self-hosted platform (`ductape install`, `ductape start`), which needs Docker and disk space
+- [ ] Codebase migration tools (`ductape migrate-codebase` and the `migration-*` commands)
+- [ ] Push notifications, and agents that wait for a person or work together (agents are blocked by [#58](https://github.com/Ductape-LLC/ductape-emails/issues/58))
+
 ## 9. How findings are filed
 
 Issues go to `Ductape-LLC/ductape-emails` through `gh`, as HadrielWonda, with no attribution trailers, in the GooseTape format:

@@ -82,7 +82,7 @@
 
 .experiments summary {
   display: grid;
-  grid-template-columns: 8.5rem minmax(10rem, 1fr) minmax(0, 17rem) minmax(0, 13rem);
+  grid-template-columns: 8rem minmax(10rem, 1fr) minmax(0, 15rem) minmax(0, 11rem) minmax(0, 9rem);
   align-items: start;
   gap: 0.25rem 1.25rem;
   padding: 0.8rem 1rem;

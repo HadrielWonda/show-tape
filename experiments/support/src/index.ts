@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describeError, Experiment, quietly } from '@showtape/harness';
+import { describeError, Experiment, quietly, type ExperimentIdentity } from '@showtape/harness';
 import {
   createDuctapeClient,
   loadLocalEnvironment,
@@ -57,15 +57,18 @@ export async function eventually(read: () => Promise<boolean>, milliseconds = 15
 /**
  * Runs one experiment, saves its report to `docs/results` and exits (consumers and pools keep Node alive).
  *
- * @param id - Experiment id, also the file name.
+ * @param subject - Experiment id, also the file name; or the id with what was tested, when that is not the TypeScript SDK.
  * @param title - What it is about.
  * @param body - Runs the checks.
  */
 export async function runExperiment(
-  id: string,
+  subject: string | Omit<ExperimentIdentity, 'title'>,
   title: string,
   body: (experiment: Experiment) => Promise<void>,
 ): Promise<never> {
+  const tested =
+    typeof subject === 'string' ? { id: subject, sdk: 'typescript' as const, sdkVersion } : subject;
+  const { id } = tested;
   // SDK bugs surface as unhandled events (ductape-emails#34, #42); note them instead of losing the report.
   process.on('uncaughtException', (error) => {
     process.stderr.write(`UNCAUGHT in ${id}: ${error.message}\n`);
@@ -75,7 +78,7 @@ export async function runExperiment(
       `UNHANDLED in ${id}: ${reason instanceof Error ? reason.message : String(reason)}\n`,
     );
   });
-  const experiment = new Experiment({ id, title, sdk: 'typescript', sdkVersion });
+  const experiment = new Experiment({ ...tested, title });
   await body(experiment).catch((error: unknown) => {
     process.stderr.write(`STOPPED ${id}: ${describeError(error)}\n`);
     process.exit(1);

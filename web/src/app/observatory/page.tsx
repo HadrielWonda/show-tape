@@ -19,6 +19,7 @@ const RESULTS = join(process.cwd(), '..', 'docs', 'results');
 const SDKS = [
   { key: 'typescript', name: 'TypeScript' },
   { key: 'dotnet', name: '.NET' },
+  { key: 'cli', name: 'CLI' },
 ] as const;
 const MARKS: Readonly<Record<Verdict, { sign: string; word: string }>> = {
   pass: { sign: '✓', word: 'Pass' },
@@ -41,8 +42,8 @@ export default async function ObservatoryPage({ searchParams }: ObservatoryProps
     <main className="observatory">
       <h1>What holds up in Ductape</h1>
       <p className="lead">
-        {all.pass} of {measured} checks pass across both SDKs. {all.fail} fail and {all.blocked} could not be
-        tested.
+        {all.pass} of {measured} checks pass across both SDKs and the CLI. {all.fail} fail and {all.blocked}{' '}
+        could not be tested.
         {all.withheld > 0
           ? ` ${String(all.withheld)} more failed and are kept for a private report to Ductape, because they are security problems.`
           : ''}

@@ -28,7 +28,7 @@ describe('renderReport', () => {
 
   it('counts withheld checks as failures, so a withheld one never looks like a clean run', () => {
     expect(report).toContain('| TypeScript | 0.7.4 | 1 | 2 | 0 |');
-    expect(report).toContain('| E11 | Jobs | [1 of 3](results/E11.typescript.json) | not run |');
+    expect(report).toContain('| E11 | Jobs | [1 of 3](results/E11.typescript.json) | not run | not run |');
   });
 
   it('links issues under their severity', () => {

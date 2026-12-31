@@ -54,7 +54,7 @@ A demo never shows a success that did not happen: each checks its result, and sa
 
 ## For engineers: the tests behind it
 
-ShowTape is also a test of every Ductape feature through both SDKs, TypeScript and C#. The demos use only calls that passed those tests, and the setup code is shared.
+ShowTape is also a test of Ductape's features through both SDKs, TypeScript and C#, and the CLI. The demos use only calls that passed those tests, and the setup code is shared.
 
 - **Results:** [docs/REPORT.md](docs/REPORT.md), or "Test results, for engineers" at the bottom of the site. They were measured on `@ductape/sdk` 0.7.4 and `Ductape.Sdk` 0.2.5.
 - **Bugs found:** filed on [Ductape-LLC/ductape-emails](https://github.com/Ductape-LLC/ductape-emails/issues), each with a way to reproduce it.
@@ -63,6 +63,8 @@ ShowTape is also a test of every Ductape feature through both SDKs, TypeScript a
 ### Still to do
 
 - The MCP tests with two coding agents. `npm run mcp-test` sets up their folders, and [docs/MCP-TEST.md](docs/MCP-TEST.md) says how to run and mark them.
+- The work tracker's approvals, which need a person to enter an emailed code: run `npm run people -w @showtape/p6-work` in your own terminal.
+- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as UI pieces, the marketplace, NestJS, React, Vue and Deploy.
 - A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
 - Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
 - Running the experiments again when a fix ships.

@@ -4,7 +4,7 @@ import type { CheckResult } from './check-result.js';
 export interface ExperimentReport {
   readonly id: string;
   readonly title: string;
-  readonly sdk: 'typescript' | 'dotnet';
+  readonly sdk: 'typescript' | 'dotnet' | 'cli';
   readonly sdkVersion: string;
   readonly ranAt: string;
   readonly checks: readonly CheckResult[];

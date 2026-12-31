@@ -15,7 +15,7 @@ export interface Check {
 export interface Report {
   readonly id: string;
   readonly title: string;
-  readonly sdk: 'typescript' | 'dotnet';
+  readonly sdk: 'typescript' | 'dotnet' | 'cli';
   readonly sdkVersion: string;
   readonly ranAt: string;
   readonly checks: readonly Check[];

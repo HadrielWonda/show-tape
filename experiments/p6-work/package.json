@@ -1,0 +1,17 @@
+{
+  "name": "@showtape/p6-work",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 6: Ductape's work tracker, for agents and for the person who approves their work.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "agents": "tsx src/agents.ts",
+    "people": "tsx src/people.ts"
+  },
+  "dependencies": {
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0"
+  }
+}

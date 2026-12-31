@@ -156,6 +156,18 @@
     "title": "`close()` resolves with results still queued"
   },
   {
+    "number": 64,
+    "severity": "medium",
+    "sdk": "MCP",
+    "title": "On Windows, every MCP tool that uses the CLI says it is not installed"
+  },
+  {
+    "number": 65,
+    "severity": "medium",
+    "sdk": "CLI",
+    "title": "Work tracker: blocked work stays blocked, and ending a session hides its work"
+  },
+  {
     "number": 32,
     "severity": "low",
     "sdk": "TypeScript",

@@ -1,0 +1,9 @@
+{
+  "id": "P6-private",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Work tracker: a check reported privately",
+  "ranAt": "2026-12-31T19:54:51.790Z",
+  "checks": [],
+  "withheld": 1
+}

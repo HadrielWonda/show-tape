@@ -1,6 +1,11 @@
 import type { FiledIssue, ReportInputs, SavedReport } from './inputs.js';
 
 const ISSUE_URL = 'https://github.com/Ductape-LLC/ductape-emails/issues';
+const SDKS = [
+  { key: 'typescript', name: 'TypeScript' },
+  { key: 'dotnet', name: '.NET' },
+  { key: 'cli', name: 'CLI' },
+] as const;
 const SEVERITIES = ['high', 'medium', 'low'] as const;
 const HEADINGS: Readonly<Record<FiledIssue['severity'], string>> = {
   high: 'High: loses or changes data, reports success falsely, or takes a service down',
@@ -35,8 +40,7 @@ function summary({ reports, issues: filed }: ReportInputs): string[] {
     '',
     '| SDK | Version | Pass | Fail | Could not be tested |',
     '|---|---|---:|---:|---:|',
-    line('typescript', 'TypeScript'),
-    line('dotnet', '.NET'),
+    ...SDKS.map(({ key, name }) => line(key, name)),
     '',
     `${String(withheld)} of the failures are security problems. They are reported to Ductape privately, so their details are left out here and in the results. ${String(filed.length)} issues are filed publicly.`,
     '',
@@ -55,9 +59,9 @@ function results(reports: readonly SavedReport[]): string[] {
     '',
     'Checks that pass, out of all checks. The links open the evidence.',
     '',
-    '| Experiment | What | TypeScript | .NET |',
-    '|---|---|---:|---:|',
-    ...ids.map((id) => `| ${id} | ${title(id)} | ${cell(id, 'typescript')} | ${cell(id, 'dotnet')} |`),
+    '| Experiment | What | TypeScript | .NET | CLI |',
+    '|---|---|---:|---:|---:|',
+    ...ids.map((id) => `| ${[id, title(id), ...SDKS.map(({ key }) => cell(id, key))].join(' | ')} |`),
     '',
   ];
 }
