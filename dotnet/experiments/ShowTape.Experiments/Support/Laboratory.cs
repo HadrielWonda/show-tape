@@ -19,6 +19,13 @@ internal sealed class Laboratory(LocalSettings settings, DuctapeClient client)
     /// <summary>The product tag.</summary>
     public string Product => Settings.Require("DUCTAPE_PRODUCT");
 
+    /// <summary>The tag the product uses to call one of the workspace's apps: <c>workspace:name:workspace</c>.</summary>
+    public string AppTag(string name)
+    {
+        var workspace = Product.Split(':')[0];
+        return $"{workspace}:{name}:{workspace}";
+    }
+
     /// <summary>Logs in with the access key and opens a client on the dev environment.</summary>
     public static async Task<Laboratory> OpenAsync(LocalSettings settings)
     {

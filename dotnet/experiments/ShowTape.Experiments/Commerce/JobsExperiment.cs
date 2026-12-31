@@ -17,7 +17,7 @@ internal static class JobsExperiment
         {
             var body = new Dictionary<string, object?> { ["to"] = "buyer@example.com", ["text"] = text };
             var input = new Dictionary<string, object?> { ["body"] = body };
-            var job = await lab.Client.Api.DispatchAsync(lab.Target([("app", "goose_tape:showtape_email_primary:goose_tape"), ("action", action), ("input", input), .. options])!);
+            var job = await lab.Client.Api.DispatchAsync(lab.Target([("app", lab.AppTag("showtape_email_primary")), ("action", action), ("input", input), .. options])!);
             return Json.Text(job, "job_id");
         }
 

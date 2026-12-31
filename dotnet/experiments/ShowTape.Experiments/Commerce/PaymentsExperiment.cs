@@ -11,7 +11,7 @@ namespace ShowTape.Experiments.Commerce;
 /// <summary>P2-payments: the payment service, with Paystack and Postgres reached through the C# SDK.</summary>
 internal static class PaymentsExperiment
 {
-    private const string App = "goose_tape:showtape_paystack:goose_tape";
+    private const string App = "showtape_paystack";
     private const string Charging = "actions.run databases.raw";
 
     private static readonly Money Price = new(100, Currency.Naira);
@@ -23,7 +23,7 @@ internal static class PaymentsExperiment
         var target = new DuctapeTarget(lab.Product, Laboratory.Env);
         using var database = new PaymentDatabase(lab.Client.Database, target, "showtape_postgres", new PaymentTables(Laboratory.Unique("showtape_pay")));
         await database.PrepareAsync();
-        var (ledger, store, gateway) = (new DuctapeLedger(database), new DuctapePaymentStore(database), new DuctapePaymentGateway(lab.Client.Api, target, App));
+        var (ledger, store, gateway) = (new DuctapeLedger(database), new DuctapePaymentStore(database), new DuctapePaymentGateway(lab.Client.Api, target, lab.AppTag(App)));
         var service = new PaymentService(gateway, store, ledger);
 
         static PaymentReference NewOrder() => new(Laboratory.Unique("order"));

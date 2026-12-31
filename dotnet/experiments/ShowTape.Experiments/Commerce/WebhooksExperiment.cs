@@ -6,7 +6,7 @@ namespace ShowTape.Experiments.Commerce;
 /// <summary>E06: the app webhook defined by the TypeScript experiment, seen and enabled from the C# SDK.</summary>
 internal static class WebhooksExperiment
 {
-    private const string App = "goose_tape:showtape_paystack:goose_tape";
+    private const string App = "showtape_paystack";
     private const string Webhook = "showtape_payments";
 
     /// <summary>Reserved for documentation, so nothing real receives the forwarded events.</summary>
@@ -20,13 +20,13 @@ internal static class WebhooksExperiment
             extra.Select(pair => KeyValuePair.Create(pair.Key, pair.Value)))
         {
             ["product"] = lab.Product,
-            ["access_tag"] = App,
+            ["access_tag"] = lab.AppTag(App),
             ["webhook_tag"] = Webhook,
         };
 
         await experiment.CheckAsync("the product sees the app's webhook and its event", "products.fetchAppWebhooks", async () =>
         {
-            var listed = await webhooks.ListAsync(lab.Product, App);
+            var listed = await webhooks.ListAsync(lab.Product, lab.AppTag(App));
             Claim.Holds(Json.Of(listed).Contains("charge_success", StringComparison.Ordinal), $"{listed.Count} listed, no charge_success");
             return $"{listed.Count} listed, with charge_success";
         });
