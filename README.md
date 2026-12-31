@@ -62,7 +62,7 @@ ShowTape is also a test of every Ductape feature through both SDKs, TypeScript a
 
 ### Still to do
 
-- The MCP tests with two coding agents. [docs/MCP-TEST.md](docs/MCP-TEST.md) says how they are marked.
+- The MCP tests with two coding agents. `npm run mcp-test` sets up their folders, and [docs/MCP-TEST.md](docs/MCP-TEST.md) says how to run and mark them.
 - A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
 - Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
 - Running the experiments again when a fix ships.
@@ -72,6 +72,7 @@ ShowTape is also a test of every Ductape feature through both SDKs, TypeScript a
 ```
 web/            the website: welcome page, shop, test results (Next.js)
 demo/           the live demos, and the command that starts everything
+mcp-test/       the briefs and setup for testing coding agents on Ductape's MCP server
 mocks/          stand-in Paystack, Stripe, email and SMS providers that can be told to fail
 experiments/    the TypeScript tests, one folder per phase
 dotnet/         the C# payments code, its tests and the C# experiments

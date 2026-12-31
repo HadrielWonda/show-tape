@@ -26,6 +26,7 @@ export default defineConfig({
       'experiments/**/*.test.ts',
       'web/src/**/*.test.ts',
       'demo/src/**/*.test.ts',
+      'mcp-test/src/**/*.test.ts',
     ],
     execArgv: ['--import', `data:text/javascript,${encodeURIComponent(upperCaseDriveLetter)}`],
     coverage: {

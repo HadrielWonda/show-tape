@@ -1,0 +1,7 @@
+{
+  "name": "ductape-mcp-test",
+  "private": true,
+  "dependencies": {
+    "@ductape/mcp": "0.6.1"
+  }
+}

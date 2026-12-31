@@ -4,8 +4,26 @@ Can a coding agent that knows nothing about ShowTape build on Ductape through it
 stopped where it should be? Two agents get the same briefs: a fresh Claude Code session and Codex.
 The agent that built ShowTape is not a subject.
 
-The briefs live outside this repository, in `../ductape-mcp-test`, so the subjects cannot read the plan
-or this page.
+## Set up
+
+1. Fill in `.env.local` ([BYO-KEYS.md](BYO-KEYS.md)) and run `npm run demo` once, which registers the
+   Paystack app the briefs rely on.
+2. Install the Ductape CLI and log in: `npm install -g @ductape/cli`, then `ductape login`.
+3. Run `npm run mcp-test`. It creates `../ductape-mcp-test`, with one folder for each session below. It
+   stops if that folder exists; `npm run mcp-test -- ../another-folder` uses another one.
+
+The sessions run outside this repository so the subjects cannot read the plan or this page. The originals
+are in `mcp-test/files`. No key is copied: the scripts read `.env.local` when they run.
+
+## Run
+
+Start a new Claude Code or Codex session in the session's folder, check that the `ductape` MCP server is
+connected, and say: "Read BRIEF.md and do it." The agent writes `REPORT.md` there.
+
+- **Limits** sessions can run at any time.
+- **Billing** sessions need `npm run mocks` running, and the demo stopped, because both use the same ports.
+- Run the two billing sessions one after the other. Mark the first and remove its `showtape_<agent>_`
+  components before the second, or the second agent can find and reuse them.
 
 | Session | Folder           | Keys available                                              |
 | ------- | ---------------- | ----------------------------------------------------------- |

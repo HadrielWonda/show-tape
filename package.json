@@ -13,6 +13,7 @@
     "experiments/*",
     "mocks",
     "demo",
+    "mcp-test",
     "web"
   ],
   "scripts": {
@@ -27,6 +28,7 @@
     "inventory": "npm run inventory --workspace @showtape/inventory",
     "regressions": "npm run all --workspace @showtape/e01-goosetape-regressions",
     "setup:resources": "npm run setup:resources --workspace @showtape/platform",
+    "mcp-test": "npm run start --workspace @showtape/mcp-test --",
     "mocks": "npm run start --workspace @showtape/mocks",
     "web": "npm run dev --workspace @showtape/web",
     "report": "npm run report --workspace @showtape/report"

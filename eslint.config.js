@@ -18,6 +18,7 @@ export default tseslint.config(
       '**/.next/**',
       '**/next-env.d.ts',
       'experiments/*/probe/**',
+      'mcp-test/files/**',
     ],
   },
   js.configs.recommended,

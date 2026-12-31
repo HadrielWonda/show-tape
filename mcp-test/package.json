@@ -1,0 +1,14 @@
+{
+  "name": "@showtape/mcp-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sets up the folders in which two coding agents are tested on Ductape's MCP server.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "tsx src/cli/set-up.ts"
+  },
+  "dependencies": {
+    "@showtape/platform": "0.1.0"
+  }
+}
