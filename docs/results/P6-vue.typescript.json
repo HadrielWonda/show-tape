@@ -1,0 +1,65 @@
+{
+  "id": "P6-vue",
+  "sdk": "typescript",
+  "sdkVersion": "vue 0.0.3",
+  "title": "Vue: composables for data, sign-in and realtime",
+  "ranAt": "2027-01-01T17:39:40.330Z",
+  "checks": [
+    {
+      "name": "useDatabaseQuery shows an order",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "customer: ada",
+      "milliseconds": 2253
+    },
+    {
+      "name": "one session can be set for the whole app, as in React",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "error: Authentication failed; it uses @ductape/client 0.0.3, React uses 0.0.6",
+      "milliseconds": 45321
+    },
+    {
+      "name": "useDatabaseQuery shows what went wrong",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "error: relation \"showtape_no_such_table\" does not exist",
+      "milliseconds": 13075
+    },
+    {
+      "name": "useDatabaseInsert saves an order once",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "error: Authentication failed; rows: 0",
+      "milliseconds": 32411
+    },
+    {
+      "name": "useMutation with the client saves the same order",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "saved; rows: 1",
+      "milliseconds": 37640
+    },
+    {
+      "name": "a query that waits for sign-in runs once enabled",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "nothing, then hello",
+      "milliseconds": 525
+    },
+    {
+      "name": "a page can be drawn on the server first",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "<p>loading</p>",
+      "milliseconds": 10
+    },
+    {
+      "name": "a subscription starts when the connection does",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "connected, not subscribed; messages to the server: 0",
+      "milliseconds": 16431
+    }
+  ]
+}

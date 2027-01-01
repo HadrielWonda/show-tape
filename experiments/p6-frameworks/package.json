@@ -1,0 +1,33 @@
+{
+  "name": "@showtape/p6-frameworks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 6: Ductape's NestJS, React and Vue packages.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "nestjs": "tsx src/nestjs/nestjs.ts",
+    "react": "tsx src/react/react.tsx",
+    "vue": "tsx src/vue/vue.ts"
+  },
+  "dependencies": {
+    "@ductape/nestjs": "0.3.2",
+    "@ductape/react": "0.1.0",
+    "@ductape/sdk": "0.7.4",
+    "@ductape/vue": "0.0.3",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/mocks": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "happy-dom": "^20.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "vue": "^3.5.0",
+    "ws": "^8.18.0"
+  }
+}

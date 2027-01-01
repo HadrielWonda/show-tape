@@ -59,13 +59,13 @@ ShowTape is also a test of Ductape's features through both SDKs, TypeScript and 
 - **Results:** [docs/REPORT.md](docs/REPORT.md), or "Test results, for engineers" at the bottom of the site. They were measured on `@ductape/sdk` 0.7.4, `Ductape.Sdk` 0.2.5 and `@ductape/cli` 0.7.0.
 - **Bugs found:** filed on [Ductape-LLC/ductape-emails](https://github.com/Ductape-LLC/ductape-emails/issues), each with a way to reproduce it.
 - **Work tracker and shared UI pieces:** [docs/CLI-TESTS.md](docs/CLI-TESTS.md) says what was tested, what was found and how to run it.
+- **NestJS, React and Vue packages:** [docs/FRAMEWORK-TESTS.md](docs/FRAMEWORK-TESTS.md) says the same for these.
 - **Plan and decisions:** [docs/PLAN.md](docs/PLAN.md).
 
 ### Still to do
 
 - The MCP tests with two coding agents. `npm run mcp-test` sets up their folders, and [docs/MCP-TEST.md](docs/MCP-TEST.md) says how to run and mark them.
-- The work tracker's approvals, which need a person to enter an emailed code: [docs/CLI-TESTS.md](docs/CLI-TESTS.md) says how.
-- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as the marketplace, NestJS, React, Vue and Deploy.
+- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as Deploy, database migrations and browser analytics.
 - A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
 - Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
 - Running the experiments again when a fix ships.
@@ -93,6 +93,7 @@ npm run webhooks -w @showtape/p2-commerce                                     # 
 npm run agents -w @showtape/p6-work                                           # the work tracker, through the CLI
 npm run pieces -w @showtape/p6-ui                                             # shared UI pieces, through the CLI
 npm run imports -w @showtape/p6-tools                                         # Postman and .env imports (also: marketplace, generate, apply)
+npm run nestjs -w @showtape/p6-frameworks                                     # the NestJS package (also: react, vue)
 dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment (.NET 10)
 npm run report                                                                # rebuild docs/REPORT.md
 npm run lint && npm run typecheck && npm test                                 # checks

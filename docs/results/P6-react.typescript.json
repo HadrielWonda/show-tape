@@ -1,0 +1,58 @@
+{
+  "id": "P6-react",
+  "sdk": "typescript",
+  "sdkVersion": "react 0.1.0",
+  "title": "React: hooks for data, sign-in and realtime",
+  "ranAt": "2027-01-01T17:42:01.870Z",
+  "checks": [
+    {
+      "name": "useDatabaseQuery shows an order",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "customer: ada",
+      "milliseconds": 2054
+    },
+    {
+      "name": "useDatabaseQuery shows what went wrong",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "error: relation \"showtape_no_such_table\" does not exist",
+      "milliseconds": 2028
+    },
+    {
+      "name": "useDatabaseInsert saves an order once",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "saved; rows: 1",
+      "milliseconds": 28898
+    },
+    {
+      "name": "a query runs again after the customer signs in",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "signed out: \"error: Authentication failed\"; 45 s after signing in: \"error: Authentication failed\"",
+      "milliseconds": 45695
+    },
+    {
+      "name": "a slow answer for an old key does not replace the new one",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "asked for second, shows first",
+      "milliseconds": 1719
+    },
+    {
+      "name": "a page can be drawn on the server first",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "<p>loading</p>",
+      "milliseconds": 39
+    },
+    {
+      "name": "a subscription starts when the connection does",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "connected, subscribed, against a local stand-in server",
+      "milliseconds": 864
+    }
+  ]
+}

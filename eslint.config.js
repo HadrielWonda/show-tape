@@ -47,8 +47,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.test.ts', 'experiments/**/*.ts', '**/cli/**/*.ts'],
+    files: ['**/*.test.ts', 'experiments/**/*.{ts,tsx}', '**/cli/**/*.ts'],
     rules: { 'max-lines-per-function': 'off', 'max-depth': ['error', 2] },
+  },
+  {
+    // A NestJS module is an empty class: the decorator holds everything.
+    files: ['experiments/p6-frameworks/src/nestjs/*.ts'],
+    rules: { '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }] },
   },
   {
     // A demo is a script told in order, which reads best in one piece.

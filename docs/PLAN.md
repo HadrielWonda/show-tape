@@ -248,7 +248,8 @@ The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so
 - [x] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Simultaneous reports of one incident open several items ([#71](https://github.com/Ductape-LLC/ductape-emails/issues/71))
 - [x] UI pieces: design tokens and a React component, published once and used by another app (`P6-ui`). It works, with three problems ([#66](https://github.com/Ductape-LLC/ductape-emails/issues/66)). Vue pieces are only validated and type-checked, not built
 - [x] Marketplace search (`P6-marketplace`). It ignores what an app can do ([#70](https://github.com/Ductape-LLC/ductape-emails/issues/70)). Connecting a marketplace app to a product is not tested
-- [ ] NestJS, React and Vue packages; analytics and resilience in the browser client
+- [x] NestJS, React and Vue packages (`P6-nestjs`, `P6-react`, `P6-vue`), described in [FRAMEWORK-TESTS.md](FRAMEWORK-TESTS.md). In NestJS, decorators on a service do nothing ([#72](https://github.com/Ductape-LLC/ductape-emails/issues/72)); React and Vue show stale data, and Vue can't insert for a signed-in customer ([#73](https://github.com/Ductape-LLC/ductape-emails/issues/73))
+- [ ] Analytics and resilience in the browser client
 - [ ] Deploy: offline plans and release hashes. A real deployment needs a cloud account
 - [ ] Database migrations; semantic joins in the warehouse
 - [x] Postman imports and secrets from an `.env` file (`P6-imports`). Importing into an existing app deletes its other actions ([#67](https://github.com/Ductape-LLC/ductape-emails/issues/67))

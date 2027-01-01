@@ -1,0 +1,86 @@
+{
+  "id": "P6-nestjs",
+  "sdk": "typescript",
+  "sdkVersion": "nestjs 0.3.2",
+  "title": "NestJS: a shop built with decorators and handles",
+  "ranAt": "2027-01-01T17:45:06.697Z",
+  "checks": [
+    {
+      "name": "@Api on a route charges the customer",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "201 {\"process_id\":\"39cb314e-bc7c-4e7d-9003-a7136b740191\",\"status\":true,\"data\":{\"status\":true,\"message\":\"Charge attempted\",\"data\":{\"reference\":\"nest_myda7jj7w2z0\",\"a",
+      "milliseconds": 7439
+    },
+    {
+      "name": "@Api on a service method charges the customer, as in the docs",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "answered 201 {\"reference\":\"nest_myda7p9u61tv\",\"amount\":1000}; charges: 0",
+      "milliseconds": 31
+    },
+    {
+      "name": "an event produced on a route reaches @Events.Consumer",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "received once",
+      "milliseconds": 1821
+    },
+    {
+      "name": "@Events.Produce on a service method sends the event, as in the docs",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "answered 201 {\"order\":\"nest_myda7qpctj5i\"}; never received",
+      "milliseconds": 30450
+    },
+    {
+      "name": "a database handle saves and reads an order",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "saved, and read back through the SDK",
+      "milliseconds": 24784
+    },
+    {
+      "name": "@Env sends the handle to another environment",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "dev 200 [{\"id\":\"nest_myda8e77dkhp\",\"customer\":\"nest\"}]; stg 500 {\"statusCode\":500,\"message\":\"relation \\\"showtape_e13_orders\\\" does not exist\"}",
+      "milliseconds": 2586
+    },
+    {
+      "name": "requests for two environments at once do not mix",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "10 of 10 right",
+      "milliseconds": 3365
+    },
+    {
+      "name": "a cache handle stores and reads a value",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "stored, and read back",
+      "milliseconds": 6093
+    },
+    {
+      "name": "a session starts and verifies",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "verified as ada; a changed token is refused in the answer itself: 201 {\"valid\":false}",
+      "milliseconds": 2877
+    },
+    {
+      "name": "@Quota.Run sends one email",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "primary,backup: 0,1",
+      "milliseconds": 819
+    },
+    {
+      "name": "@RateLimit answers 429 over the limit",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "201,201,201,201,201,429,429,429,429,429; retry after 30 s",
+      "milliseconds": 5762
+    }
+  ]
+}

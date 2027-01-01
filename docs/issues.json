@@ -268,5 +268,17 @@
     "severity": "medium",
     "sdk": "CLI",
     "title": "Work intake: simultaneous reports of one incident open several items"
+  },
+  {
+    "number": 72,
+    "severity": "high",
+    "sdk": "TypeScript",
+    "title": "NestJS: `@Api` and `@Events.Produce` on a service method do nothing and report success"
+  },
+  {
+    "number": 73,
+    "severity": "high",
+    "sdk": "browser",
+    "title": "React and Vue: stale data after sign-in, old answers replace new ones, Vue can't insert for a signed-in customer"
   }
 ]
