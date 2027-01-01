@@ -440,3 +440,4 @@ next-env.d.ts
 web/AGENTS.md
 # Tests of security problems that are reported privately and not fixed yet.
 experiments/**/private/
+*.tsbuildinfo

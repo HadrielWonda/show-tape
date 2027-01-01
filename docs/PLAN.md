@@ -242,7 +242,7 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 
 **Phase 6: the work tracker, and what else was missed**
 
-The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again. [CLI-TESTS.md](CLI-TESTS.md) describes the tests that came out of it.
+The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again. [CLI-TESTS.md](CLI-TESTS.md) describes the tests that came out of it. The open items below are explained, with a starting point for each, in [HANDOVER.md](HANDOVER.md).
 
 - [x] Work tracker, agents: plans, claims, overlaps, dependencies, test runs, hooks, and what only a person may do (`P6-work`). Two statuses differ from the docs ([#65](https://github.com/Ductape-LLC/ductape-emails/issues/65))
 - [x] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Simultaneous reports of one incident open several items ([#71](https://github.com/Ductape-LLC/ductape-emails/issues/71))

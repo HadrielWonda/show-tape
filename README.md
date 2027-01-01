@@ -64,11 +64,7 @@ ShowTape is also a test of Ductape's features through both SDKs, TypeScript and 
 
 ### Still to do
 
-- The MCP tests with two coding agents. `npm run mcp-test` sets up their folders, and [docs/MCP-TEST.md](docs/MCP-TEST.md) says how to run and mark them.
-- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as Deploy, database migrations and browser analytics.
-- A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
-- Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
-- Running the experiments again when a fix ships.
+[docs/HANDOVER.md](docs/HANDOVER.md) is the place to start if you are taking over: what to fix first, which tests wait for a fix, which are still to be written, and how to add one.
 
 ### Where things are
 
