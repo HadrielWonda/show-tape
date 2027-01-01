@@ -1,0 +1,44 @@
+{
+  "id": "P6-marketplace",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Marketplace: finding an app and its actions",
+  "ranAt": "2027-01-01T15:40:45.086Z",
+  "checks": [
+    {
+      "name": "a search for payments finds Paystack",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "paystack, monnify:reserved-accounts, monnify:settlements, monnify:pos, monnify:refunds, monnify:auth, monnify:direct-debit, monnify:sub-accounts",
+      "milliseconds": 6504
+    },
+    {
+      "name": "a category lists only the apps in it",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "paystack, monnify:pos",
+      "milliseconds": 10639
+    },
+    {
+      "name": "an app's actions are listed",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "Monnify Initiate Refund, Monnify Get Refund Status, Monnify List Refunds",
+      "milliseconds": 6180
+    },
+    {
+      "name": "a search finds an app by what it can do",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "Paystack has \"Verify Transaction\", but searching for it gives: monnify:reserved-accounts, monnify:settlements",
+      "milliseconds": 34345
+    },
+    {
+      "name": "an unknown app is refused with a clear message",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "Error: App not found",
+      "milliseconds": 5763
+    }
+  ]
+}

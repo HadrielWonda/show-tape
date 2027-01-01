@@ -1,0 +1,19 @@
+{
+  "name": "@showtape/p6-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 6: the CLI's marketplace, code generation, file imports and declared resources.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "marketplace": "tsx src/marketplace.ts",
+    "generate": "tsx src/generate.ts",
+    "imports": "tsx src/imports.ts",
+    "apply": "tsx src/apply.ts"
+  },
+  "dependencies": {
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/p6-work": "0.1.0"
+  }
+}

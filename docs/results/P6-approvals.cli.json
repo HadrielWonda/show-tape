@@ -1,0 +1,65 @@
+{
+  "id": "P6-approvals",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Work tracker: approvals, policy, rules and keys",
+  "ranAt": "2027-01-01T15:16:00.676Z",
+  "checks": [
+    {
+      "name": "a person approves critical work, and it is recorded",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "done, with the note",
+      "milliseconds": 18181
+    },
+    {
+      "name": "work sent back tells the agent what to change",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "in_progress, with the note",
+      "milliseconds": 19362
+    },
+    {
+      "name": "policy: work on a listed component is always critical",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "awaiting_approval",
+      "milliseconds": 26951
+    },
+    {
+      "name": "policy: agents can be limited to work assigned to them",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "NEEDS_ASSIGNMENT",
+      "milliseconds": 9460
+    },
+    {
+      "name": "a paused agent is refused until it is resumed",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "AGENT_PAUSED, then allowed",
+      "milliseconds": 25079
+    },
+    {
+      "name": "an intake key opens one item per incident, and stops when revoked",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "3 item for 3 calls at once; after revoking, 401",
+      "milliseconds": 2271
+    },
+    {
+      "name": "a rule opens work when an app keeps failing",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "fired",
+      "milliseconds": 75221
+    },
+    {
+      "name": "a person can cancel work",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "11 test items cancelled",
+      "milliseconds": 4297
+    }
+  ]
+}

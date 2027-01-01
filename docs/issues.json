@@ -238,5 +238,35 @@
     "severity": "low",
     "sdk": "docs",
     "title": "Portable functions, README examples, contradictions, stale pages"
+  },
+  {
+    "number": 67,
+    "severity": "high",
+    "sdk": "CLI",
+    "title": "Importing into an app that exists deletes its other actions, even without `--update`"
+  },
+  {
+    "number": 68,
+    "severity": "medium",
+    "sdk": "CLI",
+    "title": "`ductape apply`: failures count as success, the docs' examples are refused, sessions can't be applied twice"
+  },
+  {
+    "number": 69,
+    "severity": "medium",
+    "sdk": "CLI",
+    "title": "`ductape generate`: TypeScript snippets don't compile, features can't be generated, errors hide the reason"
+  },
+  {
+    "number": 70,
+    "severity": "low",
+    "sdk": "CLI",
+    "title": "The `.env` scan skips passwords with a `$`; marketplace search ignores actions"
+  },
+  {
+    "number": 71,
+    "severity": "medium",
+    "sdk": "CLI",
+    "title": "Work intake: simultaneous reports of one incident open several items"
   }
 ]

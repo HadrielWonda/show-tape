@@ -245,13 +245,14 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again. [CLI-TESTS.md](CLI-TESTS.md) describes the tests that came out of it.
 
 - [x] Work tracker, agents: plans, claims, overlaps, dependencies, test runs, hooks, and what only a person may do (`P6-work`). Two statuses differ from the docs ([#65](https://github.com/Ductape-LLC/ductape-emails/issues/65))
-- [ ] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Written, but someone has to run it and enter a code sent by email: `npm run people -w @showtape/p6-work`
+- [x] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Simultaneous reports of one incident open several items ([#71](https://github.com/Ductape-LLC/ductape-emails/issues/71))
 - [x] UI pieces: design tokens and a React component, published once and used by another app (`P6-ui`). It works, with three problems ([#66](https://github.com/Ductape-LLC/ductape-emails/issues/66)). Vue pieces are only validated and type-checked, not built
-- [ ] Marketplace search (`ductape marketplace`)
+- [x] Marketplace search (`P6-marketplace`). It ignores what an app can do ([#70](https://github.com/Ductape-LLC/ductape-emails/issues/70)). Connecting a marketplace app to a product is not tested
 - [ ] NestJS, React and Vue packages; analytics and resilience in the browser client
 - [ ] Deploy: offline plans and release hashes. A real deployment needs a cloud account
 - [ ] Database migrations; semantic joins in the warehouse
-- [ ] Postman imports; secrets imported from an `.env` file; `ductape apply` and `ductape generate`
+- [x] Postman imports and secrets from an `.env` file (`P6-imports`). Importing into an existing app deletes its other actions ([#67](https://github.com/Ductape-LLC/ductape-emails/issues/67))
+- [x] `ductape apply` (`P6-apply`, [#68](https://github.com/Ductape-LLC/ductape-emails/issues/68)) and `ductape generate` (`P6-generate`, [#69](https://github.com/Ductape-LLC/ductape-emails/issues/69)). Most checks fail
 - [ ] Self-hosted platform (`ductape install`, `ductape start`), which needs Docker and disk space
 - [ ] Codebase migration tools (`ductape migrate-codebase` and the `migration-*` commands)
 - [ ] Push notifications, and agents that wait for a person or work together (agents are blocked by [#58](https://github.com/Ductape-LLC/ductape-emails/issues/58))

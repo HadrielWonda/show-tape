@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Phase 6: Ductape's work tracker, for agents and for the person who approves their work.",
   "exports": {
-    "./cli-package": "./src/cli-package.ts"
+    "./cli-package": "./src/cli-package.ts",
+    "./retry": "./src/retry.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

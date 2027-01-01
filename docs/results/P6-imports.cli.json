@@ -1,0 +1,51 @@
+{
+  "id": "P6-imports",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Imports: a Postman collection and a .env file",
+  "ranAt": "2027-01-01T15:41:21.426Z",
+  "checks": [
+    {
+      "name": "a Postman collection becomes an app with its actions",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "POST send, GET messages/:id, with the request body",
+      "milliseconds": 12296
+    },
+    {
+      "name": "importing more requests keeps the actions the app has",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "deleted: send_a_message, read_a_message; left: refund_a_message",
+      "milliseconds": 15288
+    },
+    {
+      "name": "without --update, an app that exists is left alone",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "send_a_message became refund_a_message",
+      "milliseconds": 17939
+    },
+    {
+      "name": "a scan tells secrets from settings, and prints no value",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "DB_PASSWORD create, DATABASE_URL create, PORT config, NEXT_PUBLIC_API_KEY config, SMTP_PASS skip, API_TOKEN skip",
+      "milliseconds": 13706
+    },
+    {
+      "name": "a password that contains a $ is saved too",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "by itself: skip; with --only: skip",
+      "milliseconds": 12108
+    },
+    {
+      "name": "secrets are saved, left alone the second time, and deleted",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "saved true, then exists, deleted true",
+      "milliseconds": 23686
+    }
+  ]
+}

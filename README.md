@@ -92,6 +92,7 @@ To add a demo, copy a file in `demo/src/demos`, add it to `demo/src/cli/run-demo
 npm run webhooks -w @showtape/p2-commerce                                     # one TypeScript experiment
 npm run agents -w @showtape/p6-work                                           # the work tracker, through the CLI
 npm run pieces -w @showtape/p6-ui                                             # shared UI pieces, through the CLI
+npm run imports -w @showtape/p6-tools                                         # Postman and .env imports (also: marketplace, generate, apply)
 dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment (.NET 10)
 npm run report                                                                # rebuild docs/REPORT.md
 npm run lint && npm run typecheck && npm test                                 # checks

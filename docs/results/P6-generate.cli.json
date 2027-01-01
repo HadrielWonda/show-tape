@@ -1,0 +1,58 @@
+{
+  "id": "P6-generate",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Code generation: payloads and snippets",
+  "ranAt": "2027-01-01T15:49:48.582Z",
+  "checks": [
+    {
+      "name": "a payload names the real product, environment and action",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "product, environment, app and action",
+      "milliseconds": 2947
+    },
+    {
+      "name": "the target names that the docs and the MCP server use work in the CLI",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "with { app, action }: Payload generation failed (500)",
+      "milliseconds": 2857
+    },
+    {
+      "name": "a refused request says what is missing",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "Payload generation failed (500)",
+      "milliseconds": 3101
+    },
+    {
+      "name": "TypeScript snippets compile against the SDK",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "8 of 8 do not compile; action-run.ts(4,3): error TS2353: Object literal may only specify known properties, and 'publishableKey' does not exist in type 'IDuctapeInit'. ",
+      "milliseconds": 41261
+    },
+    {
+      "name": "a snippet can be made for a feature",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "Unsupported snippet operation \"feature.run\". Allowed: (none); Unsupported snippet operation \"features.run\". Allowed: (none); Payload generation failed (400)",
+      "milliseconds": 7909
+    },
+    {
+      "name": "C# and Go snippets call the SDK",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "only comments: C#, Go",
+      "milliseconds": 6797
+    },
+    {
+      "name": "snippets leave out the ids and key of whoever made them",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "in the C# and Go files: user_id, public_key",
+      "milliseconds": 5835
+    }
+  ]
+}

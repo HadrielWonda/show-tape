@@ -1,0 +1,93 @@
+{
+  "id": "P6-apply",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "Apply: resources declared in files",
+  "ranAt": "2027-01-01T15:50:37.204Z",
+  "checks": [
+    {
+      "name": "a dry run says what would happen and changes nothing",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "[events] applying 1 item(s) (dry run)... [events] would create: showtape-documented-events",
+      "milliseconds": 6516
+    },
+    {
+      "name": "sessions: the example in the docs can be applied",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "failed for \"showtape_documented\": \"schema\" is required",
+      "milliseconds": 3644
+    },
+    {
+      "name": "sessions: applying the same file twice is safe",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "failed for \"showtape_applied\": \"tag\" is not allowed",
+      "milliseconds": 15913
+    },
+    {
+      "name": "notifications: the example in the docs can be applied",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "failed for \"showtape-documented\": \"envs[0].emails.smtp.port\" must be a string",
+      "milliseconds": 4342
+    },
+    {
+      "name": "notifications: applying the same file twice is safe",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "[notifications] applying 1 item(s)... [notifications] updated: showtape-applied",
+      "milliseconds": 15835
+    },
+    {
+      "name": "events: the example in the docs can be applied",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "failed for \"showtape-documented-events\": \"envs[0].type\" must be one of [rabbitmq, kafka, aws_sqs, azure_servicebus, redis, google_pubsub, nats]",
+      "milliseconds": 6718
+    },
+    {
+      "name": "events: applying the same file twice is safe",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "[events] applying 1 item(s)... [events] updated: showtape-applied-broker",
+      "milliseconds": 19967
+    },
+    {
+      "name": "a message in a channel can be applied twice",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "failed for \"showtape-applied\": \"slack_data\" is not allowed",
+      "milliseconds": 11246
+    },
+    {
+      "name": "a failed apply fails the command, so CI notices",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "it prints \"create failed\" and exits with 0, which means success",
+      "milliseconds": 4138
+    },
+    {
+      "name": "sessions: a deleted resource is gone",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "the command succeeds, and it is still there",
+      "milliseconds": 7163
+    },
+    {
+      "name": "notifications: a deleted resource is gone",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "the command succeeds, and it is still there",
+      "milliseconds": 6026
+    },
+    {
+      "name": "events: a deleted broker is gone, and can be declared again",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "deleted; then apply says \"[events] applying 1 item(s)... [events] created: showtape-deleted-events\", but there is no such broker",
+      "milliseconds": 19754
+    }
+  ]
+}
