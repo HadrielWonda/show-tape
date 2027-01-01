@@ -1,0 +1,121 @@
+{
+  "id": "P6-ui",
+  "sdk": "cli",
+  "sdkVersion": "0.7.0",
+  "title": "UI pieces: one component, published once and used by any app",
+  "ranAt": "2026-12-31T20:19:21.709Z",
+  "checks": [
+    {
+      "name": "new React, Vue and JavaScript pieces are valid",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "new-javascript: ok new-react: ok new-vue: ok",
+      "milliseconds": 4571
+    },
+    {
+      "name": "code that would break or leak in another app is caught before publishing",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "UI_SECRET, UI_ENV_ACCESS, UI_IMPORT_NODE, UI_IMPORT_UNDECLARED, UI_IMPORT_OUTSIDE, UI_IMPORT_ABSOLUTE, UI_DYNAMIC_IMPORT",
+      "milliseconds": 6851
+    },
+    {
+      "name": "a Ductape access key in the source is caught before publishing",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "accepted as valid",
+      "milliseconds": 855
+    },
+    {
+      "name": "--typecheck works with the current TypeScript (6)",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "showtape-tokens: 1 error error UI_TYPE_ERROR Option 'baseUrl' is deprecated and will stop functioning in TypeScript 7.0. Specify compilerOption '\"ignoreDeprecations\": \"6.0\"' to silence this error. Vis",
+      "milliseconds": 3615
+    },
+    {
+      "name": "pieces are published, and publishing the same content again changes nothing",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "published, listed, and unchanged the second time",
+      "milliseconds": 11503
+    },
+    {
+      "name": "a published version can never be replaced with something else",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "UI_VERSION_EXISTS",
+      "milliseconds": 1767
+    },
+    {
+      "name": "a piece is not added to an app without the packages it needs",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "React 17: UI_PEER_VERSION, nothing added",
+      "milliseconds": 2585
+    },
+    {
+      "name": "adding a component also adds the tokens it uses, at the exact version",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "showtape-price@1.0.0, showtape-tokens@1.0.0",
+      "milliseconds": 3812
+    },
+    {
+      "name": "an app builds with the component and shows it in the shared colour",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "<strong style=\"color:#c8371b\">₦4,500</strong>",
+      "milliseconds": 1442
+    },
+    {
+      "name": "updating the component gives the app the new colour",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "<strong style=\"color:#1b6ec8\">₦4,500</strong>",
+      "milliseconds": 3143
+    },
+    {
+      "name": "an edited piece fails verification, and install restores it",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "caught, then restored to the published source",
+      "milliseconds": 5259
+    },
+    {
+      "name": "install refuses an artifact that differs from the lockfile",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "UI_PACK_INTEGRITY",
+      "milliseconds": 2062
+    },
+    {
+      "name": "pieces still verify after a git checkout with Windows line endings",
+      "operations": [],
+      "verdict": "fail",
+      "evidence": "installed UI pieces: 2 errors error UI_INSTALLED_MODIFIED ductape/ui/installed/showtape-price showtape-price@1.1.0 differs from the pinned artifact (...); run `ductape ui install` to restore it e",
+      "milliseconds": 3871
+    },
+    {
+      "name": "check says whether the product has the actions a piece needs",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "the charge action is found in dev, and missing in an unknown environment",
+      "milliseconds": 6440
+    },
+    {
+      "name": "a deprecated version warns, and latest stops choosing it",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "latest is 1.0.0; adding 1.1.0 warns with the reason",
+      "milliseconds": 7363
+    },
+    {
+      "name": "removing a component also removes what only it used",
+      "operations": [],
+      "verdict": "pass",
+      "evidence": "tokens kept while used, then both gone",
+      "milliseconds": 3191
+    }
+  ]
+}

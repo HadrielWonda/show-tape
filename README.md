@@ -56,15 +56,16 @@ A demo never shows a success that did not happen: each checks its result, and sa
 
 ShowTape is also a test of Ductape's features through both SDKs, TypeScript and C#, and the CLI. The demos use only calls that passed those tests, and the setup code is shared.
 
-- **Results:** [docs/REPORT.md](docs/REPORT.md), or "Test results, for engineers" at the bottom of the site. They were measured on `@ductape/sdk` 0.7.4 and `Ductape.Sdk` 0.2.5.
+- **Results:** [docs/REPORT.md](docs/REPORT.md), or "Test results, for engineers" at the bottom of the site. They were measured on `@ductape/sdk` 0.7.4, `Ductape.Sdk` 0.2.5 and `@ductape/cli` 0.7.0.
 - **Bugs found:** filed on [Ductape-LLC/ductape-emails](https://github.com/Ductape-LLC/ductape-emails/issues), each with a way to reproduce it.
+- **Work tracker and shared UI pieces:** [docs/CLI-TESTS.md](docs/CLI-TESTS.md) says what was tested, what was found and how to run it.
 - **Plan and decisions:** [docs/PLAN.md](docs/PLAN.md).
 
 ### Still to do
 
 - The MCP tests with two coding agents. `npm run mcp-test` sets up their folders, and [docs/MCP-TEST.md](docs/MCP-TEST.md) says how to run and mark them.
-- The work tracker's approvals, which need a person to enter an emailed code: run `npm run people -w @showtape/p6-work` in your own terminal.
-- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as UI pieces, the marketplace, NestJS, React, Vue and Deploy.
+- The work tracker's approvals, which need a person to enter an emailed code: [docs/CLI-TESTS.md](docs/CLI-TESTS.md) says how.
+- The features listed under Phase 6 in [docs/PLAN.md](docs/PLAN.md), such as the marketplace, NestJS, React, Vue and Deploy.
 - A release that rolls back (E15), blocked by [#54](https://github.com/Ductape-LLC/ductape-emails/issues/54).
 - Signals, fallbacks, models, agents, imports and triggers through the .NET SDK.
 - Running the experiments again when a fix ships.
@@ -76,7 +77,7 @@ web/            the website: welcome page, shop, test results (Next.js)
 demo/           the live demos, and the command that starts everything
 mcp-test/       the briefs and setup for testing coding agents on Ductape's MCP server
 mocks/          stand-in Paystack, Stripe, email and SMS providers that can be told to fail
-experiments/    the TypeScript tests, one folder per phase
+experiments/    the TypeScript and CLI tests, one folder per phase
 dotnet/         the C# payments code, its tests and the C# experiments
 ts/             shared TypeScript code: settings, clients, setup scripts, test harness
 tools/          the generators for the report and the coverage list
@@ -89,6 +90,8 @@ To add a demo, copy a file in `demo/src/demos`, add it to `demo/src/cli/run-demo
 
 ```sh
 npm run webhooks -w @showtape/p2-commerce                                     # one TypeScript experiment
+npm run agents -w @showtape/p6-work                                           # the work tracker, through the CLI
+npm run pieces -w @showtape/p6-ui                                             # shared UI pieces, through the CLI
 dotnet run --project dotnet/experiments/ShowTape.Experiments -- P2-payments   # one C# experiment (.NET 10)
 npm run report                                                                # rebuild docs/REPORT.md
 npm run lint && npm run typecheck && npm test                                 # checks

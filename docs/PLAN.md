@@ -242,11 +242,11 @@ Each phase ends with an exit check. The phase's matrix rows have results, its ex
 
 **Phase 6: the work tracker, and what else was missed**
 
-The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again.
+The Ductape team asked on 2026-12-31 whether we use Ductape Work. We did not, so Ductape's docs and CLI were compared with our tests again. [CLI-TESTS.md](CLI-TESTS.md) describes the tests that came out of it.
 
 - [x] Work tracker, agents: plans, claims, overlaps, dependencies, test runs, hooks, and what only a person may do (`P6-work`). Two statuses differ from the docs ([#65](https://github.com/Ductape-LLC/ductape-emails/issues/65))
 - [ ] Work tracker, a person: approve, send back, policy, pausing an agent, intake keys, rules (`P6-approvals`). Written, but someone has to run it and enter a code sent by email: `npm run people -w @showtape/p6-work`
-- [ ] UI pieces shared through the workspace (`ductape ui`)
+- [x] UI pieces: design tokens and a React component, published once and used by another app (`P6-ui`). It works, with three problems ([#66](https://github.com/Ductape-LLC/ductape-emails/issues/66)). Vue pieces are only validated and type-checked, not built
 - [ ] Marketplace search (`ductape marketplace`)
 - [ ] NestJS, React and Vue packages; analytics and resilience in the browser client
 - [ ] Deploy: offline plans and release hashes. A real deployment needs a cloud account

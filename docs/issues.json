@@ -168,6 +168,12 @@
     "title": "Work tracker: blocked work stays blocked, and ending a session hides its work"
   },
   {
+    "number": 66,
+    "severity": "medium",
+    "sdk": "CLI",
+    "title": "UI pieces: no type check with TypeScript 6, no verification after a Windows checkout, access keys not caught"
+  },
+  {
     "number": 32,
     "severity": "low",
     "sdk": "TypeScript",

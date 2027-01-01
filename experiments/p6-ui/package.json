@@ -1,0 +1,20 @@
+{
+  "name": "@showtape/p6-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 6: UI pieces published once in the workspace and added to its applications.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "pieces": "tsx src/pieces.ts"
+  },
+  "dependencies": {
+    "@showtape/experiment-support": "0.1.0",
+    "@showtape/harness": "0.1.0",
+    "@showtape/p2-commerce": "0.1.0",
+    "@showtape/p6-work": "0.1.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

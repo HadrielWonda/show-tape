@@ -5,6 +5,7 @@ import { accessTag, appTag } from '@showtape/p2-commerce/provider-app';
 import { PAYSTACK } from '@showtape/p2-commerce/providers';
 import { CLI_VERSION } from './cli-package.js';
 import { openPerson } from './person.js';
+import { isUnreachable } from './retry.js';
 import { createRepository, PREFIX } from './scratch-repository.js';
 import type { WorkEvent, WorkItem } from './work-item.js';
 import { Worker, type Answer } from './worker.js';
@@ -18,6 +19,8 @@ import { Worker, type Answer } from './worker.js';
  * changed for a few seconds and then put back. At the end, every open test item is cancelled.
  */
 const INTAKE = 'https://api.ductape.app/tickets/v1/work-intake';
+/** Generous, because a slow connection is not a failure of the tracker. */
+const LIMIT = 180_000;
 const COMPONENT = 'database:showtape_postgres';
 if (!process.stdin.isTTY || !process.stderr.isTTY) {
   console.error('Run this in your own terminal: it asks for a code that Ductape emails to you.');
@@ -30,7 +33,11 @@ const agent = new Worker(folder, 'claude-code');
 const person = await openPerson();
 const label = unique(PREFIX);
 const code = (answer: Answer): string => /\[([A-Z_]+)\]/.exec(answer.text)?.[1] ?? answer.text.slice(0, 160);
-const before = (await person.get('/policy', {}, false)) as Policy;
+const before = (await person.get('/policy', {}, false).catch((error: unknown) => {
+  if (!isUnreachable(error)) throw error;
+  console.error('Could not reach api.ductape.app. Nothing was changed. Check your connection and try again.');
+  process.exit(1);
+})) as Policy;
 const setPolicy = async (change: Partial<Policy>): Promise<unknown> =>
   person.send('PUT', '/policy', change, false);
 const act = async (ref: string, action: string, note: string): Promise<unknown> =>
@@ -59,7 +66,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
   };
 
   await experiment.check(
-    { name: 'a person approves critical work, and it is recorded', operations: [] },
+    { name: 'a person approves critical work, and it is recorded', operations: [], limit: LIMIT },
     async () => {
       const ref = await finishCritical('approve');
       await act(ref, 'approve', 'checked by a person');
@@ -71,7 +78,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'work sent back tells the agent what to change', operations: [] },
+    { name: 'work sent back tells the agent what to change', operations: [], limit: LIMIT },
     async () => {
       const ref = await finishCritical('send back');
       await act(ref, 'request-changes', 'add an index');
@@ -83,7 +90,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'policy: work on a listed component is always critical', operations: [] },
+    { name: 'policy: work on a listed component is always critical', operations: [], limit: LIMIT },
     async () => {
       await setPolicy({ critical_components: [COMPONENT] });
       const made = await agent
@@ -97,7 +104,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'policy: agents can be limited to work assigned to them', operations: [] },
+    { name: 'policy: agents can be limited to work assigned to them', operations: [], limit: LIMIT },
     async () => {
       const { ref } = await agent.create(`${label} unassigned`);
       await setPolicy({ agents_claim_unassigned: false });
@@ -109,7 +116,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'a paused agent is refused until it is resumed', operations: [] },
+    { name: 'a paused agent is refused until it is resumed', operations: [], limit: LIMIT },
     async () => {
       const { ref } = await agent.create(`${label} paused`);
       await person.send('POST', `/agents/${started.id}/pause`, { reason: 'ShowTape test' }, false);
@@ -123,7 +130,11 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'an intake key opens one item per incident, and stops when revoked', operations: [] },
+    {
+      name: 'an intake key opens one item per incident, and stops when revoked',
+      operations: [],
+      limit: LIMIT,
+    },
     async () => {
       const key = (await person.send('POST', '/intake-keys', { product, name: label }, false)) as {
         id: string;
@@ -146,7 +157,7 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
     },
   );
   await experiment.check(
-    { name: 'a rule opens work when an app keeps failing', operations: [], limit: 240_000 },
+    { name: 'a rule opens work when an app keeps failing', operations: [], limit: 300_000 },
     async () => {
       const rule = (await person.send('POST', '/rules', ruleOnFailures(), false)) as { id: string };
       try {
@@ -159,14 +170,17 @@ await runExperiment(identity, 'Work tracker: approvals, policy, rules and keys',
       }
     },
   );
-  await experiment.check({ name: 'a person can cancel work', operations: [], limit: 120_000 }, async () => {
+  await experiment.check({ name: 'a person can cancel work', operations: [], limit: LIMIT }, async () => {
     const left = await openItems();
     for (const { ref } of left) await person.send('PATCH', `/items/${ref}`, { status: 'cancelled' }, false);
     const after = (await openItems()).length;
     expectClaim(after === 0, `${String(after)} still open`);
     return `${String(left.length)} test items cancelled`;
   });
-  await setPolicy(before);
+  // Already restored after each change; this is for a check that was cut off. The answer also says who you
+  // are, which is not part of the policy.
+  const { approvers, allow_self_approval, critical_components, agents_claim_unassigned } = before;
+  await setPolicy({ approvers, allow_self_approval, critical_components, agents_claim_unassigned });
   await agent.run(['session', 'end']);
   rmSync(folder, { recursive: true, force: true });
 });

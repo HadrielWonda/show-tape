@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { settings } from '@showtape/experiment-support';
 import { CLI_FOLDER } from './cli-package.js';
+import { withRetry } from './retry.js';
 import type { WorkItem } from './work-item.js';
 
 /** What a CLI command answered. */
@@ -24,8 +25,17 @@ export class Worker {
     this.#client = client;
   }
 
-  /** Runs `ductape work ...`, with `input` on stdin, and returns what it answered. */
+  /** Runs `ductape work ...`, with `input` on stdin, and returns what it answered, once it can connect. */
   async run(args: readonly string[], input = ''): Promise<Answer> {
+    const attempt = async (): Promise<Answer> => {
+      const answer = await this.#start(args, input);
+      if (answer.text.includes('Unable to reach')) throw new Error(answer.text);
+      return answer;
+    };
+    return withRetry(attempt, { attempts: 5, pause: 3000, isWorthIt: () => true });
+  }
+
+  async #start(args: readonly string[], input: string): Promise<Answer> {
     const speaker = this.#client === undefined ? [] : ['--client', this.#client];
     const at = args.indexOf('--');
     const words = at < 0 ? [...args, ...speaker] : [...args.slice(0, at), ...speaker, ...args.slice(at)];

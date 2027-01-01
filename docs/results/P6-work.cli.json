@@ -3,112 +3,112 @@
   "sdk": "cli",
   "sdkVersion": "0.7.0",
   "title": "Work tracker: agents plan, claim and finish work; a person approves",
-  "ranAt": "2026-12-31T19:56:53.856Z",
+  "ranAt": "2027-01-01T13:44:06.064Z",
   "checks": [
     {
       "name": "two agents start sessions of their own",
       "operations": [],
       "verdict": "pass",
       "evidence": "2 sessions",
-      "milliseconds": 2270
+      "milliseconds": 3116
     },
     {
       "name": "a plan is published in one call, and publishing it again adds nothing",
       "operations": [],
       "verdict": "pass",
       "evidence": "6 created, then 0; the dependent task waits",
-      "milliseconds": 4054
+      "milliseconds": 5453
     },
     {
       "name": "when two agents claim one task at once, one gets it",
       "operations": [],
       "verdict": "pass",
       "evidence": "1 got it, the other was told ALREADY_CLAIMED",
-      "milliseconds": 1988
+      "milliseconds": 2312
     },
     {
       "name": "an agent is warned when another holds work on the same files",
       "operations": [],
       "verdict": "pass",
       "evidence": "warned, and still allowed to take it",
-      "milliseconds": 4299
+      "milliseconds": 8097
     },
     {
       "name": "an agent cannot take waiting work, or finish work it does not hold",
       "operations": [],
       "verdict": "pass",
       "evidence": "BLOCKED_BY_DEPENDENCY, CLAIM_REQUIRED",
-      "milliseconds": 3745
+      "milliseconds": 11496
     },
     {
       "name": "work cannot be finished with a component that does not exist",
       "operations": [],
       "verdict": "pass",
       "evidence": "COMPONENTS_MISSING",
-      "milliseconds": 1879
+      "milliseconds": 4500
     },
     {
       "name": "a test run is recorded with its counts, and keeps its own exit code",
       "operations": [],
       "verdict": "pass",
       "evidence": "exit 3, 2 passed, 1 failed",
-      "milliseconds": 4786
+      "milliseconds": 20723
     },
     {
       "name": "finishing a task frees the one that waits on it",
       "operations": [],
       "verdict": "pass",
       "evidence": "the waiting task is ready",
-      "milliseconds": 4025
+      "milliseconds": 33580
     },
     {
       "name": "blocked work names its blocker, and is freed when that is done",
       "operations": [],
       "verdict": "fail",
       "evidence": "blocked, then still blocked once the blocker is done",
-      "milliseconds": 10752
+      "milliseconds": 67930
     },
     {
       "name": "work can be found by file, by component and by plan",
       "operations": [],
       "verdict": "pass",
       "evidence": "each search finds it",
-      "milliseconds": 2982
+      "milliseconds": 9461
     },
     {
       "name": "an agent cannot approve, cancel, change what is critical, or change policy, rules or keys",
       "operations": [],
       "verdict": "pass",
       "evidence": "14 attempts, all refused, with and without naming the agent",
-      "milliseconds": 10224
+      "milliseconds": 20552
     },
     {
       "name": "critical work an agent finishes waits for a person",
       "operations": [],
       "verdict": "pass",
       "evidence": "awaiting_approval",
-      "milliseconds": 7272
+      "milliseconds": 78745
     },
     {
       "name": "an unknown intake key opens nothing",
       "operations": [],
       "verdict": "pass",
       "evidence": "401",
-      "milliseconds": 705
+      "milliseconds": 904
     },
     {
       "name": "hooks start a session and remind an agent that edits without a claim",
       "operations": [],
       "verdict": "pass",
       "evidence": "three hook files; reminded after the edit",
-      "milliseconds": 7139
+      "milliseconds": 65239
     },
     {
       "name": "ending a session makes the work it held ready again",
       "operations": [],
       "verdict": "fail",
       "evidence": "paused",
-      "milliseconds": 7210
+      "milliseconds": 70313
     }
   ]
 }

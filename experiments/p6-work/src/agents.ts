@@ -13,6 +13,8 @@ import { Worker, type Answer } from './worker.js';
  * What only a person may do is in `people.ts`, because it needs a code sent by email.
  */
 const FILE = 'src/checkout.ts';
+/** Generous, because a slow connection is not a failure of the tracker. */
+const LIMIT = 180_000;
 const folder = createRepository();
 const claude = new Worker(folder, 'claude-code');
 const codex = new Worker(folder, 'codex');
@@ -47,18 +49,25 @@ await runExperiment(
     const refs: Record<string, string> = {};
     const ref = (key: string): string => refs[key] ?? '';
 
-    await experiment.check({ name: 'two agents start sessions of their own', operations: [] }, async () => {
-      const started = (await Promise.all(
-        [claude, codex].map((agent) =>
-          agent.read('session', 'start', '--name', label, '--product', settings.product),
-        ),
-      )) as { session: { id: string } }[];
-      const ids = new Set(started.map(({ session }) => session.id));
-      expectClaim(ids.size === 2, `${String(ids.size)} sessions`);
-      return '2 sessions';
-    });
     await experiment.check(
-      { name: 'a plan is published in one call, and publishing it again adds nothing', operations: [] },
+      { name: 'two agents start sessions of their own', operations: [], limit: LIMIT },
+      async () => {
+        const started = (await Promise.all(
+          [claude, codex].map((agent) =>
+            agent.read('session', 'start', '--name', label, '--product', settings.product),
+          ),
+        )) as { session: { id: string } }[];
+        const ids = new Set(started.map(({ session }) => session.id));
+        expectClaim(ids.size === 2, `${String(ids.size)} sessions`);
+        return '2 sessions';
+      },
+    );
+    await experiment.check(
+      {
+        name: 'a plan is published in one call, and publishing it again adds nothing',
+        operations: [],
+        limit: LIMIT,
+      },
       async () => {
         const first = (await claude.read('plan', 'publish', '-f', plan)) as Plan;
         const again = (await claude.read('plan', 'publish', '-f', plan)) as Plan;
@@ -70,7 +79,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'when two agents claim one task at once, one gets it', operations: [] },
+      { name: 'when two agents claim one task at once, one gets it', operations: [], limit: LIMIT },
       async () => {
         const answers = await Promise.all(
           [claude, codex].map((agent) => agent.run(['claim', ref('fourth')])),
@@ -82,7 +91,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'an agent is warned when another holds work on the same files', operations: [] },
+      { name: 'an agent is warned when another holds work on the same files', operations: [], limit: LIMIT },
       async () => {
         await claude.must('claim', ref('first'));
         const answer = await codex.must('claim', ref('third'));
@@ -91,7 +100,11 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'an agent cannot take waiting work, or finish work it does not hold', operations: [] },
+      {
+        name: 'an agent cannot take waiting work, or finish work it does not hold',
+        operations: [],
+        limit: LIMIT,
+      },
       async () => {
         const early = code(await codex.run(['claim', ref('second')]));
         const stolen = code(await codex.run(['done', ref('first'), '--outcome', 'not mine']));
@@ -101,7 +114,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'work cannot be finished with a component that does not exist', operations: [] },
+      { name: 'work cannot be finished with a component that does not exist', operations: [], limit: LIMIT },
       async () => {
         const changed = 'database:showtape_does_not_exist';
         const seen = code(await claude.run(['done', ref('first'), '--outcome', 'x', '--changed', changed]));
@@ -110,7 +123,11 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'a test run is recorded with its counts, and keeps its own exit code', operations: [] },
+      {
+        name: 'a test run is recorded with its counts, and keeps its own exit code',
+        operations: [],
+        limit: LIMIT,
+      },
       async () => {
         const script = "console.log('Tests  1 failed | 2 passed (3)');process.exit(3)";
         const run = await claude.run(['test', '--item', ref('first'), '--', process.execPath, '-e', script]);
@@ -123,7 +140,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'finishing a task frees the one that waits on it', operations: [] },
+      { name: 'finishing a task frees the one that waits on it', operations: [], limit: LIMIT },
       async () => {
         const answer = await claude.must(
           ...['done', ref('first'), '--outcome', 'finished', '--changed', 'database:showtape_postgres'],
@@ -134,7 +151,11 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'blocked work names its blocker, and is freed when that is done', operations: [] },
+      {
+        name: 'blocked work names its blocker, and is freed when that is done',
+        operations: [],
+        limit: LIMIT,
+      },
       async () => {
         const blocker = `${label} blocker`;
         const made = (await codex.read(
@@ -152,7 +173,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'work can be found by file, by component and by plan', operations: [] },
+      { name: 'work can be found by file, by component and by plan', operations: [], limit: LIMIT },
       async () => {
         const find = async (...by: string[]): Promise<string[]> => {
           const found = (await claude.read('ls', ...by, '--product', settings.product)) as {
@@ -174,7 +195,7 @@ await runExperiment(
       {
         name: 'an agent cannot approve, cancel, change what is critical, or change policy, rules or keys',
         operations: [],
-        limit: 60_000,
+        limit: LIMIT,
         security: true,
       },
       async () => {
@@ -201,7 +222,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'critical work an agent finishes waits for a person', operations: [] },
+      { name: 'critical work an agent finishes waits for a person', operations: [], limit: LIMIT },
       async () => {
         const { ref: made } = await claude.create(`${label} critical`, '--critical');
         await claude.must('claim', made);
@@ -211,17 +232,24 @@ await runExperiment(
         return status;
       },
     );
-    await experiment.check({ name: 'an unknown intake key opens nothing', operations: [] }, async () => {
-      const response = await fetch('https://api.ductape.app/tickets/v1/work-intake', {
-        method: 'POST',
-        headers: { authorization: 'Bearer dwi_made_up', 'content-type': 'application/json' },
-        body: JSON.stringify({ title: `${label} intake` }),
-      });
-      expectClaim(response.status === 401, String(response.status));
-      return '401';
-    });
     await experiment.check(
-      { name: 'hooks start a session and remind an agent that edits without a claim', operations: [] },
+      { name: 'an unknown intake key opens nothing', operations: [], limit: LIMIT },
+      async () => {
+        const response = await fetch('https://api.ductape.app/tickets/v1/work-intake', {
+          method: 'POST',
+          headers: { authorization: 'Bearer dwi_made_up', 'content-type': 'application/json' },
+          body: JSON.stringify({ title: `${label} intake` }),
+        });
+        expectClaim(response.status === 401, String(response.status));
+        return '401';
+      },
+    );
+    await experiment.check(
+      {
+        name: 'hooks start a session and remind an agent that edits without a claim',
+        operations: [],
+        limit: LIMIT,
+      },
       async () => {
         // A repository of its own, because a hook's session would replace this agent's.
         const hooked = createRepository();
@@ -253,7 +281,7 @@ await runExperiment(
       },
     );
     await experiment.check(
-      { name: 'ending a session makes the work it held ready again', operations: [] },
+      { name: 'ending a session makes the work it held ready again', operations: [], limit: LIMIT },
       async () => {
         const { ref: made } = await codex.create(`${label} held`);
         await codex.must('claim', made);
